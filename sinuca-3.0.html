@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b3b">
+<title>Sinuca de Bar — Campeonato</title>
+<style>
+:root{--green:#174b3b;--green2:#28654f;--bg:#f2f5f2;--ink:#1b2922;--muted:#68756d;--line:#dce4de;--white:#fff;--gold:#f4dfaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#12382e,var(--green2));color:#fff;padding:20px 15px}
+header h1{font-size:23px;margin:0}header p{font-size:13px;color:#e0eee6;margin:4px 0 0}
+main{max-width:900px;margin:auto;padding:12px 10px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--green);padding:9px 13px;white-space:nowrap;font-weight:700}
+.tabs button.active{background:var(--green);border-color:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 11px}h3{font-size:15px;color:var(--green);margin:12px 0 7px}
+label{display:block;font-size:13px;font-weight:650;margin:8px 0 4px}
+input,select{width:100%;padding:10px 11px;border:1px solid #cbd6ce;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}.btn.light{background:#e8f0ea;color:var(--green)}.btn.red{background:#f8e9e7;color:#963b34}.btn.small{padding:7px 9px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.hint,.muted{color:var(--muted);font-size:13px}.pill{background:#e8f0ea;color:var(--green);border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.player{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.player:last-child{border:0}.grow{flex:1;min-width:0}.player small{display:block;color:var(--muted)}
+.group{border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0}.match{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0}.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.versus{font-weight:700;margin:7px 0}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matchgrid label{font-size:11px}.matchgrid input,.matchgrid select{padding:8px}
+.matchgrid input:disabled,.matchgrid select:disabled{background:#f1f4f1;color:var(--muted)}
+.phase-title{background:#e8f0ea;color:var(--green);font-weight:700;padding:8px 11px;border-radius:9px;margin:14px 0 8px;font-size:14px}
+.phase-title:first-child{margin-top:0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--muted)}.num{text-align:center}
+.notice{background:#fff7e4;border:1px solid #eedca7;color:#654e19;padding:10px;border-radius:9px;font-size:13px;margin:10px 0}.empty{text-align:center;padding:18px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+.medal{font-weight:700}
+.pos1{background:#fff8e1}.pos2{background:#f5f5f5}.pos3{background:#fbeee2}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Sinuca de Bar — Campeonato</h1><p>Grupos, resultados, classificação e fase eliminatória</p></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="inicio">Cadastro</button><button data-tab="grupos">Grupos</button><button data-tab="resultados">Resultados</button><button data-tab="classificacao">Classificação</button><button data-tab="mata">Mata-mata</button><button data-tab="relatorios">Relatórios</button>
+</nav>
+<section class="panel active" id="inicio">
+<div class="card">
+<h2>Configuração do campeonato</h2>
+<div class="grid"><div><label for="total">Número de participantes</label><select id="total"><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></div><div><label for="camp">Nome do campeonato</label><input id="camp" placeholder="Ex.: Campeonato do Bar"></div></div>
+<p class="hint">Os participantes serão divididos em grupos de quatro. Os dois melhores de cada grupo passam diretamente; quando necessário, haverá repescagem.</p>
+</div>
+<div class="card">
+<h2>Cadastrar jogador</h2>
+<div class="grid"><div><label for="playerName">Nome</label><input id="playerName" placeholder="Nome do jogador"></div><div><label for="playerPhone">Telefone</label><input id="playerPhone" type="tel" placeholder="Telefone (opcional)"></div></div>
+<label for="playerEmail">E-mail (opcional)</label><input id="playerEmail" type="email" placeholder="E-mail">
+<div class="actions"><button class="btn" id="add">Adicionar</button><button class="btn light" id="clear">Apagar cadastro</button></div>
+<p class="hint" id="count"></p><div id="players"></div>
+</div>
+<div class="card">
+<h2>Cabeças de chave</h2><p class="hint">Marque os jogadores que a organização deseja separar no sorteio. O sistema distribuirá um cabeça de chave em cada grupo (quando possível) e evitará confrontos entre eles na primeira fase eliminatória.</p><div id="seeds"></div>
+<div class="actions"><button class="btn" id="draw">Sortear grupos e partidas</button></div>
+<div class="notice">Atenção: refazer o sorteio apaga os resultados e o mata-mata atuais. Exporte o backup antes, se quiser guardar os dados.</div>
+</div>
+<div class="card"><h2>Backup</h2><p class="hint">Use o backup para guardar os dados ou transferir o campeonato para outro aparelho.</p><div class="actions"><button class="btn light" id="export">Exportar backup</button><label class="btn light" for="import" style="margin:0;cursor:pointer">Importar backup</label><input id="import" type="file" accept="application/json" hidden></div><p class="hint" id="exportStatus"></p></div>
+</section>
+<section class="panel" id="grupos"><div class="card"><h2>Grupos sorteados</h2><div class="actions" id="groupActions"></div><div id="groups" class="empty">Faça o sorteio para ver os grupos.</div></div></section>
+<section class="panel" id="resultados"><div class="card"><h2>Resultados das partidas</h2><p class="hint">Informe o vencedor e quantas bolas do adversário sobraram na mesa. O vencedor recebe 1 ponto pela vitória e soma essas bolas ao seu saldo. Para corrigir um resultado salvo, use "✏️ Corrigir".</p><div id="matches" class="empty">As partidas serão exibidas após o sorteio.</div></div></section>
+<section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><div id="tables" class="empty">A classificação será calculada após os resultados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">A repescagem será calculada após os resultados.</div></div></section>
+<section class="panel" id="mata"><div class="card"><h2>Fase eliminatória</h2><p class="hint">A chave é formada depois de todos os resultados da fase de grupos estarem registrados. As fases seguintes aparecem apenas quando todas as partidas da fase anterior estiverem salvas.</p><div class="actions"><button class="btn" id="build">Montar chave eliminatória</button></div><div id="knockout" class="empty">A chave ainda não foi montada.</div></div></section>
+<section class="panel" id="relatorios">
+  <div class="card">
+    <h2>Classificação final</h2>
+    <p class="hint">A classificação final do 1º ao último lugar é liberada após o término do campeonato (todas as partidas eliminatórias salvas, incluindo a Final).</p>
+    <div id="finalRanking" class="empty">O campeonato ainda não foi concluído.</div>
+  </div>
+  <div class="card">
+    <h2>Resumo do campeonato</h2>
+    <div id="summary" class="empty">Sem dados para exibir.</div>
+  </div>
+</section>
+<footer>Sinuca de bar: pares contra ímpares; a bola 1 é o castigo final. O aplicativo registra o resultado da partida, sem acompanhar bola por bola.</footer>
+</main>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
+var editingId = null;
+var editingMatch = null;
+var editingGroups = false;
+
+var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final'];
+
+function esc(x){
+  return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function shuffle(a){
+  var r = a.slice();
+  for(var i=r.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = r[i]; r[i]=r[j]; r[j]=t;
+  }
+  return r;
+}
+function persist(){
+  localStorage.setItem('sinuca_bar_copa', JSON.stringify(S));
+  render();
+}
+function pname(id){
+  var p = S.players.find(function(x){return x.id===id;});
+  return p ? p.name : '—';
+}
+function tab(id){
+  var panels = document.querySelectorAll('.panel');
+  for(var i=0;i<panels.length;i++){
+    panels[i].classList.toggle('active', panels[i].id===id);
+  }
+  var btns = document.querySelectorAll('.tabs button');
+  for(var j=0;j<btns.length;j++){
+    btns[j].classList.toggle('active', btns[j].getAttribute('data-tab')===id);
+  }
+}
+
+function addPlayer(){
+  var n = $('playerName').value.trim();
+  if(!n){ alert('Digite o nome do jogador.'); return; }
+  if(S.players.length >= Number($('total').value)){ alert('O limite de participantes foi atingido.'); return; }
+  S.players.push({id:'p'+Date.now()+Math.random().toString(16).slice(2), name:n,
+    phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:false});
+  $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
+  persist();
+}
+function startEdit(id){
+  if(S.drawn){ alert('Não é possível editar jogadores após o sorteio.'); return; }
+  var p = S.players.find(function(x){return x.id===id;});
+  if(!p) return;
+  editingId = id;
+  $('playerName').value = p.name;
+  $('playerPhone').value = p.phone || '';
+  $('playerEmail').value = p.email || '';
+  $('add').textContent = 'Salvar alteração';
+  $('playerName').focus();
+  $('playerName').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function cancelEdit(){
+  editingId = null;
+  $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
+  $('add').textContent = 'Adicionar';
+}
+function savePlayer(){
+  var n = $('playerName').value.trim();
+  if(!n){ alert('Digite o nome do jogador.'); return; }
+  if(editingId){
+    var p = S.players.find(function(x){return x.id===editingId;});
+    if(p){ p.name = n; p.phone = $('playerPhone').value.trim(); p.email = $('playerEmail').value.trim(); }
+    cancelEdit(); persist(); alert('Jogador atualizado com sucesso!');
+  } else {
+    if(S.players.length >= Number($('total').value)){ alert('O limite de participantes foi atingido.'); return; }
+    S.players.push({id:'p'+Date.now()+Math.random().toString(16).slice(2), name:n,
+      phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:false});
+    $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
+    persist();
+  }
+}
+
+function drawGroups(){
+  var n = Number($('total').value);
+  if(S.players.length !== n){ alert('Cadastre exatamente '+n+' jogadores. Há '+S.players.length+' cadastrados.'); return; }
+  var heads = S.players.filter(function(p){return p.seed;});
+  var numGroups = n/4;
+  if(heads.length > numGroups){ alert('Marque no máximo '+numGroups+' cabeças de chave (um por grupo).'); return; }
+  if(!confirm('Confirmar o sorteio? Os grupos e resultados atuais serão substituídos.')) return;
+  S.camp = $('camp').value.trim();
+  var gs = [];
+  for(var g=0; g<numGroups; g++) gs.push({name:String.fromCharCode(65+g), players:[]});
+  var shuffledHeads = shuffle(heads);
+  var groupOrder = shuffle(Array.from({length:numGroups}, function(_, i){return i;}));
+  shuffledHeads.forEach(function(p, i){
+    gs[groupOrder[i % numGroups]].players.push(p.id);
+  });
+  var rest = shuffle(S.players.filter(function(p){return !p.seed;}));
+  var slots = [];
+  gs.forEach(function(g, gi){
+    var livre = 4 - g.players.length;
+    for(var k=0;k<livre;k++) slots.push(gi);
+  });
+  slots = shuffle(slots);
+  slots.forEach(function(gi){ if(rest.length) gs[gi].players.push(rest.shift().id); });
+  S.groups = gs;
+  S.matches = [];
+  rebuildGroupMatches();
+  S.knockout = [];
+  S.drawn = true;
+  editingMatch = null;
+  editingGroups = false;
+  persist();
+  tab('grupos');
+}
+function rebuildGroupMatches(){
+  var oldResults = {};
+  S.matches.forEach(function(m){
+    if(m.done){
+      var key = [m.a, m.b].sort().join('|');
+      oldResults[key] = {winner:m.winner, balls:m.balls, done:true};
+    }
+  });
+  var newMatches = [];
+  S.groups.forEach(function(g){
+    for(var i=0;i<g.players.length;i++){
+      for(var j=i+1;j<g.players.length;j++){
+        var a = g.players[i], b = g.players[j];
+        var key = [a,b].sort().join('|');
+        var prev = oldResults[key];
+        newMatches.push({id:'m'+(newMatches.length+1), group:g.name, a:a, b:b,
+          winner: prev ? prev.winner : '', balls: prev ? prev.balls : '', done: prev ? true : false});
+      }
+    }
+  });
+  S.matches = newMatches;
+}
+
+function toggleEditGroups(){
+  if(!S.drawn){ alert('Faça o sorteio primeiro.'); return; }
+  if(!editingGroups){
+    editingGroups = true; render(); tab('grupos');
+  } else {
+    if(!confirm('Salvar a nova distribuição dos grupos? As partidas da fase de grupos serão recalculadas (resultados de confrontos mantidos entre os mesmos jogadores serão preservados).')) return;
+    var bad = S.groups.some(function(g){return g.players.length !== 4;});
+    if(bad){ alert('Cada grupo precisa ter exatamente 4 jogadores.'); return; }
+    rebuildGroupMatches();
+    if(S.knockout.length){
+      S.knockout = [];
+      alert('A chave eliminatória foi apagada porque os grupos foram alterados. Monte novamente quando os resultados estiverem completos.');
+    }
+    editingGroups = false;
+    persist();
+  }
+}
+function movePlayerToGroup(pid, newGroupName){
+  var from = null, to = null;
+  S.groups.forEach(function(g){
+    if(g.players.indexOf(pid) >= 0) from = g;
+    if(g.name === newGroupName) to = g;
+  });
+  if(!from || !to || from === to) return;
+  if(to.players.length >= 4){ alert('O grupo de destino já tem 4 jogadores.'); return; }
+  from.players = from.players.filter(function(x){return x !== pid;});
+  to.players.push(pid);
+  render();
+}
+
+function stats(){
+  var o = {};
+  S.players.forEach(function(p){
+    o[p.id] = {id:p.id, name:p.name, group:'', wins:0, points:0, saldo:0, losses:0};
+  });
+  S.groups.forEach(function(g){
+    g.players.forEach(function(id){ if(o[id]) o[id].group = g.name; });
+  });
+  S.matches.forEach(function(m){
+    if(!m.done || !m.winner) return;
+    var loser = (m.winner===m.a) ? m.b : m.a;
+    var b = Number(m.balls)||0;
+    o[m.winner].wins++; o[m.winner].points++; o[m.winner].saldo += b; o[loser].losses++;
+  });
+  return o;
+}
+function direct(a,b){
+  var m = S.matches.find(function(x){
+    return x.done && ((x.a===a&&x.b===b)||(x.a===b&&x.b===a));
+  });
+  return m ? (m.winner===a ? -1 : 1) : 0;
+}
+function groupRank(g){
+  var s = stats();
+  var arr = g.players.map(function(id){return s[id];});
+  arr.sort(function(x,y){
+    return (y.points - x.points) || (y.saldo - x.saldo) || direct(x.id, y.id) || x.name.localeCompare(y.name);
+  });
+  return arr;
+}
+function qualify(){
+  if(!S.groups.length) return null;
+  var directPlayers = [];
+  var rest = [];
+  S.groups.forEach(function(g){
+    var a = groupRank(g);
+    if(a.length===4){
+      directPlayers.push(Object.assign({}, a[0], {place:1}));
+      directPlayers.push(Object.assign({}, a[1], {place:2}));
+      rest.push.apply(rest, a.slice(2).map(function(x){return Object.assign({}, x, {place:3});}));
+    }
+  });
+  var finalSize = (S.groups.length===2) ? 4 : (S.groups.length<=4 ? 8 : 16);
+  var spots = Math.max(0, finalSize - directPlayers.length);
+  rest.sort(function(a,b){ return (b.points-a.points) || (b.saldo-a.saldo) || a.name.localeCompare(b.name); });
+  return {direct:directPlayers, repechage:rest.slice(0, spots), spots:spots, all:directPlayers.concat(rest.slice(0, spots))};
+}
+
+function table(rows){
+  var html = '<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Grupo</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
+  rows.forEach(function(p,i){
+    html += '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.group||'—')+'</td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+
+function matchCard(m, knock){
+  knock = !!knock;
+  var isEditing = editingMatch && editingMatch.id===m.id && editingMatch.k===knock;
+  var lock = m.done && !isEditing;
+  var kAttr = knock ? 'true' : 'false';
+  var html = '<div class="match">';
+  html += '<div class="matchhead"><span>'+(knock?esc(m.round):'Grupo '+esc(m.group))+'</span><span>'+(m.done?'Salvo':'Pendente')+(isEditing?' • editando':'')+'</span></div>';
+  html += '<div class="versus">'+esc(pname(m.a))+' × '+esc(pname(m.b))+'</div>';
+  html += '<div class="matchgrid">';
+  html += '<div><label>Quem venceu?</label><select class="winner" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'>';
+  html += '<option value="">Selecione</option>';
+  html += '<option value="'+m.a+'"'+(m.winner===m.a?' selected':'')+'>'+esc(pname(m.a))+'</option>';
+  html += '<option value="'+m.b+'"'+(m.winner===m.b?' selected':'')+'>'+esc(pname(m.b))+'</option>';
+  html += '</select></div>';
+  html += '<div><label>Bolas do adversário que sobraram</label><input class="balls" type="number" min="0" max="15" inputmode="numeric" placeholder="0" value="'+(m.balls==null?'':m.balls)+'" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'></div>';
+  html += '</div>';
+  html += '<div class="actions">';
+  html += '<button class="btn small save" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'>Salvar resultado</button>';
+  if(m.done && !isEditing){
+    html += '<button class="btn light small editres" data-id="'+m.id+'" data-k="'+kAttr+'">✏️ Corrigir</button>';
+  }
+  if(isEditing){
+    html += '<button class="btn red small cancelres" data-id="'+m.id+'" data-k="'+kAttr+'">Cancelar</button>';
+  }
+  html += '</div></div>';
+  return html;
+}
+
+function saveResult(id, k){
+  var isK = !!k;
+  var list = isK ? S.knockout : S.matches;
+  var m = list.find(function(x){return x.id===id;});
+  if(!m) return;
+  var winnerSel = document.querySelector('.winner[data-id="'+id+'"][data-k="'+k+'"]');
+  var ballsInp = document.querySelector('.balls[data-id="'+id+'"][data-k="'+k+'"]');
+  var winner = winnerSel ? winnerSel.value : '';
+  var balls = ballsInp ? ballsInp.value : '';
+  if(!winner){ alert('Escolha o vencedor.'); return; }
+  if(balls==='' || !Number.isInteger(+balls) || +balls<0 || +balls>15){ alert('Informe um número de bolas entre 0 e 15.'); return; }
+
+  if(isK && m.done){
+    var phaseRound = m.round;
+    var phaseIdx = PHASE_ORDER.indexOf(phaseRound);
+    var kept = S.knockout.filter(function(x){
+      var xi = PHASE_ORDER.indexOf(x.round);
+      return xi <= phaseIdx;
+    });
+    var later = kept.filter(function(x){ return x.round === phaseRound && x.id !== m.id; });
+    if(later.length && !confirm('Corrigir este resultado apagará as fases seguintes já geradas (elas serão recriadas a partir dos vencedores). Continuar?')) return;
+    S.knockout = kept;
+  }
+  m.winner = winner;
+  m.balls = +balls;
+  m.done = true;
+  if(isK) advance();
+  editingMatch = null;
+  persist();
+}
+
+function advance(){
+  if(!S.knockout.length) return;
+  var lastRound = null, maxIdx = -1;
+  S.knockout.forEach(function(m){
+    var i = PHASE_ORDER.indexOf(m.round);
+    if(i > maxIdx){ maxIdx = i; lastRound = m.round; }
+  });
+  if(!lastRound) return;
+  var currentPhase = S.knockout.filter(function(m){ return m.round === lastRound; });
+  if(currentPhase.some(function(m){ return !m.done; })) return;
+  if(lastRound === 'Final') return;
+  if(currentPhase.length < 2) return;
+  var winners = currentPhase.map(function(m){ return m.winner; });
+  var nextRound = PHASE_ORDER[maxIdx + 1];
+  if(!nextRound) return;
+  var already = S.knockout.some(function(m){ return m.round === nextRound; });
+  if(already) return;
+  var next = [];
+  for(var i=0; i<winners.length; i+=2){
+    if(winners[i+1]){
+      next.push({id:'k'+(S.knockout.length + next.length + 1), round: nextRound,
+        a: winners[i], b: winners[i+1], winner:'', balls:'', done:false});
+    }
+  }
+  if(next.length) S.knockout = S.knockout.concat(next);
+}
+
+function buildKnockout(){
+  var q = qualify();
+  if(!q){ alert('Faça o sorteio primeiro.'); return; }
+  if(S.matches.some(function(m){return !m.done;})){ alert('Antes, registre todas as partidas da fase de grupos.'); return; }
+  var n = q.all.length;
+  if([4,8,16].indexOf(n) < 0){ alert('Não foi possível montar uma chave válida.'); return; }
+  if(!confirm('Serão classificados '+n+' jogadores. Montar a chave?')) return;
+
+  var first = q.direct.filter(function(p){return p.place===1;});
+  var second = q.direct.filter(function(p){return p.place===2;});
+  var rep = q.repechage;
+  var pairs = [];
+
+  if(n===4){
+    pairs = [[first[0], second[1]], [first[1], second[0]]];
+  } else {
+    var used = {};
+    var secondsAvailable = shuffle(second);
+    first.forEach(function(p){
+      var opponent = secondsAvailable.find(function(x){ return x.group!==p.group && !used[x.id]; });
+      if(opponent){ pairs.push([p, opponent]); used[p.id] = true; used[opponent.id] = true; }
+    });
+    var left = second.concat(rep).filter(function(x){return !used[x.id];});
+    left.sort(function(a,b){return a.group.localeCompare(b.group);});
+    var remaining = left.slice();
+    while(remaining.length>=2){
+      var a = remaining.shift();
+      var idx = -1;
+      for(var i=0;i<remaining.length;i++){
+        if(remaining[i].group !== a.group){ idx = i; break; }
+      }
+      if(idx<0) idx = 0;
+      var b = remaining.splice(idx,1)[0];
+      pairs.push([a,b]);
+    }
+  }
+  var firstRound = n===4 ? 'Semifinal' : n===8 ? 'Quartas de final' : 'Oitavas de final';
+  S.knockout = pairs.map(function(p,i){
+    return {id:'k'+(i+1), round:firstRound, a:p[0].id, b:p[1].id, winner:'', balls:'', done:false};
+  });
+  editingMatch = null;
+  persist();
+}
+
+// ================= CLASSIFICAÇÃO FINAL =================
+// Retorna {complete: bool, ranking: [...]}
+// complete = true quando existe uma Final concluída (campeonato terminado).
+function finalRanking(){
+  var result = {complete:false, ranking:[]};
+  if(!S.knockout.length) return result;
+
+  // Verifica se há uma Final concluída
+  var finals = S.knockout.filter(function(m){ return m.round === 'Final' && m.done; });
+  if(!finals.length) return result;
+  var finalMatch = finals[0];
+
+  // Mapa de fase de eliminação (quanto mais alto, melhor a colocação)
+  var phasePlacement = {}; // id -> {phaseIdx, phaseName, eliminated:bool}
+  S.knockout.forEach(function(m){
+    if(!m.done) return;
+    var idx = PHASE_ORDER.indexOf(m.round);
+    var loser = (m.winner === m.a) ? m.b : m.a;
+    phasePlacement[loser] = {phaseIdx: idx, phaseName: m.round, eliminated: true};
+  });
+
+  // Stats de grupo (para desempate dentro da mesma fase)
+  var st = stats();
+  function statOf(id){
+    return st[id] || {name:pname(id), group:'', wins:0, points:0, saldo:0, losses:0};
+  }
+  // Comparador de desempate (pontos > saldo > nome)
+  function cmpByStats(aId, bId){
+    var A = statOf(aId), B = statOf(bId);
+    return (B.points - A.points) || (B.saldo - A.saldo) || A.name.localeCompare(B.name);
+  }
+
+  var ranking = [];
+
+  // 1) Campeão e vice
+  ranking.push({id: finalMatch.winner, label:'Campeão', phase:'Final', place:1});
+  var vice = (finalMatch.winner === finalMatch.a) ? finalMatch.b : finalMatch.a;
+  ranking.push({id: vice, label:'Vice-campeão', phase:'Final', place:2});
+
+  // 2) Eliminados por fase, das fases mais avançadas para as mais iniciais
+  var knockoutIds = {};
+  ranking.forEach(function(r){ knockoutIds[r.id] = true; });
+
+  // Itera da fase mais avançada (exceto Final) para a mais inicial
+  for(var pi = PHASE_ORDER.length - 2; pi >= 0; pi--){
+    var roundName = PHASE_ORDER[pi];
+    var losers = [];
+    S.knockout.forEach(function(m){
+      if(m.round !== roundName || !m.done) return;
+      var loser = (m.winner === m.a) ? m.b : m.a;
+      if(!knockoutIds[loser]) losers.push(loser);
+    });
+    if(!losers.length) continue;
+    losers.sort(cmpByStats);
+    losers.forEach(function(id){
+      ranking.push({id:id, label:'Eliminado ('+roundName+')', phase:roundName, place:ranking.length+1});
+      knockoutIds[id] = true;
+    });
+  }
+
+  // 3) Quem não entrou no mata-mata: eliminados na fase de grupos
+  var remaining = [];
+  S.players.forEach(function(p){
+    if(!knockoutIds[p.id]) remaining.push(p.id);
+  });
+  remaining.sort(cmpByStats);
+  remaining.forEach(function(id){
+    ranking.push({id:id, label:'Fase de grupos', phase:'Grupos', place:ranking.length+1});
+  });
+
+  // Recalcula place em ordem final
+  ranking.forEach(function(r, i){ r.place = i+1; });
+
+  return {complete:true, ranking:ranking};
+}
+
+function renderFinalRanking(){
+  var res = finalRanking();
+  var el = $('finalRanking');
+  if(!el) return;
+  if(!res.complete){
+    el.className = 'empty';
+    el.innerHTML = 'O campeonato ainda não foi concluído. A classificação final será liberada após todas as partidas eliminatórias (incluindo a Final) serem salvas.';
+    return;
+  }
+  el.className = '';
+  var html = '<div class="scroll"><table><thead><tr>' +
+    '<th>Pos.</th><th>Jogador</th><th>Grupo</th><th>Fase</th><th class="num">Vit.</th><th class="num">Saldo</th>' +
+    '</tr></thead><tbody>';
+  res.ranking.forEach(function(r){
+    var s = stats()[r.id] || {wins:0, saldo:0, group:''};
+    var cls = r.place===1?'pos1':r.place===2?'pos2':r.place===3?'pos3':'';
+    var medal = r.place===1?'🥇 ':r.place===2?'🥈 ':r.place===3?'🥉 ':'';
+    html += '<tr class="'+cls+'"><td class="medal">'+medal+r.place+'º</td>' +
+            '<td><b>'+esc(pname(r.id))+'</b></td>' +
+            '<td>'+esc(s.group||'—')+'</td>' +
+            '<td>'+esc(r.label)+'</td>' +
+            '<td class="num">'+s.wins+'</td>' +
+            '<td class="num">'+(s.saldo>0?'+':'')+s.saldo+'</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  el.innerHTML = html;
+}
+
+function renderSummary(){
+  var el = $('summary');
+  if(!el) return;
+  var totalPlayers = S.players.length;
+  var groupMatchesDone = S.matches.filter(function(m){return m.done;}).length;
+  var groupMatchesTotal = S.matches.length;
+  var koMatchesDone = S.knockout.filter(function(m){return m.done;}).length;
+  var koMatchesTotal = S.knockout.length;
+  var res = finalRanking();
+  var champion = res.complete ? pname(res.ranking[0].id) : null;
+
+  var html = '<div class="scroll"><table><tbody>';
+  html += '<tr><th>Campeonato</th><td>'+esc(S.camp||'(sem nome)')+'</td></tr>';
+  html += '<tr><th>Participantes</th><td>'+totalPlayers+'</td></tr>';
+  html += '<tr><th>Grupos</th><td>'+S.groups.length+'</td></tr>';
+  html += '<tr><th>Partidas de grupo</th><td>'+groupMatchesDone+' / '+groupMatchesTotal+' concluídas</td></tr>';
+  html += '<tr><th>Partidas eliminatórias</th><td>'+koMatchesDone+' / '+koMatchesTotal+' concluídas</td></tr>';
+  html += '<tr><th>Situação</th><td>'+(res.complete ? '<b>Encerrado</b>' : 'Em andamento')+'</td></tr>';
+  if(champion) html += '<tr><th>Campeão</th><td><b>'+esc(champion)+'</b> 🏆</td></tr>';
+  html += '</tbody></table></div>';
+  el.className = '';
+  el.innerHTML = html;
+}
+
+function render(){
+  var drawBtn = $('draw');
+  if(drawBtn){
+    drawBtn.disabled = S.drawn;
+    drawBtn.textContent = S.drawn ? 'Sorteio já realizado' : 'Sortear grupos e partidas';
+  }
+  var ga = $('groupActions');
+  if(ga){
+    if(S.drawn){
+      ga.innerHTML = editingGroups
+        ? '<button class="btn" id="saveGroups">Salvar alteração de grupos</button><button class="btn red" id="cancelGroups">Cancelar</button>'
+        : '<button class="btn light" id="editGroups">✏️ Editar grupos</button>';
+      var eg = $('editGroups'); if(eg) eg.onclick = toggleEditGroups;
+      var sg = $('saveGroups'); if(sg) sg.onclick = toggleEditGroups;
+      var cg = $('cancelGroups'); if(cg) cg.onclick = function(){ editingGroups = false; render(); };
+    } else {
+      ga.innerHTML = '';
+    }
+  }
+
+  $('count').textContent = S.players.length + ' de ' + $('total').value + ' participantes cadastrados';
+
+  var playersHtml = '';
+  if(S.players.length){
+    S.players.forEach(function(p){
+      playersHtml += '<div class="player"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.phone)+(p.email?' • '+esc(p.email):'')+'</small></div>';
+      if(p.seed) playersHtml += '<span class="pill">Cabeça de chave</span>';
+      playersHtml += '<button class="btn light small edit" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Editar">✏️</button>';
+      playersHtml += '<button class="btn red small remove" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+'>Excluir</button>';
+      playersHtml += '</div>';
+    });
+  } else {
+    playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>';
+  }
+  $('players').innerHTML = playersHtml;
+
+  var seedsHtml = '';
+  if(S.players.length){
+    S.players.forEach(function(p){
+      seedsHtml += '<label style="font-weight:500"><input type="checkbox" class="seed" data-id="'+p.id+'"'+(p.seed?' checked':'')+(S.drawn?' disabled':'')+'>'+esc(p.name)+'</label>';
+    });
+  } else {
+    seedsHtml = '<p class="muted">Cadastre os jogadores primeiro.</p>';
+  }
+  $('seeds').innerHTML = seedsHtml;
+
+  if(S.groups.length){
+    var gh = '';
+    S.groups.forEach(function(g){
+      gh += '<div class="group"><h3>Grupo '+g.name+' ('+g.players.length+'/4)</h3>';
+      g.players.forEach(function(id){
+        gh += '<div class="player"><span class="grow">'+esc(pname(id))+'</span>';
+        var pl = S.players.find(function(x){return x.id===id;});
+        if(pl && pl.seed) gh += '<span class="pill">Cabeça</span>';
+        if(editingGroups){
+          gh += '<select class="moveGroup" data-pid="'+id+'" style="width:auto;padding:6px 8px">';
+          S.groups.forEach(function(gg){
+            gh += '<option value="'+gg.name+'"'+(gg.name===g.name?' selected':'')+'>Grupo '+gg.name+'</option>';
+          });
+          gh += '</select>';
+        }
+        gh += '</div>';
+      });
+      gh += '</div>';
+    });
+    $('groups').innerHTML = gh;
+    var selects = document.querySelectorAll('.moveGroup');
+    for(var s=0;s<selects.length;s++){
+      selects[s].onchange = function(){
+        movePlayerToGroup(this.getAttribute('data-pid'), this.value);
+      };
+    }
+  } else {
+    $('groups').innerHTML = '<div class="empty">Faça o sorteio para ver os grupos.</div>';
+  }
+
+  if(S.matches.length){
+    $('matches').innerHTML = S.matches.map(function(m){return matchCard(m,false);}).join('');
+  } else {
+    $('matches').innerHTML = '<div class="empty">As partidas serão exibidas após o sorteio.</div>';
+  }
+
+  if(S.groups.length){
+    var th = '';
+    S.groups.forEach(function(g){
+      th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g))+'</div>';
+    });
+    $('tables').innerHTML = th;
+  } else {
+    $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>';
+  }
+
+  var q = qualify();
+  if(q){
+    var rp = '<p class="hint">Classificados diretamente: '+q.direct.length+' • Vagas de repescagem: '+q.spots+'</p>';
+    rp += q.repechage.length ? table(q.repechage) : '<p class="muted">Este formato não precisa de repescagem.</p>';
+    $('repechage').innerHTML = rp;
+  } else {
+    $('repechage').innerHTML = '<div class="empty">A repescagem será calculada após os resultados.</div>';
+  }
+
+  if(S.knockout.length){
+    var byPhase = {};
+    S.knockout.forEach(function(m){
+      if(!byPhase[m.round]) byPhase[m.round] = [];
+      byPhase[m.round].push(m);
+    });
+    var ordered = PHASE_ORDER.filter(function(r){ return byPhase[r] && byPhase[r].length; });
+    var kh = '';
+    ordered.forEach(function(r){
+      kh += '<div class="phase-title">'+esc(r)+'</div>';
+      byPhase[r].forEach(function(m){ kh += matchCard(m, true); });
+    });
+    $('knockout').innerHTML = kh;
+  } else {
+    $('knockout').innerHTML = '<div class="empty">A chave ainda não foi montada.</div>';
+  }
+
+  // ===== Relatórios =====
+  renderFinalRanking();
+  renderSummary();
+}
+
+function doExport(){
+  var status = $('exportStatus');
+  if(status) status.textContent = '';
+  try{
+    var data = JSON.stringify(S, null, 2);
+    var filename = 'backup_sinuca_bar_' + new Date().toISOString().slice(0,10) + '.json';
+    var blob = new Blob([data], {type:'application/json;charset=utf-8'});
+    var url = null;
+    var usedFallback = false;
+    try{ url = URL.createObjectURL(blob); }catch(_){ url = null; }
+    var a = document.createElement('a');
+    a.href = url || ('data:application/json;charset=utf-8,' + encodeURIComponent(data));
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    try{ a.click(); }
+    catch(_){ usedFallback = true; window.open('data:application/json;charset=utf-8,' + encodeURIComponent(data), '_blank'); }
+    document.body.removeChild(a);
+    if(url) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(_){} }, 1500);
+    if(status){
+      status.style.color = '#1b6b3a';
+      status.textContent = '✔ Backup exportado com sucesso: ' + filename + (usedFallback ? ' (via janela)' : '');
+    }
+    alert('Backup exportado com sucesso!\nArquivo: ' + filename + '\n\nSe o download não apareceu, verifique a pasta de downloads do navegador.');
+  }catch(err){
+    if(status){
+      status.style.color = '#963b34';
+      status.textContent = '✖ Falha ao exportar: ' + (err && err.message ? err.message : 'erro desconhecido');
+    }
+    alert('Não foi possível exportar o backup.\n' + (err && err.message ? err.message : ''));
+  }
+}
+
+(function init(){
+  var tabButtons = document.querySelectorAll('.tabs button');
+  for(var i=0;i<tabButtons.length;i++){
+    tabButtons[i].addEventListener('click', function(){
+      tab(this.getAttribute('data-tab'));
+    });
+  }
+
+  $('add').addEventListener('click', savePlayer);
+  $('draw').addEventListener('click', drawGroups);
+  $('build').addEventListener('click', buildKnockout);
+  $('clear').addEventListener('click', function(){
+    if(confirm('Apagar jogadores, grupos e resultados?')){
+      S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
+      editingId = null; editingMatch = null; editingGroups = false;
+      cancelEdit();
+      persist();
+    }
+  });
+
+  $('players').addEventListener('click', function(e){
+    var editBtn = e.target.closest('.edit');
+    var removeBtn = e.target.closest('.remove');
+    if(editBtn && !S.drawn){
+      startEdit(editBtn.getAttribute('data-id'));
+    } else if(removeBtn && !S.drawn){
+      var rid = removeBtn.getAttribute('data-id');
+      if(editingId===rid) cancelEdit();
+      S.players = S.players.filter(function(p){return p.id!==rid;});
+      persist();
+    }
+  });
+
+  $('seeds').addEventListener('change', function(e){
+    if(e.target.classList.contains('seed')){
+      var id = e.target.getAttribute('data-id');
+      var p = S.players.find(function(x){return x.id===id;});
+      if(p) p.seed = e.target.checked;
+      render();
+    }
+  });
+
+  function handleMatchClick(e){
+    var saveBtn = e.target.closest('.save');
+    var editRes = e.target.closest('.editres');
+    var cancelRes = e.target.closest('.cancelres');
+    if(saveBtn){
+      saveBtn.disabled = true;
+      saveResult(saveBtn.getAttribute('data-id'), saveBtn.getAttribute('data-k')==='true');
+      return;
+    }
+    if(editRes){
+      editingMatch = {id:editRes.getAttribute('data-id'), k:editRes.getAttribute('data-k')==='true'};
+      render();
+      var c = editRes.closest('.match');
+      if(c) c.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    if(cancelRes){ editingMatch = null; render(); return; }
+  }
+  $('matches').addEventListener('click', handleMatchClick);
+  $('knockout').addEventListener('click', handleMatchClick);
+
+  $('camp').addEventListener('change', function(){ S.camp = this.value; persist(); });
+  $('total').addEventListener('change', function(){
+    if(S.players.length && !confirm('Alterar a quantidade. Confira o cadastro antes de sortear.')){
+      this.value = S.players.length; return;
+    }
+    render();
+  });
+
+  $('export').addEventListener('click', doExport);
+
+  $('import').addEventListener('change', function(e){
+    var f = e.target.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      try{
+        var x = JSON.parse(ev.target.result);
+        if(!Array.isArray(x.players) || !Array.isArray(x.groups) || !Array.isArray(x.matches)) throw 0;
+        S = x;
+        editingMatch = null; editingGroups = false;
+        $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
+        $('camp').value = S.camp || '';
+        persist();
+        alert('Backup importado com sucesso.');
+      }catch(_){
+        alert('Não foi possível importar esse backup.');
+      }
+    };
+    reader.readAsText(f);
+    e.target.value = '';
+  });
+
+  try{
+    var old = JSON.parse(localStorage.getItem('sinuca_bar_copa'));
+    if(old) S = Object.assign({}, S, old);
+  }catch(_){}
+
+  $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
+  $('camp').value = S.camp || '';
+  render();
+})();
+</script>
+</body>
+</html>
