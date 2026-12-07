@@ -17,11 +17,12 @@ main{max-width:900px;margin:auto;padding:12px 10px 40px}.tabs{display:flex;gap:7
 h2{font-size:18px;margin:0 0 11px}h3{font-size:15px;color:var(--green);margin:12px 0 7px}
 label{display:block;font-size:13px;font-weight:650;margin:8px 0 4px}
 input,select{width:100%;padding:10px 11px;border:1px solid #cbd6ce;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}.btn.light{background:#e8f0ea;color:var(--green)}.btn.red{background:#f8e9e7;color:#963b34}.btn.small{padding:7px 9px;font-size:13px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.hint,.muted{color:var(--muted);font-size:13px}.pill{background:#e8f0ea;color:var(--green);border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap}
-.player{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.player:last-child{border:0}.grow{flex:1;min-width:0}.player small{display:block;color:var(--muted)}
-.group{border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0}.match{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0}.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.versus{font-weight:700;margin:7px 0}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matchgrid label{font-size:11px}.matchgrid input,.matchgrid select{padding:8px}
+.player{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left;justify-content:flex-start}.player:last-child{border:0}.grow{flex:1;min-width:0;text-align:left}.player small{display:block;color:var(--muted)}
+.group{border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0;text-align:left}.match{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0}.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.versus{font-weight:700;margin:7px 0}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matchgrid label{font-size:11px}.matchgrid input,.matchgrid select{padding:8px}
 .matchgrid input:disabled,.matchgrid select:disabled{background:#f1f4f1;color:var(--muted)}
 .phase-title{background:#e8f0ea;color:var(--green);font-weight:700;padding:8px 11px;border-radius:9px;margin:14px 0 8px;font-size:14px}
 .phase-title:first-child{margin-top:0}
@@ -29,6 +30,9 @@ input,select{width:100%;padding:10px 11px;border:1px solid #cbd6ce;border-radius
 .notice{background:#fff7e4;border:1px solid #eedca7;color:#654e19;padding:10px;border-radius:9px;font-size:13px;margin:10px 0}.empty{text-align:center;padding:18px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
 .medal{font-weight:700}
 .pos1{background:#fff8e1}.pos2{background:#f5f5f5}.pos3{background:#fbeee2}
+.edit-form{background:#f8faf8;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.edit-form.active{border-color:var(--green);background:#f0f7f2}
+.order-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -36,30 +40,74 @@ input,select{width:100%;padding:10px 11px;border:1px solid #cbd6ce;border-radius
 <header><h1>Sinuca de Bar — Campeonato</h1><p>Grupos, resultados, classificação e fase eliminatória</p></header>
 <main>
 <nav class="tabs">
-<button class="active" data-tab="inicio">Cadastro</button><button data-tab="grupos">Grupos</button><button data-tab="resultados">Resultados</button><button data-tab="classificacao">Classificação</button><button data-tab="mata">Mata-mata</button><button data-tab="relatorios">Relatórios</button>
+<button class="active" data-tab="config">Configurações</button><button data-tab="grupos">Grupos</button><button data-tab="resultados">Resultados</button><button data-tab="classificacao">Classificação</button><button data-tab="mata">Mata-mata</button><button data-tab="relatorios">Relatórios</button>
 </nav>
-<section class="panel active" id="inicio">
+
+<section class="panel active" id="config">
 <div class="card">
 <h2>Configuração do campeonato</h2>
 <div class="grid"><div><label for="total">Número de participantes</label><select id="total"><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></div><div><label for="camp">Nome do campeonato</label><input id="camp" placeholder="Ex.: Campeonato do Bar"></div></div>
 <p class="hint">Os participantes serão divididos em grupos de quatro. Os dois melhores de cada grupo passam diretamente; quando necessário, haverá repescagem.</p>
 </div>
+
 <div class="card">
-<h2>Cadastrar jogador</h2>
-<div class="grid"><div><label for="playerName">Nome</label><input id="playerName" placeholder="Nome do jogador"></div><div><label for="playerPhone">Telefone</label><input id="playerPhone" type="tel" placeholder="Telefone (opcional)"></div></div>
-<label for="playerEmail">E-mail (opcional)</label><input id="playerEmail" type="email" placeholder="E-mail">
-<div class="actions"><button class="btn" id="add">Adicionar</button><button class="btn light" id="clear">Apagar cadastro</button></div>
-<p class="hint" id="count"></p><div id="players"></div>
+<h2>Cadastro de jogadores</h2>
+<p class="hint" id="count"></p>
+
+<div class="edit-form" id="formBox">
+  <h3 id="formTitle" style="margin-top:0">Incluir jogador</h3>
+  <div class="grid">
+    <div><label for="playerName">Nome</label><input id="playerName" placeholder="Nome do jogador"></div>
+    <div><label for="playerPhone">Telefone</label><input id="playerPhone" type="tel" placeholder="Telefone (opcional)"></div>
+  </div>
+  <label for="playerEmail">E-mail (opcional)</label><input id="playerEmail" type="email" placeholder="E-mail">
+  <label style="font-weight:500;margin-top:10px"><input type="checkbox" id="playerSeed"> Cabeça de chave</label>
+  <div class="actions">
+    <button class="btn" id="add">Incluir</button>
+    <button class="btn light" id="cancel" style="display:none">Cancelar</button>
+    <button class="btn red" id="clear">Apagar tudo</button>
+  </div>
 </div>
+
+<div id="players" style="margin-top:12px"></div>
+</div>
+
 <div class="card">
-<h2>Cabeças de chave</h2><p class="hint">Marque os jogadores que a organização deseja separar no sorteio. O sistema distribuirá um cabeça de chave em cada grupo (quando possível) e evitará confrontos entre eles na primeira fase eliminatória.</p><div id="seeds"></div>
+<h2>Sorteio</h2>
+<p class="hint">Os cabeças de chave marcados no cadastro serão distribuídos um por grupo (quando possível).</p>
 <div class="actions"><button class="btn" id="draw">Sortear grupos e partidas</button></div>
 <div class="notice">Atenção: refazer o sorteio apaga os resultados e o mata-mata atuais. Exporte o backup antes, se quiser guardar os dados.</div>
 </div>
-<div class="card"><h2>Backup</h2><p class="hint">Use o backup para guardar os dados ou transferir o campeonato para outro aparelho.</p><div class="actions"><button class="btn light" id="export">Exportar backup</button><label class="btn light" for="import" style="margin:0;cursor:pointer">Importar backup</label><input id="import" type="file" accept="application/json" hidden></div><p class="hint" id="exportStatus"></p></div>
+
+<div class="card">
+<h2>Novo campeonato</h2>
+<p class="hint">Encerrou o campeonato? Inicie um novo mantendo os jogadores cadastrados (nomes, contatos e marcações de cabeça de chave). Grupos, resultados, mata-mata e o nome do campeonato serão apagados.</p>
+<div class="actions"><button class="btn light" id="newSeason">🔄 Novo campeonato (mantém jogadores)</button></div>
+</div>
+
+<div class="card">
+<h2>Backup</h2>
+<p class="hint">Use o backup para guardar os dados ou transferir o campeonato para outro aparelho. O arquivo recebe o nome do campeonato + data.</p>
+<div class="actions">
+  <button class="btn light" id="export">Salvar backup</button>
+  <label class="btn light" for="import" style="margin:0;cursor:pointer">Recuperar backup</label>
+  <input id="import" type="file" accept="application/json" hidden>
+</div>
+<p class="hint" id="exportStatus"></p>
+</div>
 </section>
+
 <section class="panel" id="grupos"><div class="card"><h2>Grupos sorteados</h2><div class="actions" id="groupActions"></div><div id="groups" class="empty">Faça o sorteio para ver os grupos.</div></div></section>
-<section class="panel" id="resultados"><div class="card"><h2>Resultados das partidas</h2><p class="hint">Informe o vencedor e quantas bolas do adversário sobraram na mesa. O vencedor recebe 1 ponto pela vitória e soma essas bolas ao seu saldo. Para corrigir um resultado salvo, use "✏️ Corrigir".</p><div id="matches" class="empty">As partidas serão exibidas após o sorteio.</div></div></section>
+
+<section class="panel" id="resultados">
+  <div class="card">
+    <h2>Resultados das partidas</h2>
+    <p class="hint">Informe o vencedor e quantas bolas do adversário sobraram na mesa. O vencedor recebe 1 ponto pela vitória e soma essas bolas ao seu saldo. Para corrigir um resultado salvo, use "✏️ Corrigir".</p>
+    <div class="order-bar" id="orderBar"></div>
+    <div id="matches" class="empty">As partidas serão exibidas após o sorteio.</div>
+  </div>
+</section>
+
 <section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><div id="tables" class="empty">A classificação será calculada após os resultados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">A repescagem será calculada após os resultados.</div></div></section>
 <section class="panel" id="mata"><div class="card"><h2>Fase eliminatória</h2><p class="hint">A chave é formada depois de todos os resultados da fase de grupos estarem registrados. As fases seguintes aparecem apenas quando todas as partidas da fase anterior estiverem salvas.</p><div class="actions"><button class="btn" id="build">Montar chave eliminatória</button></div><div id="knockout" class="empty">A chave ainda não foi montada.</div></div></section>
 <section class="panel" id="relatorios">
@@ -82,6 +130,7 @@ var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
 var editingId = null;
 var editingMatch = null;
 var editingGroups = false;
+var matchOrderMode = localStorage.getItem('sinuca_order_mode') || 'grupo';
 
 var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final'];
 
@@ -117,14 +166,17 @@ function tab(id){
   }
 }
 
-function addPlayer(){
-  var n = $('playerName').value.trim();
-  if(!n){ alert('Digite o nome do jogador.'); return; }
-  if(S.players.length >= Number($('total').value)){ alert('O limite de participantes foi atingido.'); return; }
-  S.players.push({id:'p'+Date.now()+Math.random().toString(16).slice(2), name:n,
-    phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:false});
-  $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
-  persist();
+// ===== FORMULÁRIO DE JOGADOR =====
+function resetForm(){
+  editingId = null;
+  $('playerName').value='';
+  $('playerPhone').value='';
+  $('playerEmail').value='';
+  $('playerSeed').checked=false;
+  $('formTitle').textContent='Incluir jogador';
+  $('add').textContent='Incluir';
+  $('cancel').style.display='none';
+  $('formBox').classList.remove('active');
 }
 function startEdit(id){
   if(S.drawn){ alert('Não é possível editar jogadores após o sorteio.'); return; }
@@ -134,31 +186,69 @@ function startEdit(id){
   $('playerName').value = p.name;
   $('playerPhone').value = p.phone || '';
   $('playerEmail').value = p.email || '';
-  $('add').textContent = 'Salvar alteração';
+  $('playerSeed').checked = !!p.seed;
+  $('formTitle').textContent='Editar jogador';
+  $('add').textContent='Salvar';
+  $('cancel').style.display='';
+  $('formBox').classList.add('active');
   $('playerName').focus();
-  $('playerName').scrollIntoView({behavior:'smooth', block:'center'});
+  $('formBox').scrollIntoView({behavior:'smooth', block:'center'});
 }
-function cancelEdit(){
-  editingId = null;
-  $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
-  $('add').textContent = 'Adicionar';
-}
-function savePlayer(){
+function submitPlayer(){
   var n = $('playerName').value.trim();
   if(!n){ alert('Digite o nome do jogador.'); return; }
+  var seed = $('playerSeed').checked;
   if(editingId){
     var p = S.players.find(function(x){return x.id===editingId;});
-    if(p){ p.name = n; p.phone = $('playerPhone').value.trim(); p.email = $('playerEmail').value.trim(); }
-    cancelEdit(); persist(); alert('Jogador atualizado com sucesso!');
+    if(p){
+      p.name = n;
+      p.phone = $('playerPhone').value.trim();
+      p.email = $('playerEmail').value.trim();
+      p.seed = seed;
+    }
+    resetForm();
+    persist();
+    alert('Jogador atualizado com sucesso!');
   } else {
     if(S.players.length >= Number($('total').value)){ alert('O limite de participantes foi atingido.'); return; }
-    S.players.push({id:'p'+Date.now()+Math.random().toString(16).slice(2), name:n,
-      phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:false});
-    $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
+    S.players.push({
+      id:'p'+Date.now()+Math.random().toString(16).slice(2),
+      name:n,
+      phone:$('playerPhone').value.trim(),
+      email:$('playerEmail').value.trim(),
+      seed:seed
+    });
+    resetForm();
     persist();
   }
 }
+function deletePlayer(id){
+  if(S.drawn){ alert('Não é possível excluir jogadores após o sorteio.'); return; }
+  if(!confirm('Excluir este jogador?')) return;
+  if(editingId===id) resetForm();
+  S.players = S.players.filter(function(p){return p.id!==id;});
+  persist();
+}
 
+// ===== NOVO CAMPEONATO (mantém jogadores) =====
+function newSeason(){
+  if(!S.players.length){ alert('Não há jogadores cadastrados.'); return; }
+  if(!confirm('Iniciar um novo campeonato com os mesmos '+S.players.length+' jogadores?\n\nGrupos, resultados, mata-mata e o nome do campeonato atual serão apagados.\nOs jogadores, contatos e marcações de cabeça de chave serão mantidos.')) return;
+  S.groups = [];
+  S.matches = [];
+  S.knockout = [];
+  S.camp = '';
+  S.drawn = false;
+  editingMatch = null;
+  editingGroups = false;
+  resetForm();
+  $('camp').value = '';
+  persist();
+  tab('config');
+  alert('Novo campeonato pronto! Os jogadores foram mantidos.');
+}
+
+// ===== SORTEIO =====
 function drawGroups(){
   var n = Number($('total').value);
   if(S.players.length !== n){ alert('Cadastre exatamente '+n+' jogadores. Há '+S.players.length+' cadastrados.'); return; }
@@ -245,6 +335,53 @@ function movePlayerToGroup(pid, newGroupName){
   render();
 }
 
+// ===== ORDENAÇÃO DAS PARTIDAS DE GRUPO =====
+function orderedGroupMatches(){
+  if(matchOrderMode === 'grupo'){
+    var byGroup = {};
+    S.matches.forEach(function(m){
+      if(!byGroup[m.group]) byGroup[m.group] = [];
+      byGroup[m.group].push(m);
+    });
+    var groups = Object.keys(byGroup).sort();
+    var out = [];
+    groups.forEach(function(g){
+      var arr = byGroup[g].slice().sort(function(a,b){
+        return (Number(a.id.replace('m',''))||0) - (Number(b.id.replace('m',''))||0);
+      });
+      out = out.concat(arr);
+    });
+    return out;
+  } else {
+    var byGroup2 = {};
+    S.matches.forEach(function(m){
+      if(!byGroup2[m.group]) byGroup2[m.group] = [];
+      byGroup2[m.group].push(m);
+    });
+    var groupNames = Object.keys(byGroup2).sort();
+    groupNames.forEach(function(g){
+      byGroup2[g].sort(function(a,b){
+        return (Number(a.id.replace('m',''))||0) - (Number(b.id.replace('m',''))||0);
+      });
+    });
+    var out2 = [];
+    var maxLen = 0;
+    groupNames.forEach(function(g){ if(byGroup2[g].length > maxLen) maxLen = byGroup2[g].length; });
+    for(var i=0;i<maxLen;i++){
+      groupNames.forEach(function(g){
+        if(byGroup2[g][i]) out2.push(byGroup2[g][i]);
+      });
+    }
+    return out2;
+  }
+}
+function setMatchOrderMode(mode){
+  matchOrderMode = mode;
+  localStorage.setItem('sinuca_order_mode', mode);
+  render();
+}
+
+// ===== ESTATÍSTICAS E CLASSIFICAÇÃO =====
 function stats(){
   var o = {};
   S.players.forEach(function(p){
@@ -334,13 +471,15 @@ function saveResult(id, k){
   var isK = !!k;
   var list = isK ? S.knockout : S.matches;
   var m = list.find(function(x){return x.id===id;});
-  if(!m) return;
+  if(!m) return false;
   var winnerSel = document.querySelector('.winner[data-id="'+id+'"][data-k="'+k+'"]');
   var ballsInp = document.querySelector('.balls[data-id="'+id+'"][data-k="'+k+'"]');
   var winner = winnerSel ? winnerSel.value : '';
   var balls = ballsInp ? ballsInp.value : '';
-  if(!winner){ alert('Escolha o vencedor.'); return; }
-  if(balls==='' || !Number.isInteger(+balls) || +balls<0 || +balls>15){ alert('Informe um número de bolas entre 0 e 15.'); return; }
+  if(!winner){ alert('Escolha o vencedor antes de salvar.'); return false; }
+  if(balls==='' || !Number.isInteger(+balls) || +balls<0 || +balls>15){
+    alert('Informe um número de bolas entre 0 e 15.'); return false;
+  }
 
   if(isK && m.done){
     var phaseRound = m.round;
@@ -350,7 +489,7 @@ function saveResult(id, k){
       return xi <= phaseIdx;
     });
     var later = kept.filter(function(x){ return x.round === phaseRound && x.id !== m.id; });
-    if(later.length && !confirm('Corrigir este resultado apagará as fases seguintes já geradas (elas serão recriadas a partir dos vencedores). Continuar?')) return;
+    if(later.length && !confirm('Corrigir este resultado apagará as fases seguintes já geradas (elas serão recriadas a partir dos vencedores). Continuar?')) return false;
     S.knockout = kept;
   }
   m.winner = winner;
@@ -359,6 +498,7 @@ function saveResult(id, k){
   if(isK) advance();
   editingMatch = null;
   persist();
+  return true;
 }
 
 function advance(){
@@ -432,50 +572,31 @@ function buildKnockout(){
   persist();
 }
 
-// ================= CLASSIFICAÇÃO FINAL =================
-// Retorna {complete: bool, ranking: [...]}
-// complete = true quando existe uma Final concluída (campeonato terminado).
+// ===== CLASSIFICAÇÃO FINAL =====
 function finalRanking(){
   var result = {complete:false, ranking:[]};
   if(!S.knockout.length) return result;
-
-  // Verifica se há uma Final concluída
   var finals = S.knockout.filter(function(m){ return m.round === 'Final' && m.done; });
   if(!finals.length) return result;
   var finalMatch = finals[0];
 
-  // Mapa de fase de eliminação (quanto mais alto, melhor a colocação)
-  var phasePlacement = {}; // id -> {phaseIdx, phaseName, eliminated:bool}
-  S.knockout.forEach(function(m){
-    if(!m.done) return;
-    var idx = PHASE_ORDER.indexOf(m.round);
-    var loser = (m.winner === m.a) ? m.b : m.a;
-    phasePlacement[loser] = {phaseIdx: idx, phaseName: m.round, eliminated: true};
-  });
-
-  // Stats de grupo (para desempate dentro da mesma fase)
   var st = stats();
   function statOf(id){
     return st[id] || {name:pname(id), group:'', wins:0, points:0, saldo:0, losses:0};
   }
-  // Comparador de desempate (pontos > saldo > nome)
   function cmpByStats(aId, bId){
     var A = statOf(aId), B = statOf(bId);
     return (B.points - A.points) || (B.saldo - A.saldo) || A.name.localeCompare(B.name);
   }
 
   var ranking = [];
-
-  // 1) Campeão e vice
-  ranking.push({id: finalMatch.winner, label:'Campeão', phase:'Final', place:1});
+  ranking.push({id: finalMatch.winner, label:'Campeão', phase:'Final'});
   var vice = (finalMatch.winner === finalMatch.a) ? finalMatch.b : finalMatch.a;
-  ranking.push({id: vice, label:'Vice-campeão', phase:'Final', place:2});
+  ranking.push({id: vice, label:'Vice-campeão', phase:'Final'});
 
-  // 2) Eliminados por fase, das fases mais avançadas para as mais iniciais
   var knockoutIds = {};
   ranking.forEach(function(r){ knockoutIds[r.id] = true; });
 
-  // Itera da fase mais avançada (exceto Final) para a mais inicial
   for(var pi = PHASE_ORDER.length - 2; pi >= 0; pi--){
     var roundName = PHASE_ORDER[pi];
     var losers = [];
@@ -487,24 +608,21 @@ function finalRanking(){
     if(!losers.length) continue;
     losers.sort(cmpByStats);
     losers.forEach(function(id){
-      ranking.push({id:id, label:'Eliminado ('+roundName+')', phase:roundName, place:ranking.length+1});
+      ranking.push({id:id, label:'Eliminado ('+roundName+')', phase:roundName});
       knockoutIds[id] = true;
     });
   }
 
-  // 3) Quem não entrou no mata-mata: eliminados na fase de grupos
   var remaining = [];
   S.players.forEach(function(p){
     if(!knockoutIds[p.id]) remaining.push(p.id);
   });
   remaining.sort(cmpByStats);
   remaining.forEach(function(id){
-    ranking.push({id:id, label:'Fase de grupos', phase:'Grupos', place:ranking.length+1});
+    ranking.push({id:id, label:'Fase de grupos', phase:'Grupos'});
   });
 
-  // Recalcula place em ordem final
   ranking.forEach(function(r, i){ r.place = i+1; });
-
   return {complete:true, ranking:ranking};
 }
 
@@ -521,8 +639,9 @@ function renderFinalRanking(){
   var html = '<div class="scroll"><table><thead><tr>' +
     '<th>Pos.</th><th>Jogador</th><th>Grupo</th><th>Fase</th><th class="num">Vit.</th><th class="num">Saldo</th>' +
     '</tr></thead><tbody>';
+  var st = stats();
   res.ranking.forEach(function(r){
-    var s = stats()[r.id] || {wins:0, saldo:0, group:''};
+    var s = st[r.id] || {wins:0, saldo:0, group:''};
     var cls = r.place===1?'pos1':r.place===2?'pos2':r.place===3?'pos3':'';
     var medal = r.place===1?'🥇 ':r.place===2?'🥈 ':r.place===3?'🥉 ':'';
     html += '<tr class="'+cls+'"><td class="medal">'+medal+r.place+'º</td>' +
@@ -560,12 +679,33 @@ function renderSummary(){
   el.innerHTML = html;
 }
 
+// ===== RENDER GERAL =====
 function render(){
   var drawBtn = $('draw');
   if(drawBtn){
     drawBtn.disabled = S.drawn;
     drawBtn.textContent = S.drawn ? 'Sorteio já realizado' : 'Sortear grupos e partidas';
   }
+
+  $('count').textContent = S.players.length + ' de ' + $('total').value + ' participantes cadastrados';
+
+  var playersHtml = '';
+  if(S.players.length){
+    S.players.forEach(function(p){
+      playersHtml += '<div class="player">';
+      playersHtml += '<div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.phone)+(p.email?' • '+esc(p.email):'')+'</small></div>';
+      if(p.seed) playersHtml += '<span class="pill">Cabeça de chave</span>';
+      playersHtml += '<button class="btn light small edit" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Editar">✏️</button>';
+      playersHtml += '<button class="btn red small remove" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Excluir">🗑️</button>';
+      playersHtml += '</div>';
+    });
+  } else {
+    playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>';
+  }
+  $('players').innerHTML = playersHtml;
+
+  if(editingId && !S.players.some(function(p){return p.id===editingId;})) resetForm();
+
   var ga = $('groupActions');
   if(ga){
     if(S.drawn){
@@ -580,38 +720,12 @@ function render(){
     }
   }
 
-  $('count').textContent = S.players.length + ' de ' + $('total').value + ' participantes cadastrados';
-
-  var playersHtml = '';
-  if(S.players.length){
-    S.players.forEach(function(p){
-      playersHtml += '<div class="player"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.phone)+(p.email?' • '+esc(p.email):'')+'</small></div>';
-      if(p.seed) playersHtml += '<span class="pill">Cabeça de chave</span>';
-      playersHtml += '<button class="btn light small edit" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Editar">✏️</button>';
-      playersHtml += '<button class="btn red small remove" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+'>Excluir</button>';
-      playersHtml += '</div>';
-    });
-  } else {
-    playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>';
-  }
-  $('players').innerHTML = playersHtml;
-
-  var seedsHtml = '';
-  if(S.players.length){
-    S.players.forEach(function(p){
-      seedsHtml += '<label style="font-weight:500"><input type="checkbox" class="seed" data-id="'+p.id+'"'+(p.seed?' checked':'')+(S.drawn?' disabled':'')+'>'+esc(p.name)+'</label>';
-    });
-  } else {
-    seedsHtml = '<p class="muted">Cadastre os jogadores primeiro.</p>';
-  }
-  $('seeds').innerHTML = seedsHtml;
-
   if(S.groups.length){
     var gh = '';
     S.groups.forEach(function(g){
       gh += '<div class="group"><h3>Grupo '+g.name+' ('+g.players.length+'/4)</h3>';
       g.players.forEach(function(id){
-        gh += '<div class="player"><span class="grow">'+esc(pname(id))+'</span>';
+        gh += '<div class="player" style="justify-content:flex-start;text-align:left"><span class="grow">'+esc(pname(id))+'</span>';
         var pl = S.players.find(function(x){return x.id===id;});
         if(pl && pl.seed) gh += '<span class="pill">Cabeça</span>';
         if(editingGroups){
@@ -636,8 +750,25 @@ function render(){
     $('groups').innerHTML = '<div class="empty">Faça o sorteio para ver os grupos.</div>';
   }
 
+  var orderBar = $('orderBar');
+  if(orderBar){
+    if(S.matches.length && S.matches.length > 4){
+      orderBar.innerHTML =
+        '<span class="hint" style="align-self:center">Ordenar jogos:</span>' +
+        '<button class="btn small '+(matchOrderMode==='grupo'?'':'light')+'" data-order="grupo">Por grupo</button>' +
+        '<button class="btn small '+(matchOrderMode==='rodada'?'':'light')+'" data-order="rodada">Um de cada grupo</button>';
+      var ob = orderBar.querySelectorAll('button[data-order]');
+      for(var oi=0; oi<ob.length; oi++){
+        ob[oi].onclick = function(){ setMatchOrderMode(this.getAttribute('data-order')); };
+      }
+    } else {
+      orderBar.innerHTML = '';
+    }
+  }
+
   if(S.matches.length){
-    $('matches').innerHTML = S.matches.map(function(m){return matchCard(m,false);}).join('');
+    var ordered = orderedGroupMatches();
+    $('matches').innerHTML = ordered.map(function(m){return matchCard(m,false);}).join('');
   } else {
     $('matches').innerHTML = '<div class="empty">As partidas serão exibidas após o sorteio.</div>';
   }
@@ -667,9 +798,9 @@ function render(){
       if(!byPhase[m.round]) byPhase[m.round] = [];
       byPhase[m.round].push(m);
     });
-    var ordered = PHASE_ORDER.filter(function(r){ return byPhase[r] && byPhase[r].length; });
+    var ordered2 = PHASE_ORDER.filter(function(r){ return byPhase[r] && byPhase[r].length; });
     var kh = '';
-    ordered.forEach(function(r){
+    ordered2.forEach(function(r){
       kh += '<div class="phase-title">'+esc(r)+'</div>';
       byPhase[r].forEach(function(m){ kh += matchCard(m, true); });
     });
@@ -678,17 +809,35 @@ function render(){
     $('knockout').innerHTML = '<div class="empty">A chave ainda não foi montada.</div>';
   }
 
-  // ===== Relatórios =====
   renderFinalRanking();
   renderSummary();
 }
 
+// ===== BACKUP (com nome do campeonato + data) =====
+function slugify(s){
+  // Remove acentos, substitui espaços por _, remove caracteres não seguros para nome de arquivo
+  var semAcento = s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
+  return semAcento
+    .replace(/[^a-zA-Z0-9 _-]/g, '')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 60);
+}
 function doExport(){
   var status = $('exportStatus');
   if(status) status.textContent = '';
   try{
     var data = JSON.stringify(S, null, 2);
-    var filename = 'backup_sinuca_bar_' + new Date().toISOString().slice(0,10) + '.json';
+    var today = new Date();
+    var y = today.getFullYear();
+    var m = String(today.getMonth()+1).padStart(2,'0');
+    var d = String(today.getDate()).padStart(2,'0');
+    var dateStr = y + '-' + m + '-' + d;
+    var baseName = (S.camp && S.camp.trim()) ? slugify(S.camp.trim()) : 'backup_sinuca_bar';
+    if(!baseName) baseName = 'backup_sinuca_bar';
+    var filename = baseName + '_' + dateStr + '.json';
+
     var blob = new Blob([data], {type:'application/json;charset=utf-8'});
     var url = null;
     var usedFallback = false;
@@ -704,7 +853,7 @@ function doExport(){
     if(url) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(_){} }, 1500);
     if(status){
       status.style.color = '#1b6b3a';
-      status.textContent = '✔ Backup exportado com sucesso: ' + filename + (usedFallback ? ' (via janela)' : '');
+      status.textContent = '✔ Backup exportado: ' + filename + (usedFallback ? ' (via janela)' : '');
     }
     alert('Backup exportado com sucesso!\nArquivo: ' + filename + '\n\nSe o download não apareceu, verifique a pasta de downloads do navegador.');
   }catch(err){
@@ -724,14 +873,16 @@ function doExport(){
     });
   }
 
-  $('add').addEventListener('click', savePlayer);
+  $('add').addEventListener('click', submitPlayer);
+  $('cancel').addEventListener('click', function(){ resetForm(); });
   $('draw').addEventListener('click', drawGroups);
   $('build').addEventListener('click', buildKnockout);
+  $('newSeason').addEventListener('click', newSeason);
   $('clear').addEventListener('click', function(){
-    if(confirm('Apagar jogadores, grupos e resultados?')){
+    if(confirm('Apagar todos os jogadores, grupos e resultados?')){
       S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
-      editingId = null; editingMatch = null; editingGroups = false;
-      cancelEdit();
+      editingMatch = null; editingGroups = false;
+      resetForm();
       persist();
     }
   });
@@ -739,23 +890,8 @@ function doExport(){
   $('players').addEventListener('click', function(e){
     var editBtn = e.target.closest('.edit');
     var removeBtn = e.target.closest('.remove');
-    if(editBtn && !S.drawn){
-      startEdit(editBtn.getAttribute('data-id'));
-    } else if(removeBtn && !S.drawn){
-      var rid = removeBtn.getAttribute('data-id');
-      if(editingId===rid) cancelEdit();
-      S.players = S.players.filter(function(p){return p.id!==rid;});
-      persist();
-    }
-  });
-
-  $('seeds').addEventListener('change', function(e){
-    if(e.target.classList.contains('seed')){
-      var id = e.target.getAttribute('data-id');
-      var p = S.players.find(function(x){return x.id===id;});
-      if(p) p.seed = e.target.checked;
-      render();
-    }
+    if(editBtn){ startEdit(editBtn.getAttribute('data-id')); }
+    else if(removeBtn){ deletePlayer(removeBtn.getAttribute('data-id')); }
   });
 
   function handleMatchClick(e){
@@ -763,7 +899,6 @@ function doExport(){
     var editRes = e.target.closest('.editres');
     var cancelRes = e.target.closest('.cancelres');
     if(saveBtn){
-      saveBtn.disabled = true;
       saveResult(saveBtn.getAttribute('data-id'), saveBtn.getAttribute('data-k')==='true');
       return;
     }
@@ -799,6 +934,7 @@ function doExport(){
         if(!Array.isArray(x.players) || !Array.isArray(x.groups) || !Array.isArray(x.matches)) throw 0;
         S = x;
         editingMatch = null; editingGroups = false;
+        resetForm();
         $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
         $('camp').value = S.camp || '';
         persist();
@@ -818,6 +954,7 @@ function doExport(){
 
   $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
   $('camp').value = S.camp || '';
+  resetForm();
   render();
 })();
 </script>
