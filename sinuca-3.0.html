@@ -24,6 +24,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .player{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left;justify-content:flex-start}.player:last-child{border:0}.grow{flex:1;min-width:0;text-align:left}.player small{display:block;color:var(--muted)}
 .group{border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0;text-align:left}.match{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0}.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.versus{font-weight:700;margin:7px 0}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matchgrid label{font-size:11px}.matchgrid input,.matchgrid select{padding:8px}
 .matchgrid input:disabled,.matchgrid select:disabled{background:#f1f4f1;color:var(--muted)}
+.match-running{border-color:#e8b84b;background:#fffaf0}
+.match-running .matchhead{color:#8a6a17;font-weight:700}
 .phase-title{background:#e8f0ea;color:var(--green);font-weight:700;padding:8px 11px;border-radius:9px;margin:14px 0 8px;font-size:14px}
 .phase-title:first-child{margin-top:0}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--muted)}.num{text-align:center}
@@ -33,17 +35,68 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .edit-form{background:#f8faf8;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
 .edit-form.active{border-color:var(--green);background:#f0f7f2}
 .order-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#startScreen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#12382e,var(--green2))}
+#startScreen h1{color:#fff;font-size:26px;margin:0 0 6px;text-align:center}
+#startScreen p{color:#e0eee6;font-size:14px;margin:0 0 28px;text-align:center}
+.start-buttons{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
+.start-buttons button{padding:16px 20px;border-radius:12px;border:0;font-size:16px;font-weight:700;cursor:pointer}
+.start-buttons .admin{background:#fff;color:var(--green)}
+.start-buttons .viewer{background:var(--gold);color:#5a4a1a}
+#adminLogin{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:20px}
+#adminLogin.active{display:flex}
+#adminLogin .box{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:360px}
+#adminLogin h2{margin:0 0 12px}
+#adminLogin input{margin-bottom:10px}
+.viewer-badge{background:#fff7e4;color:#654e19;border:1px solid #eedca7;border-radius:9px;padding:8px 11px;font-size:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.viewer-badge .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1b6b3a;margin-right:6px}
+.viewer-badge .dot.off{background:#963b34}
+.match-live{border:2px solid var(--green);background:#f0f7f2}
+.match-live .matchhead{color:var(--green);font-weight:700}
+.match-live .versus{font-size:18px}
+.match-past{opacity:.75}
+.score-line{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin-top:6px}
+.score-line .big{font-size:20px}
+.clock-badge{background:#fff3cd;color:#8a6a17;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>Sinuca de Bar — Campeonato</h1><p>Grupos, resultados, classificação e fase eliminatória</p></header>
+
+<div id="startScreen">
+  <h1>Sinuca de Bar — Campeonato</h1>
+  <p>Escolha como deseja acessar</p>
+  <div class="start-buttons">
+    <button class="admin" id="btnAdmin">🔒 Entrar como Admin</button>
+    <button class="viewer" id="btnViewer">👀 Acompanhar campeonato</button>
+  </div>
+</div>
+
+<div id="adminLogin">
+  <div class="box">
+    <h2>Senha do Admin</h2>
+    <input type="password" id="adminPwd" placeholder="Digite a senha" autocomplete="current-password">
+    <div class="actions">
+      <button class="btn" id="pwdOk">Entrar</button>
+      <button class="btn light" id="pwdCancel">Cancelar</button>
+    </div>
+    <p class="hint" id="pwdHint" style="color:#963b34"></p>
+  </div>
+</div>
+
+<div id="appWrap" style="display:none">
+<header><h1 id="hTitle">Sinuca de Bar — Campeonato</h1><p id="hSub">Grupos, resultados, classificação e fase eliminatória</p></header>
 <main>
-<nav class="tabs">
-<button class="active" data-tab="config">Configurações</button><button data-tab="grupos">Grupos</button><button data-tab="resultados">Resultados</button><button data-tab="classificacao">Classificação</button><button data-tab="mata">Mata-mata</button><button data-tab="relatorios">Relatórios</button>
+<nav class="tabs" id="navTabs">
+  <button data-tab="config" data-admin="1">Configurações</button>
+  <button data-tab="grupos" data-admin="1">Grupos</button>
+  <button data-tab="resultados" data-admin="1">Resultados</button>
+  <button data-tab="classificacao">Classificação</button>
+  <button data-tab="mata" data-admin="1">Mata-mata</button>
+  <button data-tab="relatorios">Relatórios</button>
+  <button data-tab="jogos" data-viewer="1">Jogos</button>
 </nav>
 
-<section class="panel active" id="config">
+<section class="panel" id="config">
 <div class="card">
 <h2>Configuração do campeonato</h2>
 <div class="grid"><div><label for="total">Número de participantes</label><select id="total"><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></div><div><label for="camp">Nome do campeonato</label><input id="camp" placeholder="Ex.: Campeonato do Bar"></div></div>
@@ -53,7 +106,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <div class="card">
 <h2>Cadastro de jogadores</h2>
 <p class="hint" id="count"></p>
-
 <div class="edit-form" id="formBox">
   <h3 id="formTitle" style="margin-top:0">Incluir jogador</h3>
   <div class="grid">
@@ -68,7 +120,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
     <button class="btn red" id="clear">Apagar tudo</button>
   </div>
 </div>
-
 <div id="players" style="margin-top:12px"></div>
 </div>
 
@@ -95,6 +146,27 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </div>
 <p class="hint" id="exportStatus"></p>
 </div>
+
+<div class="card">
+<h2>Publicação no GitHub</h2>
+<p class="hint">O app publica automaticamente um JSON sanitizado (sem telefone/e-mail) para os assistentes acompanharem. Configure uma vez; fica salvo neste dispositivo.</p>
+<div class="grid">
+  <div><label for="ghUser">Usuário/organização</label><input id="ghUser" placeholder="ex.: meu-usuario"></div>
+  <div><label for="ghRepo">Repositório</label><input id="ghRepo" placeholder="ex.: sinuca"></div>
+</div>
+<div class="grid">
+  <div><label for="ghBranch">Branch</label><input id="ghBranch" placeholder="main" value="main"></div>
+  <div><label for="ghPath">Caminho do arquivo</label><input id="ghPath" placeholder="publico.json" value="publico.json"></div>
+</div>
+<label for="ghToken">Token do GitHub (fine-grained, Contents: Read and write)</label>
+<input id="ghToken" type="password" placeholder="github_pat_...">
+<div class="actions">
+  <button class="btn" id="ghSave">Salvar configuração</button>
+  <button class="btn light" id="ghPublish">Publicar agora</button>
+  <button class="btn red" id="ghForget">Esquecer token</button>
+</div>
+<p class="hint" id="ghStatus"></p>
+</div>
 </section>
 
 <section class="panel" id="grupos"><div class="card"><h2>Grupos sorteados</h2><div class="actions" id="groupActions"></div><div id="groups" class="empty">Faça o sorteio para ver os grupos.</div></div></section>
@@ -102,14 +174,31 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <section class="panel" id="resultados">
   <div class="card">
     <h2>Resultados das partidas</h2>
-    <p class="hint">Informe o vencedor e quantas bolas do adversário sobraram na mesa. O vencedor recebe 1 ponto pela vitória e soma essas bolas ao seu saldo. Para corrigir um resultado salvo, use "✏️ Corrigir".</p>
+    <p class="hint">Inicie a <b>primeira partida</b> quando ela começar. As partidas seguintes são ativadas automaticamente quando a anterior é finalizada. O vencedor recebe 1 ponto pela vitória e soma as bolas ao seu saldo.</p>
     <div class="order-bar" id="orderBar"></div>
     <div id="matches" class="empty">As partidas serão exibidas após o sorteio.</div>
   </div>
 </section>
 
 <section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><div id="tables" class="empty">A classificação será calculada após os resultados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">A repescagem será calculada após os resultados.</div></div></section>
+
 <section class="panel" id="mata"><div class="card"><h2>Fase eliminatória</h2><p class="hint">A chave é formada depois de todos os resultados da fase de grupos estarem registrados. As fases seguintes aparecem apenas quando todas as partidas da fase anterior estiverem salvas.</p><div class="actions"><button class="btn" id="build">Montar chave eliminatória</button></div><div id="knockout" class="empty">A chave ainda não foi montada.</div></div></section>
+
+<section class="panel" id="jogos">
+  <div class="card">
+    <div class="viewer-badge" id="viewerBadge">
+      <span><span class="dot" id="viewerDot"></span><span id="viewerStatus">Carregando…</span></span>
+      <button class="btn light small" id="viewerRefresh">↻ Atualizar</button>
+    </div>
+    <h2>Jogo em andamento</h2>
+    <div id="liveMatch" class="empty">Nenhum jogo em andamento.</div>
+    <h2 style="margin-top:16px">Anteriores</h2>
+    <div id="prevMatches" class="empty">Sem jogos anteriores.</div>
+    <h2 style="margin-top:16px">Próximos</h2>
+    <div id="nextMatches" class="empty">Sem próximos jogos.</div>
+  </div>
+</section>
+
 <section class="panel" id="relatorios">
   <div class="card">
     <h2>Classificação final</h2>
@@ -123,8 +212,16 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </section>
 <footer>Sinuca de bar: pares contra ímpares; a bola 1 é o castigo final. O aplicativo registra o resultado da partida, sem acompanhar bola por bola.</footer>
 </main>
+</div>
+
 <script>
 "use strict";
+var ADMIN_PASSWORD = 'sinuca2026';
+var VIEWER_REFRESH_MS = 15000;
+var PUBLISH_DEBOUNCE_MS = 2000;
+var GH_CONFIG_KEY = 'sinuca_gh_config';
+var VIEWER_CACHE_KEY = 'sinuca_publico_cache';
+
 var $ = function(id){ return document.getElementById(id); };
 var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
 var editingId = null;
@@ -133,6 +230,12 @@ var editingGroups = false;
 var matchOrderMode = localStorage.getItem('sinuca_order_mode') || 'grupo';
 
 var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final'];
+
+var APP_MODE = null;
+var viewerTimer = null;
+var viewerLastUpdate = null;
+var viewerSourceOffline = false;
+var publishTimer = null;
 
 function esc(x){
   return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){
@@ -150,10 +253,94 @@ function shuffle(a){
 function persist(){
   localStorage.setItem('sinuca_bar_copa', JSON.stringify(S));
   render();
+  schedulePublish();
 }
 function pname(id){
   var p = S.players.find(function(x){return x.id===id;});
   return p ? p.name : '—';
+}
+function formatTime(d){
+  var hh = String(d.getHours()).padStart(2,'0');
+  var mm = String(d.getMinutes()).padStart(2,'0');
+  var ss = String(d.getSeconds()).padStart(2,'0');
+  return hh+':'+mm+':'+ss;
+}
+function formatDateTime(iso){
+  if(!iso) return '';
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return formatTime(d);
+}
+
+// ===== ORDEM GLOBAL DAS PARTIDAS =====
+// Grupos seguem a ordem escolhida (por grupo / um de cada grupo); depois mata-mata na ordem das fases.
+function orderedAllMatches(){
+  var group = orderedGroupMatches();
+  var ko = S.knockout.slice(); // já estão na ordem das fases e dentro da fase
+  return group.concat(ko);
+}
+
+// Retorna a partida "atual" (primeira pendente na ordem global) ou null
+function currentMatch(){
+  var all = orderedAllMatches();
+  for(var i=0;i<all.length;i++){
+    if(!all[i].done) return all[i];
+  }
+  return null;
+}
+
+// Ativa a próxima partida pendente (se ainda não tiver inicio), dado um ponto de referência.
+// Regra: só ativa a PRÓXIMA partida pendente depois da partida concluída.
+function activateNextMatchAfter(justFinished){
+  var all = orderedAllMatches();
+  var idx = all.indexOf(justFinished);
+  if(idx < 0) return;
+  for(var i=idx+1; i<all.length; i++){
+    var m = all[i];
+    if(!m.done){
+      if(!m.inicio) m.inicio = new Date().toISOString();
+      return; // ativa só a próxima
+    }
+  }
+}
+
+// ===== TELA INICIAL =====
+function enterAdmin(){
+  APP_MODE = 'admin';
+  $('startScreen').style.display = 'none';
+  $('adminLogin').classList.remove('active');
+  $('appWrap').style.display = '';
+  document.querySelectorAll('#navTabs button').forEach(function(b){
+    var needsAdmin = b.getAttribute('data-admin') === '1';
+    var isViewerOnly = b.getAttribute('data-viewer') === '1';
+    b.style.display = (needsAdmin || !isViewerOnly) ? '' : 'none';
+  });
+  var jogos = document.querySelector('#navTabs button[data-tab="jogos"]');
+  if(jogos) jogos.style.display = 'none';
+  if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
+  tab('config');
+  loadGhConfigIntoForm();
+}
+function enterViewer(){
+  APP_MODE = 'viewer';
+  $('startScreen').style.display = 'none';
+  $('adminLogin').classList.remove('active');
+  $('appWrap').style.display = '';
+  document.querySelectorAll('#navTabs button').forEach(function(b){
+    var isViewer = b.getAttribute('data-viewer') === '1';
+    var isPublicTab = (b.getAttribute('data-tab') === 'classificacao' || b.getAttribute('data-tab') === 'relatorios');
+    b.style.display = (isViewer || isPublicTab) ? '' : 'none';
+  });
+  $('hSub').textContent = 'Acompanhamento do campeonato';
+  tab('jogos');
+  startViewerRefresh();
+}
+function startViewerRefresh(){
+  if(viewerTimer) clearInterval(viewerTimer);
+  refreshViewerData();
+  viewerTimer = setInterval(function(){
+    if(document.visibilityState === 'visible') refreshViewerData();
+  }, VIEWER_REFRESH_MS);
 }
 function tab(id){
   var panels = document.querySelectorAll('.panel');
@@ -213,10 +400,7 @@ function submitPlayer(){
     if(S.players.length >= Number($('total').value)){ alert('O limite de participantes foi atingido.'); return; }
     S.players.push({
       id:'p'+Date.now()+Math.random().toString(16).slice(2),
-      name:n,
-      phone:$('playerPhone').value.trim(),
-      email:$('playerEmail').value.trim(),
-      seed:seed
+      name:n, phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:seed
     });
     resetForm();
     persist();
@@ -229,22 +413,13 @@ function deletePlayer(id){
   S.players = S.players.filter(function(p){return p.id!==id;});
   persist();
 }
-
-// ===== NOVO CAMPEONATO (mantém jogadores) =====
 function newSeason(){
   if(!S.players.length){ alert('Não há jogadores cadastrados.'); return; }
   if(!confirm('Iniciar um novo campeonato com os mesmos '+S.players.length+' jogadores?\n\nGrupos, resultados, mata-mata e o nome do campeonato atual serão apagados.\nOs jogadores, contatos e marcações de cabeça de chave serão mantidos.')) return;
-  S.groups = [];
-  S.matches = [];
-  S.knockout = [];
-  S.camp = '';
-  S.drawn = false;
-  editingMatch = null;
-  editingGroups = false;
-  resetForm();
-  $('camp').value = '';
-  persist();
-  tab('config');
+  S.groups = []; S.matches = []; S.knockout = []; S.camp = ''; S.drawn = false;
+  editingMatch = null; editingGroups = false;
+  resetForm(); $('camp').value = '';
+  persist(); tab('config');
   alert('Novo campeonato pronto! Os jogadores foram mantidos.');
 }
 
@@ -261,9 +436,7 @@ function drawGroups(){
   for(var g=0; g<numGroups; g++) gs.push({name:String.fromCharCode(65+g), players:[]});
   var shuffledHeads = shuffle(heads);
   var groupOrder = shuffle(Array.from({length:numGroups}, function(_, i){return i;}));
-  shuffledHeads.forEach(function(p, i){
-    gs[groupOrder[i % numGroups]].players.push(p.id);
-  });
+  shuffledHeads.forEach(function(p, i){ gs[groupOrder[i % numGroups]].players.push(p.id); });
   var rest = shuffle(S.players.filter(function(p){return !p.seed;}));
   var slots = [];
   gs.forEach(function(g, gi){
@@ -277,18 +450,18 @@ function drawGroups(){
   rebuildGroupMatches();
   S.knockout = [];
   S.drawn = true;
-  editingMatch = null;
-  editingGroups = false;
+  editingMatch = null; editingGroups = false;
   persist();
   tab('grupos');
 }
 function rebuildGroupMatches(){
   var oldResults = {};
   S.matches.forEach(function(m){
-    if(m.done){
-      var key = [m.a, m.b].sort().join('|');
-      oldResults[key] = {winner:m.winner, balls:m.balls, done:true};
-    }
+    var key = [m.a, m.b].sort().join('|');
+    oldResults[key] = {
+      winner:m.winner, balls:m.balls, done:m.done,
+      inicio:m.inicio||null, fim:m.fim||null
+    };
   });
   var newMatches = [];
   S.groups.forEach(function(g){
@@ -296,15 +469,17 @@ function rebuildGroupMatches(){
       for(var j=i+1;j<g.players.length;j++){
         var a = g.players[i], b = g.players[j];
         var key = [a,b].sort().join('|');
-        var prev = oldResults[key];
-        newMatches.push({id:'m'+(newMatches.length+1), group:g.name, a:a, b:b,
-          winner: prev ? prev.winner : '', balls: prev ? prev.balls : '', done: prev ? true : false});
+        var prev = oldResults[key] || {winner:'', balls:'', done:false, inicio:null, fim:null};
+        newMatches.push({
+          id:'m'+(newMatches.length+1), group:g.name, a:a, b:b,
+          winner: prev.winner, balls: prev.balls, done: prev.done,
+          inicio: prev.inicio, fim: prev.fim
+        });
       }
     }
   });
   S.matches = newMatches;
 }
-
 function toggleEditGroups(){
   if(!S.drawn){ alert('Faça o sorteio primeiro.'); return; }
   if(!editingGroups){
@@ -335,7 +510,7 @@ function movePlayerToGroup(pid, newGroupName){
   render();
 }
 
-// ===== ORDENAÇÃO DAS PARTIDAS DE GRUPO =====
+// ===== ORDENAÇÃO (grupo) =====
 function orderedGroupMatches(){
   if(matchOrderMode === 'grupo'){
     var byGroup = {};
@@ -378,10 +553,13 @@ function orderedGroupMatches(){
 function setMatchOrderMode(mode){
   matchOrderMode = mode;
   localStorage.setItem('sinuca_order_mode', mode);
+  // Se mudou a ordem e não há nenhuma partida em andamento, mantém a primeira pendente como atual
+  // (não força inicio — respeitamos a regra: só ativa manualmente a primeira)
   render();
+  schedulePublish();
 }
 
-// ===== ESTATÍSTICAS E CLASSIFICAÇÃO =====
+// ===== ESTATÍSTICAS =====
 function stats(){
   var o = {};
   S.players.forEach(function(p){
@@ -429,7 +607,6 @@ function qualify(){
   rest.sort(function(a,b){ return (b.points-a.points) || (b.saldo-a.saldo) || a.name.localeCompare(b.name); });
   return {direct:directPlayers, repechage:rest.slice(0, spots), spots:spots, all:directPlayers.concat(rest.slice(0, spots))};
 }
-
 function table(rows){
   var html = '<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Grupo</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
   rows.forEach(function(p,i){
@@ -439,14 +616,27 @@ function table(rows){
   return html;
 }
 
+// ===== CARD DE PARTIDA (admin) =====
+// Regra: o botão ▶ Iniciar só aparece na partida "atual" (primeira pendente da ordem)
+// e somente se ela ainda não foi iniciada. As demais são ativadas automaticamente.
 function matchCard(m, knock){
   knock = !!knock;
   var isEditing = editingMatch && editingMatch.id===m.id && editingMatch.k===knock;
   var lock = m.done && !isEditing;
   var kAttr = knock ? 'true' : 'false';
-  var html = '<div class="match">';
-  html += '<div class="matchhead"><span>'+(knock?esc(m.round):'Grupo '+esc(m.group))+'</span><span>'+(m.done?'Salvo':'Pendente')+(isEditing?' • editando':'')+'</span></div>';
+  var running = m.inicio && !m.fim;
+  var cur = currentMatch();
+  var isCurrent = cur && cur.id === m.id;
+  var showStart = isCurrent && !m.inicio && !m.done;
+
+  var html = '<div class="match'+(running?' match-running':'')+'">';
+  var statusTxt = m.done ? 'Salvo' : (running ? 'EM ANDAMENTO' : (isCurrent ? 'PRÓXIMA' : 'Aguardando'));
+  if(isEditing) statusTxt += ' • editando';
+  html += '<div class="matchhead"><span>'+(knock?esc(m.round):'Grupo '+esc(m.group))+'</span><span>'+statusTxt+'</span></div>';
   html += '<div class="versus">'+esc(pname(m.a))+' × '+esc(pname(m.b))+'</div>';
+  if(m.inicio){
+    html += '<div class="hint">Início: '+formatTime(new Date(m.inicio))+(m.fim ? ' • Fim: '+formatTime(new Date(m.fim)) : ' • <span class="clock-badge">em andamento</span>')+'</div>';
+  }
   html += '<div class="matchgrid">';
   html += '<div><label>Quem venceu?</label><select class="winner" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'>';
   html += '<option value="">Selecione</option>';
@@ -456,6 +646,9 @@ function matchCard(m, knock){
   html += '<div><label>Bolas do adversário que sobraram</label><input class="balls" type="number" min="0" max="15" inputmode="numeric" placeholder="0" value="'+(m.balls==null?'':m.balls)+'" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'></div>';
   html += '</div>';
   html += '<div class="actions">';
+  if(showStart){
+    html += '<button class="btn light small start" data-id="'+m.id+'" data-k="'+kAttr+'">▶ Iniciar partida</button>';
+  }
   html += '<button class="btn small save" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'>Salvar resultado</button>';
   if(m.done && !isEditing){
     html += '<button class="btn light small editres" data-id="'+m.id+'" data-k="'+kAttr+'">✏️ Corrigir</button>';
@@ -465,6 +658,24 @@ function matchCard(m, knock){
   }
   html += '</div></div>';
   return html;
+}
+
+function startMatch(id, k){
+  var isK = !!k;
+  var list = isK ? S.knockout : S.matches;
+  var m = list.find(function(x){return x.id===id;});
+  if(!m || m.done || m.inicio) return;
+  // Só permite iniciar a partida atual (primeira pendente da ordem)
+  var cur = currentMatch();
+  if(!cur || cur.id !== m.id){
+    alert('Só é possível iniciar a próxima partida da sequência.');
+    return;
+  }
+  m.inicio = new Date().toISOString();
+  persist();
+  // Publica imediatamente para o assistente ver rápido (sem esperar o debounce)
+  var cfg = getGhConfig();
+  if(cfg.token) publishToGitHub();
 }
 
 function saveResult(id, k){
@@ -480,22 +691,28 @@ function saveResult(id, k){
   if(balls==='' || !Number.isInteger(+balls) || +balls<0 || +balls>15){
     alert('Informe um número de bolas entre 0 e 15.'); return false;
   }
-
   if(isK && m.done){
-    var phaseRound = m.round;
-    var phaseIdx = PHASE_ORDER.indexOf(phaseRound);
+    var phaseIdx = PHASE_ORDER.indexOf(m.round);
     var kept = S.knockout.filter(function(x){
       var xi = PHASE_ORDER.indexOf(x.round);
       return xi <= phaseIdx;
     });
-    var later = kept.filter(function(x){ return x.round === phaseRound && x.id !== m.id; });
+    var later = kept.filter(function(x){ return x.round === m.round && x.id !== m.id; });
     if(later.length && !confirm('Corrigir este resultado apagará as fases seguintes já geradas (elas serão recriadas a partir dos vencedores). Continuar?')) return false;
     S.knockout = kept;
   }
   m.winner = winner;
   m.balls = +balls;
   m.done = true;
+  if(!m.inicio) m.inicio = new Date().toISOString(); // se salvou sem iniciar
+  if(!m.fim) m.fim = new Date().toISOString();
   if(isK) advance();
+
+  // Ativa automaticamente a próxima partida da sequência (se ainda não iniciada)
+  // Para o mata-mata, a próxima pode ter sido criada por advance(); por isso reordenamos
+  // e consideramos a ordem global atualizada.
+  activateNextMatchAfter(m);
+
   editingMatch = null;
   persist();
   return true;
@@ -522,7 +739,7 @@ function advance(){
   for(var i=0; i<winners.length; i+=2){
     if(winners[i+1]){
       next.push({id:'k'+(S.knockout.length + next.length + 1), round: nextRound,
-        a: winners[i], b: winners[i+1], winner:'', balls:'', done:false});
+        a: winners[i], b: winners[i+1], winner:'', balls:'', done:false, inicio:null, fim:null});
     }
   }
   if(next.length) S.knockout = S.knockout.concat(next);
@@ -535,12 +752,10 @@ function buildKnockout(){
   var n = q.all.length;
   if([4,8,16].indexOf(n) < 0){ alert('Não foi possível montar uma chave válida.'); return; }
   if(!confirm('Serão classificados '+n+' jogadores. Montar a chave?')) return;
-
   var first = q.direct.filter(function(p){return p.place===1;});
   var second = q.direct.filter(function(p){return p.place===2;});
   var rep = q.repechage;
   var pairs = [];
-
   if(n===4){
     pairs = [[first[0], second[1]], [first[1], second[0]]];
   } else {
@@ -566,7 +781,7 @@ function buildKnockout(){
   }
   var firstRound = n===4 ? 'Semifinal' : n===8 ? 'Quartas de final' : 'Oitavas de final';
   S.knockout = pairs.map(function(p,i){
-    return {id:'k'+(i+1), round:firstRound, a:p[0].id, b:p[1].id, winner:'', balls:'', done:false};
+    return {id:'k'+(i+1), round:firstRound, a:p[0].id, b:p[1].id, winner:'', balls:'', done:false, inicio:null, fim:null};
   });
   editingMatch = null;
   persist();
@@ -579,24 +794,18 @@ function finalRanking(){
   var finals = S.knockout.filter(function(m){ return m.round === 'Final' && m.done; });
   if(!finals.length) return result;
   var finalMatch = finals[0];
-
   var st = stats();
-  function statOf(id){
-    return st[id] || {name:pname(id), group:'', wins:0, points:0, saldo:0, losses:0};
-  }
+  function statOf(id){ return st[id] || {name:pname(id), group:'', wins:0, points:0, saldo:0, losses:0}; }
   function cmpByStats(aId, bId){
     var A = statOf(aId), B = statOf(bId);
     return (B.points - A.points) || (B.saldo - A.saldo) || A.name.localeCompare(B.name);
   }
-
   var ranking = [];
   ranking.push({id: finalMatch.winner, label:'Campeão', phase:'Final'});
   var vice = (finalMatch.winner === finalMatch.a) ? finalMatch.b : finalMatch.a;
   ranking.push({id: vice, label:'Vice-campeão', phase:'Final'});
-
   var knockoutIds = {};
   ranking.forEach(function(r){ knockoutIds[r.id] = true; });
-
   for(var pi = PHASE_ORDER.length - 2; pi >= 0; pi--){
     var roundName = PHASE_ORDER[pi];
     var losers = [];
@@ -612,7 +821,6 @@ function finalRanking(){
       knockoutIds[id] = true;
     });
   }
-
   var remaining = [];
   S.players.forEach(function(p){
     if(!knockoutIds[p.id]) remaining.push(p.id);
@@ -621,11 +829,9 @@ function finalRanking(){
   remaining.forEach(function(id){
     ranking.push({id:id, label:'Fase de grupos', phase:'Grupos'});
   });
-
   ranking.forEach(function(r, i){ r.place = i+1; });
   return {complete:true, ranking:ranking};
 }
-
 function renderFinalRanking(){
   var res = finalRanking();
   var el = $('finalRanking');
@@ -636,9 +842,7 @@ function renderFinalRanking(){
     return;
   }
   el.className = '';
-  var html = '<div class="scroll"><table><thead><tr>' +
-    '<th>Pos.</th><th>Jogador</th><th>Grupo</th><th>Fase</th><th class="num">Vit.</th><th class="num">Saldo</th>' +
-    '</tr></thead><tbody>';
+  var html = '<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Grupo</th><th>Fase</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
   var st = stats();
   res.ranking.forEach(function(r){
     var s = st[r.id] || {wins:0, saldo:0, group:''};
@@ -654,21 +858,18 @@ function renderFinalRanking(){
   html += '</tbody></table></div>';
   el.innerHTML = html;
 }
-
 function renderSummary(){
   var el = $('summary');
   if(!el) return;
-  var totalPlayers = S.players.length;
   var groupMatchesDone = S.matches.filter(function(m){return m.done;}).length;
   var groupMatchesTotal = S.matches.length;
   var koMatchesDone = S.knockout.filter(function(m){return m.done;}).length;
   var koMatchesTotal = S.knockout.length;
   var res = finalRanking();
   var champion = res.complete ? pname(res.ranking[0].id) : null;
-
   var html = '<div class="scroll"><table><tbody>';
   html += '<tr><th>Campeonato</th><td>'+esc(S.camp||'(sem nome)')+'</td></tr>';
-  html += '<tr><th>Participantes</th><td>'+totalPlayers+'</td></tr>';
+  html += '<tr><th>Participantes</th><td>'+S.players.length+'</td></tr>';
   html += '<tr><th>Grupos</th><td>'+S.groups.length+'</td></tr>';
   html += '<tr><th>Partidas de grupo</th><td>'+groupMatchesDone+' / '+groupMatchesTotal+' concluídas</td></tr>';
   html += '<tr><th>Partidas eliminatórias</th><td>'+koMatchesDone+' / '+koMatchesTotal+' concluídas</td></tr>';
@@ -679,16 +880,15 @@ function renderSummary(){
   el.innerHTML = html;
 }
 
-// ===== RENDER GERAL =====
+// ===== RENDER (admin) =====
 function render(){
+  if(APP_MODE !== 'admin') return;
   var drawBtn = $('draw');
   if(drawBtn){
     drawBtn.disabled = S.drawn;
     drawBtn.textContent = S.drawn ? 'Sorteio já realizado' : 'Sortear grupos e partidas';
   }
-
   $('count').textContent = S.players.length + ' de ' + $('total').value + ' participantes cadastrados';
-
   var playersHtml = '';
   if(S.players.length){
     S.players.forEach(function(p){
@@ -699,11 +899,8 @@ function render(){
       playersHtml += '<button class="btn red small remove" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Excluir">🗑️</button>';
       playersHtml += '</div>';
     });
-  } else {
-    playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>';
-  }
+  } else { playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>'; }
   $('players').innerHTML = playersHtml;
-
   if(editingId && !S.players.some(function(p){return p.id===editingId;})) resetForm();
 
   var ga = $('groupActions');
@@ -715,11 +912,8 @@ function render(){
       var eg = $('editGroups'); if(eg) eg.onclick = toggleEditGroups;
       var sg = $('saveGroups'); if(sg) sg.onclick = toggleEditGroups;
       var cg = $('cancelGroups'); if(cg) cg.onclick = function(){ editingGroups = false; render(); };
-    } else {
-      ga.innerHTML = '';
-    }
+    } else { ga.innerHTML = ''; }
   }
-
   if(S.groups.length){
     var gh = '';
     S.groups.forEach(function(g){
@@ -749,7 +943,6 @@ function render(){
   } else {
     $('groups').innerHTML = '<div class="empty">Faça o sorteio para ver os grupos.</div>';
   }
-
   var orderBar = $('orderBar');
   if(orderBar){
     if(S.matches.length && S.matches.length > 4){
@@ -761,37 +954,27 @@ function render(){
       for(var oi=0; oi<ob.length; oi++){
         ob[oi].onclick = function(){ setMatchOrderMode(this.getAttribute('data-order')); };
       }
-    } else {
-      orderBar.innerHTML = '';
-    }
+    } else { orderBar.innerHTML = ''; }
   }
-
   if(S.matches.length){
     var ordered = orderedGroupMatches();
     $('matches').innerHTML = ordered.map(function(m){return matchCard(m,false);}).join('');
   } else {
     $('matches').innerHTML = '<div class="empty">As partidas serão exibidas após o sorteio.</div>';
   }
-
   if(S.groups.length){
     var th = '';
     S.groups.forEach(function(g){
       th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g))+'</div>';
     });
     $('tables').innerHTML = th;
-  } else {
-    $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>';
-  }
-
+  } else { $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>'; }
   var q = qualify();
   if(q){
     var rp = '<p class="hint">Classificados diretamente: '+q.direct.length+' • Vagas de repescagem: '+q.spots+'</p>';
     rp += q.repechage.length ? table(q.repechage) : '<p class="muted">Este formato não precisa de repescagem.</p>';
     $('repechage').innerHTML = rp;
-  } else {
-    $('repechage').innerHTML = '<div class="empty">A repescagem será calculada após os resultados.</div>';
-  }
-
+  } else { $('repechage').innerHTML = '<div class="empty">A repescagem será calculada após os resultados.</div>'; }
   if(S.knockout.length){
     var byPhase = {};
     S.knockout.forEach(function(m){
@@ -805,24 +988,15 @@ function render(){
       byPhase[r].forEach(function(m){ kh += matchCard(m, true); });
     });
     $('knockout').innerHTML = kh;
-  } else {
-    $('knockout').innerHTML = '<div class="empty">A chave ainda não foi montada.</div>';
-  }
-
+  } else { $('knockout').innerHTML = '<div class="empty">A chave ainda não foi montada.</div>'; }
   renderFinalRanking();
   renderSummary();
 }
 
-// ===== BACKUP (com nome do campeonato + data) =====
+// ===== BACKUP =====
 function slugify(s){
-  // Remove acentos, substitui espaços por _, remove caracteres não seguros para nome de arquivo
   var semAcento = s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
-  return semAcento
-    .replace(/[^a-zA-Z0-9 _-]/g, '')
-    .replace(/\s+/g, '_')
-    .replace(/_+/g, '_')
-    .replace(/^_+|_+$/g, '')
-    .slice(0, 60);
+  return semAcento.replace(/[^a-zA-Z0-9 _-]/g, '').replace(/\s+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
 }
 function doExport(){
   var status = $('exportStatus');
@@ -830,17 +1004,12 @@ function doExport(){
   try{
     var data = JSON.stringify(S, null, 2);
     var today = new Date();
-    var y = today.getFullYear();
-    var m = String(today.getMonth()+1).padStart(2,'0');
-    var d = String(today.getDate()).padStart(2,'0');
-    var dateStr = y + '-' + m + '-' + d;
+    var dateStr = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
     var baseName = (S.camp && S.camp.trim()) ? slugify(S.camp.trim()) : 'backup_sinuca_bar';
     if(!baseName) baseName = 'backup_sinuca_bar';
     var filename = baseName + '_' + dateStr + '.json';
-
     var blob = new Blob([data], {type:'application/json;charset=utf-8'});
-    var url = null;
-    var usedFallback = false;
+    var url = null, usedFallback = false;
     try{ url = URL.createObjectURL(blob); }catch(_){ url = null; }
     var a = document.createElement('a');
     a.href = url || ('data:application/json;charset=utf-8,' + encodeURIComponent(data));
@@ -851,27 +1020,313 @@ function doExport(){
     catch(_){ usedFallback = true; window.open('data:application/json;charset=utf-8,' + encodeURIComponent(data), '_blank'); }
     document.body.removeChild(a);
     if(url) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(_){} }, 1500);
-    if(status){
-      status.style.color = '#1b6b3a';
-      status.textContent = '✔ Backup exportado: ' + filename + (usedFallback ? ' (via janela)' : '');
-    }
-    alert('Backup exportado com sucesso!\nArquivo: ' + filename + '\n\nSe o download não apareceu, verifique a pasta de downloads do navegador.');
+    if(status){ status.style.color = '#1b6b3a'; status.textContent = '✔ Backup exportado: ' + filename; }
+    alert('Backup exportado com sucesso!\nArquivo: ' + filename);
   }catch(err){
-    if(status){
-      status.style.color = '#963b34';
-      status.textContent = '✖ Falha ao exportar: ' + (err && err.message ? err.message : 'erro desconhecido');
-    }
-    alert('Não foi possível exportar o backup.\n' + (err && err.message ? err.message : ''));
+    if(status){ status.style.color = '#963b34'; status.textContent = '✖ Falha ao exportar: ' + (err && err.message ? err.message : 'erro'); }
+    alert('Não foi possível exportar o backup.');
   }
 }
 
-(function init(){
-  var tabButtons = document.querySelectorAll('.tabs button');
-  for(var i=0;i<tabButtons.length;i++){
-    tabButtons[i].addEventListener('click', function(){
-      tab(this.getAttribute('data-tab'));
-    });
+// ===== GITHUB =====
+function getGhConfig(){
+  try{
+    var raw = localStorage.getItem(GH_CONFIG_KEY);
+    return raw ? JSON.parse(raw) : {user:'', repo:'', branch:'main', path:'publico.json', token:''};
+  }catch(_){ return {user:'', repo:'', branch:'main', path:'publico.json', token:''}; }
+}
+function saveGhConfig(cfg){ localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg)); }
+function loadGhConfigIntoForm(){
+  var cfg = getGhConfig();
+  if($('ghUser')) $('ghUser').value = cfg.user || '';
+  if($('ghRepo')) $('ghRepo').value = cfg.repo || '';
+  if($('ghBranch')) $('ghBranch').value = cfg.branch || 'main';
+  if($('ghPath')) $('ghPath').value = cfg.path || 'publico.json';
+  if($('ghToken')) $('ghToken').value = cfg.token || '';
+  updateGhStatus();
+}
+function readGhConfigFromForm(){
+  return {
+    user: $('ghUser').value.trim(),
+    repo: $('ghRepo').value.trim(),
+    branch: $('ghBranch').value.trim() || 'main',
+    path: $('ghPath').value.trim() || 'publico.json',
+    token: $('ghToken').value.trim()
+  };
+}
+function updateGhStatus(msg, isError){
+  var el = $('ghStatus');
+  if(!el) return;
+  if(msg){ el.style.color = isError ? '#963b34' : '#1b6b3a'; el.textContent = msg; return; }
+  var cfg = getGhConfig();
+  if(cfg.user && cfg.repo && cfg.token){
+    el.style.color = '#1b6b3a';
+    el.textContent = '✔ Configurado para ' + cfg.user + '/' + cfg.repo + ' (' + cfg.path + ')';
+  } else {
+    el.style.color = '#963b34';
+    el.textContent = '⚠ Não configurado. Preencha usuário, repositório e token para publicar.';
   }
+}
+
+function buildPublicJson(){
+  var all = orderedAllMatches();
+  var ordem = all.map(function(m){ return m.id; });
+  var jogos = [];
+  all.forEach(function(m){
+    var isGroup = (typeof m.group === 'string');
+    jogos.push({
+      id: m.id, fase: isGroup ? 'grupo' : m.round,
+      grupo: isGroup ? m.group : undefined,
+      a: pname(m.a), b: pname(m.b),
+      vencedor: m.done ? pname(m.winner) : null,
+      bolas: m.done ? Number(m.balls) : null,
+      status: m.done ? 'salvo' : (m.inicio ? 'em_andamento' : 'pendente'),
+      inicio: m.inicio || null,
+      fim: m.fim || null
+    });
+  });
+  var classificacao = [];
+  S.groups.forEach(function(g){
+    groupRank(g).forEach(function(p, i){
+      classificacao.push({grupo: g.name, posicao: i+1, nome: p.name, vitorias: p.wins, saldo: p.saldo});
+    });
+  });
+  var chave = [];
+  S.knockout.forEach(function(m){
+    chave.push({
+      fase: m.round, a: pname(m.a), b: pname(m.b),
+      vencedor: m.done ? pname(m.winner) : null,
+      bolas: m.done ? Number(m.balls) : null,
+      status: m.done ? 'salvo' : (m.inicio ? 'em_andamento' : 'pendente'),
+      inicio: m.inicio || null,
+      fim: m.fim || null
+    });
+  });
+  var res = finalRanking();
+  var campeao = res.complete ? pname(res.ranking[0].id) : null;
+  return {
+    camp: S.camp || '',
+    atualizadoEm: new Date().toISOString(),
+    ordem: ordem,
+    jogos: jogos,
+    classificacao: classificacao,
+    chave: chave,
+    campeao: campeao
+  };
+}
+function utf8ToBase64(str){ return btoa(unescape(encodeURIComponent(str))); }
+
+function publishToGitHub(){
+  var cfg = readGhConfigFromForm();
+  if(!cfg.user || !cfg.repo || !cfg.token){
+    updateGhStatus('⚠ Preencha usuário, repositório e token antes de publicar.', true);
+    return;
+  }
+  saveGhConfig(cfg);
+  updateGhStatus('⏳ Publicando…', false);
+  var apiUrl = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo + '/contents/' + encodeURIComponent(cfg.path);
+  var headers = {
+    'Authorization': 'Bearer ' + cfg.token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  var content = utf8ToBase64(JSON.stringify(buildPublicJson(), null, 2));
+  fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), {headers:headers})
+    .then(function(r){ return r.status === 404 ? {sha:null} : r.json().then(function(j){ return {sha:j.sha}; }); })
+    .then(function(info){
+      var body = {
+        message: 'Atualiza publico.json (' + new Date().toISOString() + ')',
+        content: content,
+        branch: cfg.branch
+      };
+      if(info.sha) body.sha = info.sha;
+      return fetch(apiUrl, {
+        method: 'PUT',
+        headers: Object.assign({'Content-Type':'application/json'}, headers),
+        body: JSON.stringify(body)
+      });
+    })
+    .then(function(r){
+      if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+': '+t.slice(0,200)); });
+      updateGhStatus('✔ Publicado às ' + formatTime(new Date()), false);
+    })
+    .catch(function(err){
+      updateGhStatus('✖ Falha ao publicar: ' + err.message, true);
+    });
+}
+function schedulePublish(){
+  if(APP_MODE !== 'admin') return;
+  var cfg = getGhConfig();
+  if(!cfg.user || !cfg.repo || !cfg.token) return;
+  if(publishTimer) clearTimeout(publishTimer);
+  publishTimer = setTimeout(function(){ publishTimer = null; publishToGitHub(); }, PUBLISH_DEBOUNCE_MS);
+}
+
+// ===== MODO ASSISTENTE =====
+function renderViewerBadge(){
+  var badge = $('viewerStatus');
+  var dot = $('viewerDot');
+  if(!badge || !dot) return;
+  if(viewerSourceOffline){
+    dot.className = 'dot off';
+    badge.textContent = 'Sem conexão — exibindo dados de ' + (viewerLastUpdate || 'cache');
+  } else if(viewerLastUpdate){
+    dot.className = 'dot';
+    badge.textContent = 'Atualizado às ' + viewerLastUpdate;
+  } else {
+    dot.className = 'dot off';
+    badge.textContent = 'Carregando…';
+  }
+}
+function refreshViewerData(){
+  var cfg = getGhConfig();
+  var base = '';
+  if(cfg.user && cfg.repo && cfg.path){
+    base = 'https://raw.githubusercontent.com/' + cfg.user + '/' + cfg.repo + '/' + (cfg.branch||'main') + '/' + cfg.path;
+  } else {
+    base = 'publico.json';
+  }
+  var url = base + '?t=' + Date.now();
+  fetch(url, {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(data){
+      viewerSourceOffline = false;
+      viewerLastUpdate = formatTime(new Date(data.atualizadoEm || Date.now()));
+      try{ localStorage.setItem(VIEWER_CACHE_KEY, JSON.stringify(data)); }catch(_){}
+      renderViewer(data);
+      renderViewerBadge();
+    })
+    .catch(function(){
+      viewerSourceOffline = true;
+      var cached = null;
+      try{ cached = JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY)); }catch(_){}
+      if(cached){
+        if(cached.atualizadoEm) viewerLastUpdate = formatTime(new Date(cached.atualizadoEm));
+        renderViewer(cached);
+      }
+      renderViewerBadge();
+    });
+}
+
+function renderViewer(data){
+  if(!data || !Array.isArray(data.jogos)) return;
+  var jogos = data.jogos;
+  var ordem = Array.isArray(data.ordem) && data.ordem.length ? data.ordem : jogos.map(function(j){return j.id;});
+
+  // Jogo em andamento: prioridade para status "em_andamento" (inicio sem fim)
+  var running = jogos.filter(function(j){ return j.status === 'em_andamento'; });
+  var live = running.length ? running[0] : null;
+
+  // Fallback: primeiro pendente na ordem
+  var liveIdx = -1;
+  if(!live){
+    for(var i=0;i<ordem.length;i++){
+      var j = jogos.find(function(x){return x.id===ordem[i];});
+      if(j && j.status === 'pendente'){ live = j; liveIdx = i; break; }
+    }
+  } else {
+    liveIdx = ordem.indexOf(live.id);
+  }
+
+  var prev = [];
+  if(liveIdx>0){
+    for(var p=liveIdx-1;p>=0 && prev.length<2;p--){
+      var pj = jogos.find(function(x){return x.id===ordem[p];});
+      if(pj && pj.status==='salvo') prev.push(pj);
+    }
+  }
+  var next = [];
+  if(liveIdx>=0){
+    for(var n=liveIdx+1;n<ordem.length && next.length<2;n++){
+      var nj = jogos.find(function(x){return x.id===ordem[n];});
+      if(nj && nj.status==='pendente') next.push(nj);
+    }
+  }
+  $('liveMatch').innerHTML = live ? viewerCard(live, 'live') : '<div class="empty">Nenhum jogo em andamento.</div>';
+  $('prevMatches').innerHTML = prev.length ? prev.map(function(j){return viewerCard(j,'past');}).join('') : '<div class="empty">Sem jogos anteriores.</div>';
+  $('nextMatches').innerHTML = next.length ? next.map(function(j){return viewerCard(j,'next');}).join('') : '<div class="empty">Sem próximos jogos.</div>';
+
+  var cls = Array.isArray(data.classificacao) ? data.classificacao : [];
+  if(cls.length){
+    var byGroup = {};
+    cls.forEach(function(c){
+      if(!byGroup[c.grupo]) byGroup[c.grupo] = [];
+      byGroup[c.grupo].push(c);
+    });
+    var html = '';
+    Object.keys(byGroup).sort().forEach(function(g){
+      html += '<div class="group"><h3>Grupo '+g+'</h3><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
+      byGroup[g].sort(function(a,b){return a.posicao-b.posicao;}).forEach(function(c){
+        html += '<tr><td>'+c.posicao+'</td><td><b>'+esc(c.nome)+'</b></td><td class="num">'+c.vitorias+'</td><td class="num">'+(c.saldo>0?'+':'')+c.saldo+'</td></tr>';
+      });
+      html += '</tbody></table></div></div>';
+    });
+    $('tables').innerHTML = html;
+  } else { $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>'; }
+  $('repechage').innerHTML = '';
+
+  if(data.campeao){
+    var campeonato = data.camp || '(sem nome)';
+    var html2 = '<div class="scroll"><table><tbody>';
+    html2 += '<tr><th>Campeonato</th><td>'+esc(campeonato)+'</td></tr>';
+    html2 += '<tr><th>Campeão</th><td><b>'+esc(data.campeao)+'</b> 🏆</td></tr>';
+    html2 += '</tbody></table></div>';
+    $('finalRanking').innerHTML = html2;
+    $('finalRanking').className = '';
+    $('summary').innerHTML = '<p class="hint">Campeonato encerrado.</p>';
+    $('summary').className = '';
+  } else {
+    $('finalRanking').className = 'empty';
+    $('finalRanking').innerHTML = 'O campeonato ainda não foi concluído.';
+    $('summary').className = 'empty';
+    $('summary').innerHTML = 'Sem dados para exibir.';
+  }
+}
+
+function viewerCard(j, kind){
+  var cls = 'match';
+  if(kind==='live') cls += ' match-live';
+  if(kind==='past') cls += ' match-past';
+  var header = j.fase === 'grupo' ? ('Grupo ' + (j.grupo||'')) : (j.fase||'');
+  var html = '<div class="'+cls+'">';
+  html += '<div class="matchhead"><span>'+esc(header)+'</span><span>'+(j.status==='salvo'?'Salvo':(j.status==='em_andamento'?'EM ANDAMENTO':'Pendente'))+'</span></div>';
+  html += '<div class="versus">'+esc(j.a)+' × '+esc(j.b)+'</div>';
+  if(j.inicio){
+    html += '<div class="hint">Início: '+formatDateTime(j.inicio)+(j.fim ? ' • Fim: '+formatDateTime(j.fim) : '')+'</div>';
+  }
+  if(j.status==='salvo'){
+    html += '<div class="score-line"><span>Vencedor: <span class="big">'+esc(j.vencedor)+'</span></span><span>Bolas: '+j.bolas+'</span></div>';
+  } else if(j.status==='em_andamento'){
+    html += '<div class="hint" style="margin-top:6px"><span class="clock-badge">Em andamento</span></div>';
+  } else {
+    html += '<div class="hint" style="margin-top:6px">Aguardando resultado</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+// ===== INIT =====
+(function init(){
+  try{
+    var old = JSON.parse(localStorage.getItem('sinuca_bar_copa'));
+    if(old) S = Object.assign({}, S, old);
+  }catch(_){}
+  $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
+  $('camp').value = S.camp || '';
+  resetForm();
+
+  $('btnAdmin').onclick = function(){ $('adminLogin').classList.add('active'); $('adminPwd').value=''; $('pwdHint').textContent=''; $('adminPwd').focus(); };
+  $('btnViewer').onclick = function(){ enterViewer(); };
+  $('pwdCancel').onclick = function(){ $('adminLogin').classList.remove('active'); };
+  $('pwdOk').onclick = function(){
+    if($('adminPwd').value === ADMIN_PASSWORD){ enterAdmin(); }
+    else { $('pwdHint').textContent = 'Senha incorreta.'; }
+  };
+  $('adminPwd').addEventListener('keydown', function(e){ if(e.key==='Enter') $('pwdOk').click(); });
+
+  document.querySelectorAll('#navTabs button').forEach(function(b){
+    b.addEventListener('click', function(){ tab(this.getAttribute('data-tab')); });
+  });
 
   $('add').addEventListener('click', submitPlayer);
   $('cancel').addEventListener('click', function(){ resetForm(); });
@@ -886,7 +1341,6 @@ function doExport(){
       persist();
     }
   });
-
   $('players').addEventListener('click', function(e){
     var editBtn = e.target.closest('.edit');
     var removeBtn = e.target.closest('.remove');
@@ -895,18 +1349,19 @@ function doExport(){
   });
 
   function handleMatchClick(e){
+    var startBtn = e.target.closest('.start');
     var saveBtn = e.target.closest('.save');
     var editRes = e.target.closest('.editres');
     var cancelRes = e.target.closest('.cancelres');
-    if(saveBtn){
-      saveResult(saveBtn.getAttribute('data-id'), saveBtn.getAttribute('data-k')==='true');
+    if(startBtn){
+      startMatch(startBtn.getAttribute('data-id'), startBtn.getAttribute('data-k')==='true');
       return;
     }
+    if(saveBtn){ saveResult(saveBtn.getAttribute('data-id'), saveBtn.getAttribute('data-k')==='true'); return; }
     if(editRes){
       editingMatch = {id:editRes.getAttribute('data-id'), k:editRes.getAttribute('data-k')==='true'};
       render();
-      var c = editRes.closest('.match');
-      if(c) c.scrollIntoView({behavior:'smooth', block:'center'});
+      var c = editRes.closest('.match'); if(c) c.scrollIntoView({behavior:'smooth', block:'center'});
       return;
     }
     if(cancelRes){ editingMatch = null; render(); return; }
@@ -921,9 +1376,7 @@ function doExport(){
     }
     render();
   });
-
   $('export').addEventListener('click', doExport);
-
   $('import').addEventListener('change', function(e){
     var f = e.target.files[0];
     if(!f) return;
@@ -939,23 +1392,27 @@ function doExport(){
         $('camp').value = S.camp || '';
         persist();
         alert('Backup importado com sucesso.');
-      }catch(_){
-        alert('Não foi possível importar esse backup.');
-      }
+      }catch(_){ alert('Não foi possível importar esse backup.'); }
     };
     reader.readAsText(f);
     e.target.value = '';
   });
 
-  try{
-    var old = JSON.parse(localStorage.getItem('sinuca_bar_copa'));
-    if(old) S = Object.assign({}, S, old);
-  }catch(_){}
+  $('ghSave').addEventListener('click', function(){
+    saveGhConfig(readGhConfigFromForm());
+    updateGhStatus('✔ Configuração salva neste dispositivo.', false);
+  });
+  $('ghPublish').addEventListener('click', publishToGitHub);
+  $('ghForget').addEventListener('click', function(){
+    if(!confirm('Esquecer o token do GitHub neste dispositivo?')) return;
+    var cfg = readGhConfigFromForm();
+    cfg.token = '';
+    saveGhConfig(cfg);
+    $('ghToken').value = '';
+    updateGhStatus('Token removido. Informe um novo para publicar.', false);
+  });
 
-  $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
-  $('camp').value = S.camp || '';
-  resetForm();
-  render();
+  $('viewerRefresh').addEventListener('click', refreshViewerData);
 })();
 </script>
 </body>
