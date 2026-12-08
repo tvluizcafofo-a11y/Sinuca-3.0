@@ -1,6 +1,6 @@
 {
   "camp": "",
-  "atualizadoEm": "2026-12-08T16:48:56.788Z",
+  "atualizadoEm": "2026-12-08T16:50:01.494Z",
   "ordem": [
     "m1",
     "m7",
@@ -34,11 +34,11 @@
       "grupo": "A",
       "a": "Ernane",
       "b": "Rodrigo",
-      "vencedor": null,
-      "bolas": null,
-      "status": "pendente",
-      "inicio": null,
-      "fim": null
+      "vencedor": "Ernane",
+      "bolas": 3,
+      "status": "salvo",
+      "inicio": "2026-12-08T16:49:13.020Z",
+      "fim": "2026-12-08T16:49:13.020Z"
     },
     {
       "id": "m7",
@@ -48,8 +48,8 @@
       "b": "André",
       "vencedor": null,
       "bolas": null,
-      "status": "pendente",
-      "inicio": null,
+      "status": "em_andamento",
+      "inicio": "2026-12-08T16:49:13.021Z",
       "fim": null
     },
     {
@@ -58,11 +58,11 @@
       "grupo": "C",
       "a": "Forasteiro",
       "b": "Cassio",
-      "vencedor": null,
-      "bolas": null,
-      "status": "pendente",
-      "inicio": null,
-      "fim": null
+      "vencedor": "Forasteiro",
+      "bolas": 1,
+      "status": "salvo",
+      "inicio": "2026-12-08T16:49:59.476Z",
+      "fim": "2026-12-08T16:49:59.476Z"
     },
     {
       "id": "m19",
@@ -72,8 +72,8 @@
       "b": "Felipe Lekão",
       "vencedor": null,
       "bolas": null,
-      "status": "pendente",
-      "inicio": null,
+      "status": "em_andamento",
+      "inicio": "2026-12-08T16:49:59.476Z",
       "fim": null
     },
     {
@@ -322,8 +322,8 @@
       "grupo": "A",
       "posicao": 1,
       "nome": "Ernane",
-      "vitorias": 0,
-      "saldo": 0
+      "vitorias": 1,
+      "saldo": 3
     },
     {
       "grupo": "A",
@@ -377,21 +377,21 @@
     {
       "grupo": "C",
       "posicao": 1,
+      "nome": "Forasteiro",
+      "vitorias": 1,
+      "saldo": 1
+    },
+    {
+      "grupo": "C",
+      "posicao": 2,
       "nome": "Cassio",
       "vitorias": 0,
       "saldo": 0
     },
     {
       "grupo": "C",
-      "posicao": 2,
-      "nome": "Fábio Barba",
-      "vitorias": 0,
-      "saldo": 0
-    },
-    {
-      "grupo": "C",
       "posicao": 3,
-      "nome": "Forasteiro",
+      "nome": "Fábio Barba",
       "vitorias": 0,
       "saldo": 0
     },
