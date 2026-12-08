@@ -1,9 +1,436 @@
 {
   "camp": "",
-  "atualizadoEm": "2026-12-08T16:58:33.340Z",
-  "ordem": [],
-  "jogos": [],
-  "classificacao": [],
+  "atualizadoEm": "2026-12-08T17:03:15.900Z",
+  "ordem": [
+    "m1",
+    "m7",
+    "m13",
+    "m19",
+    "m2",
+    "m8",
+    "m14",
+    "m20",
+    "m3",
+    "m9",
+    "m15",
+    "m21",
+    "m4",
+    "m10",
+    "m16",
+    "m22",
+    "m5",
+    "m11",
+    "m17",
+    "m23",
+    "m6",
+    "m12",
+    "m18",
+    "m24"
+  ],
+  "jogos": [
+    {
+      "id": "m1",
+      "fase": "grupo",
+      "grupo": "A",
+      "a": "Forasteiro",
+      "b": "Tripinha",
+      "vencedor": null,
+      "bolas": null,
+      "status": "em_andamento",
+      "inicio": "2026-12-08T16:59:18.379Z",
+      "fim": null
+    },
+    {
+      "id": "m7",
+      "fase": "grupo",
+      "grupo": "B",
+      "a": "Juninho Carranca",
+      "b": "Felipe Lekão",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m13",
+      "fase": "grupo",
+      "grupo": "C",
+      "a": "Ernane",
+      "b": "Fábio Barba",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m19",
+      "fase": "grupo",
+      "grupo": "D",
+      "a": "Wilson",
+      "b": "André",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m2",
+      "fase": "grupo",
+      "grupo": "A",
+      "a": "Forasteiro",
+      "b": "Rodrigo Digão",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m8",
+      "fase": "grupo",
+      "grupo": "B",
+      "a": "Juninho Carranca",
+      "b": "Caloi",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m14",
+      "fase": "grupo",
+      "grupo": "C",
+      "a": "Ernane",
+      "b": "Lau Taxi",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m20",
+      "fase": "grupo",
+      "grupo": "D",
+      "a": "Wilson",
+      "b": "Rodrigo",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m3",
+      "fase": "grupo",
+      "grupo": "A",
+      "a": "Forasteiro",
+      "b": "Sr. Geraldo",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m9",
+      "fase": "grupo",
+      "grupo": "B",
+      "a": "Juninho Carranca",
+      "b": "Tulinho",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m15",
+      "fase": "grupo",
+      "grupo": "C",
+      "a": "Ernane",
+      "b": "Robacena",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m21",
+      "fase": "grupo",
+      "grupo": "D",
+      "a": "Wilson",
+      "b": "Cassio",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m4",
+      "fase": "grupo",
+      "grupo": "A",
+      "a": "Tripinha",
+      "b": "Rodrigo Digão",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m10",
+      "fase": "grupo",
+      "grupo": "B",
+      "a": "Felipe Lekão",
+      "b": "Caloi",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m16",
+      "fase": "grupo",
+      "grupo": "C",
+      "a": "Fábio Barba",
+      "b": "Lau Taxi",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m22",
+      "fase": "grupo",
+      "grupo": "D",
+      "a": "André",
+      "b": "Rodrigo",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m5",
+      "fase": "grupo",
+      "grupo": "A",
+      "a": "Tripinha",
+      "b": "Sr. Geraldo",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m11",
+      "fase": "grupo",
+      "grupo": "B",
+      "a": "Felipe Lekão",
+      "b": "Tulinho",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m17",
+      "fase": "grupo",
+      "grupo": "C",
+      "a": "Fábio Barba",
+      "b": "Robacena",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m23",
+      "fase": "grupo",
+      "grupo": "D",
+      "a": "André",
+      "b": "Cassio",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m6",
+      "fase": "grupo",
+      "grupo": "A",
+      "a": "Rodrigo Digão",
+      "b": "Sr. Geraldo",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m12",
+      "fase": "grupo",
+      "grupo": "B",
+      "a": "Caloi",
+      "b": "Tulinho",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m18",
+      "fase": "grupo",
+      "grupo": "C",
+      "a": "Lau Taxi",
+      "b": "Robacena",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m24",
+      "fase": "grupo",
+      "grupo": "D",
+      "a": "Rodrigo",
+      "b": "Cassio",
+      "vencedor": null,
+      "bolas": null,
+      "status": "pendente",
+      "inicio": null,
+      "fim": null
+    }
+  ],
+  "classificacao": [
+    {
+      "grupo": "A",
+      "posicao": 1,
+      "nome": "Forasteiro",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "A",
+      "posicao": 2,
+      "nome": "Rodrigo Digão",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "A",
+      "posicao": 3,
+      "nome": "Sr. Geraldo",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "A",
+      "posicao": 4,
+      "nome": "Tripinha",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "B",
+      "posicao": 1,
+      "nome": "Caloi",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "B",
+      "posicao": 2,
+      "nome": "Felipe Lekão",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "B",
+      "posicao": 3,
+      "nome": "Juninho Carranca",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "B",
+      "posicao": 4,
+      "nome": "Tulinho",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "C",
+      "posicao": 1,
+      "nome": "Ernane",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "C",
+      "posicao": 2,
+      "nome": "Fábio Barba",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "C",
+      "posicao": 3,
+      "nome": "Lau Taxi",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "C",
+      "posicao": 4,
+      "nome": "Robacena",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "D",
+      "posicao": 1,
+      "nome": "André",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "D",
+      "posicao": 2,
+      "nome": "Cassio",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "D",
+      "posicao": 3,
+      "nome": "Rodrigo",
+      "vitorias": 0,
+      "saldo": 0
+    },
+    {
+      "grupo": "D",
+      "posicao": 4,
+      "nome": "Wilson",
+      "vitorias": 0,
+      "saldo": 0
+    }
+  ],
   "chave": [],
   "campeao": null
 }
