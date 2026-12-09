@@ -256,11 +256,11 @@
       "group": "B",
       "a": "p17966519627156b5d658e18471",
       "b": "p179665175267406effb4f6a812",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p179665175267406effb4f6a812",
+      "balls": 2,
+      "done": true,
       "inicio": "2026-12-09T13:57:44.716Z",
-      "fim": null
+      "fim": "2026-12-09T15:43:02.812Z"
     },
     {
       "id": "m11",
@@ -325,7 +325,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-09T15:43:02.816Z",
       "fim": null
     },
     {
