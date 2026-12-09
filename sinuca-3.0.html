@@ -14,6 +14,13 @@ header h1{font-size:19px;margin:0;line-height:1.2}
 header .hdr-line2{font-size:12.5px;color:#d7e7de;margin-top:3px;padding-right:80px}
 #btnBack{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 #btnBack:hover{background:rgba(255,255,255,.28)}
+.sync-status{display:none;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#d7e7de}
+.sync-status.visible{display:flex}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#7fbf7f;flex-shrink:0}
+.sync-dot.pending{background:#e8b84b;animation:pulse 1.2s infinite}
+.sync-dot.error{background:#e57373}
+.sync-dot.ok{background:#7fbf7f}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 main{max-width:900px;margin:auto;padding:12px 10px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
 .tabs button{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--green);padding:9px 13px;white-space:nowrap;font-weight:700}
 .tabs button.active{background:var(--green);border-color:var(--green);color:white}
@@ -130,6 +137,9 @@ input[type=checkbox]{width:auto;margin-right:6px}
     <button id="btnBack" title="Voltar à tela inicial">↩ Voltar</button>
   </div>
   <div class="hdr-line2" id="hSub">Grupos, resultados, classificação e fase eliminatória</div>
+  <div class="sync-status" id="syncStatus">
+    <span class="sync-dot" id="syncDot"></span><span id="syncText">Aguardando…</span>
+  </div>
 </header>
 <main>
 <nav class="tabs" id="navTabs">
@@ -210,6 +220,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
   <button class="btn" id="ghSave">Salvar configuração</button>
   <button class="btn light" id="ghTest">🔍 Testar conexão</button>
   <button class="btn light" id="ghPublish">Publicar agora</button>
+  <button class="btn light" id="ghSync">🔄 Sincronizar</button>
   <button class="btn red" id="ghForget">Esquecer token</button>
 </div>
 <p class="hint" id="ghStatus"></p>
@@ -326,6 +337,8 @@ var viewerLastAttempt = null;
 var viewerSourceOffline = false;
 var viewerSourceDesc = '';
 var publishTimer = null;
+var publishInProgress = false;
+var publishQueued = false;
 
 function log(){ try{ console.log.apply(console, ['[Sinuca]'].concat([].slice.call(arguments))); }catch(_){} }
 
@@ -340,8 +353,38 @@ function shuffle(a){
   return r;
 }
 
+// ===== SYNC STATUS (indicador visual) =====
+var SYNC = {state:'idle', lastOk:null, message:''};
+function setSync(state, message){
+  SYNC.state = state;
+  SYNC.message = message || '';
+  if(state === 'ok') SYNC.lastOk = new Date();
+  renderSync();
+}
+function renderSync(){
+  var el = $('syncStatus'); if(!el) return;
+  if(APP_MODE !== 'admin'){ el.classList.remove('visible'); return; }
+  el.classList.add('visible');
+  var dot = $('syncDot'), txt = $('syncText');
+  dot.className = 'sync-dot';
+  if(SYNC.state === 'ok'){
+    dot.classList.add('ok');
+    txt.textContent = SYNC.lastOk ? 'Sincronizado às '+formatTime(SYNC.lastOk) : 'Sincronizado';
+  } else if(SYNC.state === 'pending'){
+    dot.classList.add('pending');
+    txt.textContent = SYNC.message || 'Publicando…';
+  } else if(SYNC.state === 'error'){
+    dot.classList.add('error');
+    txt.textContent = 'Erro: ' + (SYNC.message || 'falha na sincronização');
+  } else {
+    txt.textContent = 'Aguardando sincronização';
+  }
+}
+
+// ===== PERSIST (grava atualizadoEm) =====
 function persist(opts){
   opts = opts || {};
+  S.atualizadoEm = new Date().toISOString();   // <-- timestamp sempre atualizado
   try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){}
   render();
   if(opts.publishNow){
@@ -351,6 +394,7 @@ function persist(opts){
     schedulePublish();
   }
 }
+
 function pname(id){
   var p = S.players.find(function(x){return x.id===id;});
   return p ? p.name : '—';
@@ -365,6 +409,7 @@ function formatDateTime(iso){
   return formatTime(d);
 }
 
+// ===== ORDEM GLOBAL =====
 function orderedAllMatches(){
   var group = orderedGroupMatches();
   var ko = S.knockout.slice();
@@ -390,6 +435,22 @@ function enterAdmin(){
   APP_MODE = 'admin';
   try{ localStorage.setItem(MODE_KEY, 'admin'); }catch(_){}
   log('Modo ADMIN');
+  // Recarrega dados do admin do localStorage (para não misturar com viewer)
+  try{
+    var raw = localStorage.getItem(LOCAL_KEY);
+    if(raw){
+      var loc = JSON.parse(raw);
+      if(loc && typeof loc === 'object'){
+        S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, loc);
+        if(!Array.isArray(S.players)) S.players=[];
+        if(!Array.isArray(S.groups)) S.groups=[];
+        if(!Array.isArray(S.matches)) S.matches=[];
+        if(!Array.isArray(S.knockout)) S.knockout=[];
+        if(typeof S.camp!=='string') S.camp='';
+        if(typeof S.drawn!=='boolean') S.drawn=false;
+      }
+    }
+  }catch(_){}
   $('startScreen').style.display='none';
   $('adminLogin').classList.remove('active');
   $('appWrap').style.display='';
@@ -407,13 +468,24 @@ function enterAdmin(){
   loadGhConfigIntoForm();
   tab('config');
   render();
-  // Busca do GitHub ao iniciar como admin
+  setSync('idle', '');
   loadFromGitHubOnStart();
 }
 function enterViewer(){
   APP_MODE = 'viewer';
   try{ localStorage.setItem(MODE_KEY, 'viewer'); }catch(_){}
   log('Modo VIEWER — iniciando polling');
+  // Carrega cache do viewer para mostrar algo enquanto busca
+  try{
+    var cached = JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY));
+    if(cached && typeof cached === 'object'){
+      S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, cached);
+      if(!Array.isArray(S.players)) S.players=[];
+      if(!Array.isArray(S.groups)) S.groups=[];
+      if(!Array.isArray(S.matches)) S.matches=[];
+      if(!Array.isArray(S.knockout)) S.knockout=[];
+    }
+  }catch(_){}
   $('startScreen').style.display='none';
   $('adminLogin').classList.remove('active');
   $('appWrap').style.display='';
@@ -423,10 +495,11 @@ function enterViewer(){
     b.style.display = (isViewer || isPublicTab) ? '' : 'none';
   });
   $('hSub').textContent='Acompanhamento do campeonato';
+  $('syncStatus').classList.remove('visible');
   loadViewerCfgIntoForm();
   applyTvMode();
   tab('jogos');
-  startViewerRefresh(); // já faz refreshViewerData() imediato + timer de 15s
+  startViewerRefresh();
 }
 function goHome(){
   try{ localStorage.removeItem(MODE_KEY); }catch(_){}
@@ -434,9 +507,10 @@ function goHome(){
   if(publishTimer){ clearTimeout(publishTimer); publishTimer=null; }
   if(APP_MODE==='admin'){
     var cfg = getGhConfig();
-    if(cfg.user && cfg.repo && cfg.token){ publishToGitHub('close'); }
+    if(cfg.user && cfg.repo && cfg.token){ publishOnClose(); }
   }
   APP_MODE = null;
+  $('syncStatus').classList.remove('visible');
   $('appWrap').style.display='none';
   $('startScreen').style.display='';
   $('adminLogin').classList.remove('active');
@@ -445,7 +519,7 @@ function goHome(){
 }
 function startViewerRefresh(){
   if(viewerTimer) clearInterval(viewerTimer);
-  refreshViewerData(); // busca imediata ao iniciar
+  refreshViewerData();
   viewerTimer = setInterval(function(){
     if(document.visibilityState==='visible') refreshViewerData();
   }, VIEWER_REFRESH_MS);
@@ -465,6 +539,7 @@ function applyTvMode(){
 }
 function toggleTvMode(){ tvMode = !tvMode; localStorage.setItem(VIEWER_TV_KEY, tvMode?'1':'0'); applyTvMode(); }
 
+// ===== FORMULÁRIO =====
 function resetForm(){
   editingId=null;
   $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
@@ -824,6 +899,7 @@ function renderSummary(){
   html += '<tr><th>Partidas eliminatórias</th><td>'+kd+' / '+kt+' concluídas</td></tr>';
   html += '<tr><th>Situação</th><td>'+(res.complete?'<b>Encerrado</b>':'Em andamento')+'</td></tr>';
   if(champion) html += '<tr><th>Campeão</th><td><b>'+esc(champion)+'</b> 🏆</td></tr>';
+  html += '<tr><th>Última atualização</th><td>'+(S.atualizadoEm?formatDateTime(S.atualizadoEm)+' ('+new Date(S.atualizadoEm).toLocaleDateString('pt-BR')+')':'—')+'</td></tr>';
   html += '</tbody></table></div>';
   el.className=''; el.innerHTML = html;
 }
@@ -934,6 +1010,7 @@ function doExport(){
   }
 }
 
+// ===== GITHUB =====
 function getGhConfig(){ try{ var raw=localStorage.getItem(GH_CONFIG_KEY); return raw?JSON.parse(raw):{user:'',repo:'',branch:'main',path:'publico.json',token:''}; }catch(_){ return {user:'',repo:'',branch:'main',path:'publico.json',token:''}; } }
 function saveGhConfig(cfg){ localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg)); }
 function loadGhConfigIntoForm(){
@@ -957,28 +1034,62 @@ function utf8ToBase64(str){ return btoa(unescape(encodeURIComponent(str))); }
 function ghApiUrl(cfg){ return 'https://api.github.com/repos/'+cfg.user+'/'+cfg.repo+'/contents/'+encodeURIComponent(cfg.path); }
 function ghHeaders(cfg){ return {'Authorization':'Bearer '+cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'}; }
 
+// ===== PUBLISH (usando getGhConfig, fila de publicação) =====
 function publishToGitHub(reason){
-  var cfg = readGhConfigFromForm();
-  if(!cfg.user||!cfg.repo||!cfg.token){ updateGhStatus('⚠ Preencha usuário, repositório e token antes de publicar.', true); return; }
-  saveGhConfig(cfg);
-  updateGhStatus((reason==='close'?'⏳ Publicando (encerramento)…':'⏳ Publicando…'), false);
+  if(publishInProgress){
+    publishQueued = true;
+    log('Publish em andamento — enfileirando ('+reason+')');
+    return;
+  }
+  // Sincroniza config do form para localStorage se o form tiver valores válidos
+  var formCfg = readGhConfigFromForm();
+  if(formCfg.user && formCfg.repo && formCfg.token) saveGhConfig(formCfg);
+  var cfg = getGhConfig();
+  if(!cfg.user||!cfg.repo||!cfg.token){
+    setSync('error', 'GitHub não configurado');
+    updateGhStatus('⚠ Configure o GitHub antes de publicar.', true);
+    return;
+  }
+  // Garante atualizadoEm
+  if(!S.atualizadoEm) S.atualizadoEm = new Date().toISOString();
+  try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){}
+
+  publishInProgress = true;
+  setSync('pending', 'Publicando…');
+  updateGhStatus('⏳ Publicando…', false);
   var apiUrl = ghApiUrl(cfg);
   var headers = ghHeaders(cfg);
-  var bodyText = JSON.stringify(S, null, 2);
-  var content = utf8ToBase64(bodyText);
-  fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch), {headers:headers})
+  var content = utf8ToBase64(JSON.stringify(S, null, 2));
+  var stamp = S.atualizadoEm;
+
+  fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch)+'&t='+Date.now(), {headers:headers})
     .then(function(r){ return r.status===404?{sha:null}:r.json().then(function(j){ return {sha:j.sha}; }); })
     .then(function(info){
-      var body = {message:'Atualiza campeonato ('+new Date().toISOString()+')', content:content, branch:cfg.branch};
+      var body = {message:'Atualiza campeonato ('+stamp+')', content:content, branch:cfg.branch};
       if(info.sha) body.sha = info.sha;
       return fetch(apiUrl, {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},headers), body:JSON.stringify(body)});
     })
-    .then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+': '+t.slice(0,200)); }); updateGhStatus('✔ Publicado às '+formatTime(new Date()), false); log('Publicado no GitHub ('+reason+')'); })
-    .catch(function(err){ updateGhStatus('✖ Falha ao publicar: '+err.message, true); log('Falha ao publicar:', err.message); });
+    .then(function(r){
+      if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+': '+t.slice(0,200)); });
+      setSync('ok', '');
+      updateGhStatus('✔ Publicado às '+formatTime(new Date()), false);
+      log('Publicado no GitHub ('+reason+')');
+    })
+    .catch(function(err){
+      setSync('error', err.message);
+      updateGhStatus('✖ Falha ao publicar: '+err.message, true);
+      log('Falha ao publicar:', err.message);
+    })
+    .then(function(){
+      publishInProgress = false;
+      if(publishQueued){ publishQueued = false; publishToGitHub('queued'); }
+    });
 }
+
 function schedulePublish(){
   if(APP_MODE !== 'admin') return;
-  var cfg = getGhConfig(); if(!cfg.user||!cfg.repo||!cfg.token) return;
+  var cfg = getGhConfig();
+  if(!cfg.user||!cfg.repo||!cfg.token) return;
   if(publishTimer) clearTimeout(publishTimer);
   publishTimer = setTimeout(function(){ publishTimer=null; publishToGitHub('auto'); }, PUBLISH_DEBOUNCE_MS);
 }
@@ -987,15 +1098,16 @@ function publishOnClose(){
   if(APP_MODE !== 'admin') return;
   var cfg = getGhConfig();
   if(!cfg.user||!cfg.repo||!cfg.token) return;
+  S.atualizadoEm = new Date().toISOString();
+  try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){}
   try{
     var apiUrl = ghApiUrl(cfg);
     var headers = ghHeaders(cfg);
-    var bodyText = JSON.stringify(S, null, 2);
-    var content = utf8ToBase64(bodyText);
-    fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch), {headers:headers, keepalive:true})
+    var content = utf8ToBase64(JSON.stringify(S, null, 2));
+    fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch)+'&t='+Date.now(), {headers:headers, keepalive:true})
       .then(function(r){ return r.status===404?{sha:null}:r.json().then(function(j){ return {sha:j.sha}; }); })
       .then(function(info){
-        var body = {message:'Encerramento do app ('+new Date().toISOString()+')', content:content, branch:cfg.branch};
+        var body = {message:'Encerramento ('+new Date().toISOString()+')', content:content, branch:cfg.branch};
         if(info.sha) body.sha = info.sha;
         return fetch(apiUrl, {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},headers), body:JSON.stringify(body), keepalive:true});
       })
@@ -1004,23 +1116,40 @@ function publishOnClose(){
   }catch(_){}
 }
 
-// Carrega do GitHub ao iniciar como admin (sempre)
+// ===== CARREGA DO GITHUB AO INICIAR (merge inteligente) =====
 function loadFromGitHubOnStart(){
   var cfg = getGhConfig();
-  if(!cfg.user||!cfg.repo||!cfg.token){ log('Sem config GitHub — iniciando com dados locais'); return; }
+  if(!cfg.user||!cfg.repo||!cfg.token){
+    log('Sem config GitHub — iniciando com dados locais');
+    setSync('idle', 'GitHub não configurado');
+    return;
+  }
   log('Buscando dados do GitHub na inicialização…');
+  setSync('pending', 'Buscando dados do GitHub…');
   var apiUrl = ghApiUrl(cfg);
-  fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch), {headers:ghHeaders(cfg)})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch)+'&t='+Date.now(), {headers:ghHeaders(cfg)})
+    .then(function(r){
+      if(r.status === 404) return null; // arquivo ainda não existe
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    })
     .then(function(j){
+      if(!j){
+        log('Arquivo ainda não existe no GitHub — publicando dados locais');
+        setSync('pending', 'Criando arquivo no GitHub…');
+        publishToGitHub('init');
+        return;
+      }
       var txt = atob(j.content.replace(/\s/g,''));
       try{ txt = decodeURIComponent(escape(txt)); }catch(_){}
       var data = JSON.parse(txt);
       var remoteTime = data && data.atualizadoEm ? new Date(data.atualizadoEm).getTime() : 0;
-      var localTime = 0;
-      try{ var raw = localStorage.getItem(LOCAL_KEY); if(raw){ var loc = JSON.parse(raw); if(loc && loc.atualizadoEm) localTime = new Date(loc.atualizadoEm).getTime(); } }catch(_){}
-      if(!localTime || remoteTime >= localTime){
-        S = Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false}, data);
+      var localTime = S && S.atualizadoEm ? new Date(S.atualizadoEm).getTime() : 0;
+      log('Comparação: local='+(localTime||'sem timestamp')+' remote='+(remoteTime||'sem timestamp'));
+
+      if(remoteTime > localTime){
+        // Remote é mais novo → carrega remote
+        S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, data);
         if(!Array.isArray(S.players)) S.players=[];
         if(!Array.isArray(S.groups)) S.groups=[];
         if(!Array.isArray(S.matches)) S.matches=[];
@@ -1030,13 +1159,24 @@ function loadFromGitHubOnStart(){
         $('camp').value = S.camp||'';
         $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : (Number($('total').value)||8));
         resetForm();
+        try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){}
         render();
-        log('Dados do GitHub carregados na inicialização.');
+        setSync('ok', '');
+        log('Dados do GitHub carregados (remote mais recente).');
+      } else if(localTime > remoteTime){
+        // Local é mais novo → publica local
+        log('Local mais recente que GitHub — publicando dados locais');
+        setSync('pending', 'Publicando dados locais…');
+        publishToGitHub('init');
       } else {
-        log('Dados locais mais recentes que os do GitHub — mantendo locais.');
+        log('Timestamps iguais ou ausentes — mantendo local');
+        setSync('ok', '');
       }
     })
-    .catch(function(err){ log('Falha ao carregar do GitHub na inicialização:', err.message); });
+    .catch(function(err){
+      log('Falha ao carregar do GitHub na inicialização:', err.message);
+      setSync('error', err.message);
+    });
 }
 
 function testGitHubConnection(){
@@ -1051,11 +1191,12 @@ function testGitHubConnection(){
     .then(function(r){ if(r.status===401) throw new Error('Token inválido ou expirado (401).'); if(r.status===403) throw new Error('Token sem permissão ou rate limit (403).'); if(r.status===404) throw new Error('Repositório não encontrado ou token sem acesso (404).'); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(repo){ var perm=repo.permissions||{}; lines.push('✔ Repositório: '+repo.full_name+(repo.private?' (privado)':' (público)')); lines.push('   Push: '+(perm.push?'SIM':'NÃO')); if(!perm.push) lines.push('   ⚠ Token precisa de "Contents: Read and write".'); return fetch(apiFile,{headers:headers}); })
     .then(function(r){ if(r.status===404){ lines.push('⚠ Arquivo "'+cfg.path+'" NÃO existe no branch "'+cfg.branch+'".'); lines.push('   O primeiro "Publicar agora" criará o arquivo.'); return null; } if(!r.ok) throw new Error('Erro ao consultar arquivo: HTTP '+r.status); return r.json(); })
-    .then(function(fileInfo){ if(fileInfo) lines.push('✔ Arquivo: '+cfg.path+' (sha '+(fileInfo.sha||'').slice(0,7)+'…) — '+(fileInfo.size||0)+' bytes'); return fetch(rawUrl,{cache:'no-store'}).then(function(r){ if(!r.ok){ lines.push('⚠ Leitura raw falhou: HTTP '+r.status); return null; } return r.text().then(function(txt){ lines.push('✔ Leitura raw OK — '+txt.length+' bytes.'); try{ var parsed=JSON.parse(txt); if(parsed&&typeof parsed==='object'){ lines.push('   JSON válido. Jogadores: '+(Array.isArray(parsed.players)?parsed.players.length:0)); } }catch(_){ lines.push('   ⚠ Conteúdo não é JSON válido.'); } return null; }); }); })
+    .then(function(fileInfo){ if(fileInfo) lines.push('✔ Arquivo: '+cfg.path+' (sha '+(fileInfo.sha||'').slice(0,7)+'…) — '+(fileInfo.size||0)+' bytes'); return fetch(rawUrl,{cache:'no-store'}).then(function(r){ if(!r.ok){ lines.push('⚠ Leitura raw falhou: HTTP '+r.status); return null; } return r.text().then(function(txt){ lines.push('✔ Leitura raw OK — '+txt.length+' bytes.'); try{ var parsed=JSON.parse(txt); if(parsed&&typeof parsed==='object'){ lines.push('   JSON válido. Jogadores: '+(Array.isArray(parsed.players)?parsed.players.length:0)); lines.push('   atualizadoEm: '+(parsed.atualizadoEm||'ausente')); } }catch(_){ lines.push('   ⚠ Conteúdo não é JSON válido.'); } return null; }); }); })
     .then(function(){ box.className='test-result ok'; box.textContent='Resultado:\n\n'+lines.join('\n')+'\n\n✅ Conexão pronta para publicar.'; })
     .catch(function(err){ box.className='test-result err'; box.textContent='Resultado:\n\n'+lines.join('\n')+(lines.length?'\n\n':'')+'✖ '+err.message; });
 }
 
+// ===== VIEWER =====
 function getViewerConfig(){
   try{ var raw=localStorage.getItem(VIEWER_CFG_KEY); if(raw){ var p=JSON.parse(raw); if(p&&p.user&&p.repo) return p; } }catch(_){}
   var g = getGhConfig(); if(g.user&&g.repo) return {user:g.user,repo:g.repo,branch:g.branch,path:g.path};
@@ -1082,7 +1223,7 @@ function testViewerRead(){
   saveViewerConfig(cfg);
   var urls = viewerUrls(cfg); var lines=[];
   lines.push('URL API: '+urls.api);
-  fetch(urls.api,{headers:{'Accept':'application/vnd.github.raw'}})
+  fetch(urls.api+'&t='+Date.now(),{headers:{'Accept':'application/vnd.github.raw'}})
     .then(function(r){ lines.push('HTTP API: '+r.status); if(!r.ok) throw new Error('API HTTP '+r.status); return r.text(); })
     .then(function(txt){
       lines.push('Bytes recebidos: '+txt.length);
@@ -1093,6 +1234,7 @@ function testViewerRead(){
       lines.push('Partidas de grupo: '+(Array.isArray(parsed.matches)?parsed.matches.length:0));
       lines.push('Partidas eliminatórias: '+(Array.isArray(parsed.knockout)?parsed.knockout.length:0));
       lines.push('Campeonato: '+(parsed.camp||'(sem nome)'));
+      lines.push('atualizadoEm: '+(parsed.atualizadoEm||'ausente'));
       box.className='test-result ok'; box.textContent=lines.join('\n')+'\n\n✅ Leitura funcionando.';
     })
     .catch(function(err){ box.className='test-result err'; box.textContent=lines.join('\n')+'\n\n✖ '+err.message; });
@@ -1112,7 +1254,7 @@ function fetchViewerJson(){
     return fetch(localUrl,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('local HTTP '+r.status); return r.text(); }).then(function(txt){ return JSON.parse(txt); });
   }
   var urls = viewerUrls(cfg);
-  return fetch(urls.api, {headers:{'Accept':'application/vnd.github.raw'}})
+  return fetch(urls.api+'&t='+Date.now(), {headers:{'Accept':'application/vnd.github.raw'}})
     .then(function(r){ if(!r.ok) throw new Error('api HTTP '+r.status); return r.text(); })
     .then(function(txt){ return JSON.parse(txt); })
     .catch(function(errApi){
@@ -1142,7 +1284,7 @@ function refreshViewerData(){
       viewerLastUpdate = formatTime(new Date(data.atualizadoEm||Date.now()));
       try{ localStorage.setItem(VIEWER_CACHE_KEY, JSON.stringify(data)); }catch(_){}
       renderViewer(); renderViewerBadge();
-      log('Atualizado. Jogadores:', S.players.length, 'Partidas grupo:', S.matches.length, 'KO:', S.knockout.length);
+      log('Atualizado. Jogadores:', S.players.length, 'Partidas grupo:', S.matches.length, 'KO:', S.knockout.length, 'atualizadoEm:', data.atualizadoEm);
     })
     .catch(function(err){
       viewerSourceOffline=true; viewerSourceDesc=err&&err.message?err.message:'erro';
@@ -1217,7 +1359,6 @@ function liveCard(j){
 
 // ===== INIT =====
 (function init(){
-  // Carrega do localStorage
   try{
     var raw=localStorage.getItem(LOCAL_KEY);
     if(raw){
@@ -1274,6 +1415,7 @@ function liveCard(j){
   $('ghSave').addEventListener('click', function(){ saveGhConfig(readGhConfigFromForm()); updateGhStatus('✔ Configuração salva neste dispositivo.', false); });
   $('ghTest').addEventListener('click', testGitHubConnection);
   $('ghPublish').addEventListener('click', function(){ publishToGitHub('manual'); });
+  $('ghSync').addEventListener('click', function(){ loadFromGitHubOnStart(); });
   $('ghForget').addEventListener('click', function(){ if(!confirm('Esquecer o token do GitHub neste dispositivo?')) return; var cfg=readGhConfigFromForm(); cfg.token=''; saveGhConfig(cfg); $('ghToken').value=''; updateGhStatus('Token removido. Informe um novo para publicar.', false); var box=$('ghTestResult'); box.style.display='none'; box.textContent=''; });
 
   $('vwSave').addEventListener('click', function(){ saveViewerConfig(readViewerCfgFromForm()); refreshViewerData(); });
@@ -1285,16 +1427,16 @@ function liveCard(j){
   window.addEventListener('pagehide', function(){ if(APP_MODE==='admin'){ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){} publishOnClose(); } });
   window.addEventListener('beforeunload', function(){ if(APP_MODE==='admin'){ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){} publishOnClose(); } });
 
-  // ===== NOVO: retomar modo salvo e buscar do GitHub =====
+  // Retomar modo salvo
   var savedMode = null;
   try{ savedMode = localStorage.getItem(MODE_KEY); }catch(_){}
   if(savedMode === 'viewer'){
     log('Modo salvo: viewer — entrando e buscando do GitHub');
-    enterViewer(); // já dispara refreshViewerData() imediato
+    enterViewer();
   } else if(savedMode === 'admin'){
     log('Modo salvo: admin — entrando e buscando do GitHub');
     $('adminPwd').value = ADMIN_PASSWORD;
-    enterAdmin(); // já dispara loadFromGitHubOnStart()
+    enterAdmin();
   }
 })();
 </script>
