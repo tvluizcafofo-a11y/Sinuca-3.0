@@ -168,22 +168,22 @@
       "group": "A",
       "a": "p17966516985200db6417f7610e8",
       "b": "p179665195626091f68601c622a8",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p17966516985200db6417f7610e8",
+      "balls": 1,
+      "done": true,
+      "inicio": "2026-12-09T13:12:58.014Z",
+      "fim": "2026-12-09T13:13:10.485Z"
     },
     {
       "id": "m3",
       "group": "A",
       "a": "p17966516985200db6417f7610e8",
       "b": "p1796652082019ab417c90db097",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796652082019ab417c90db097",
+      "balls": 2,
+      "done": true,
+      "inicio": "2026-12-09T13:13:35.083Z",
+      "fim": "2026-12-09T13:14:13.022Z"
     },
     {
       "id": "m4",
@@ -234,11 +234,11 @@
       "group": "B",
       "a": "p1796651684153d5112ccc158ae",
       "b": "p179665175267406effb4f6a812",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796651684153d5112ccc158ae",
+      "balls": 5,
+      "done": true,
+      "inicio": "2026-12-09T13:13:10.485Z",
+      "fim": "2026-12-09T13:13:17.868Z"
     },
     {
       "id": "m9",
@@ -248,7 +248,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-09T13:14:13.023Z",
       "fim": null
     },
     {
@@ -300,11 +300,11 @@
       "group": "C",
       "a": "p1796651744291609fa9bc01f268",
       "b": "p1796652124240ec52285f6a31f8",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796651744291609fa9bc01f268",
+      "balls": 6,
+      "done": true,
+      "inicio": "2026-12-09T13:13:17.868Z",
+      "fim": "2026-12-09T13:13:27.756Z"
     },
     {
       "id": "m15",
@@ -355,22 +355,22 @@
       "group": "D",
       "a": "p1796651781223150c559ae9d43",
       "b": "p1796652137729f031aabb93d56",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796651781223150c559ae9d43",
+      "balls": 2,
+      "done": true,
       "inicio": "2026-12-09T13:12:04.527Z",
-      "fim": null
+      "fim": "2026-12-09T13:12:58.014Z"
     },
     {
       "id": "m20",
       "group": "D",
       "a": "p1796651781223150c559ae9d43",
       "b": "p1796652042324c1b98866f93f4",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796651781223150c559ae9d43",
+      "balls": 2,
+      "done": true,
+      "inicio": "2026-12-09T13:13:27.756Z",
+      "fim": "2026-12-09T13:13:35.083Z"
     },
     {
       "id": "m21",
