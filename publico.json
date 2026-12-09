@@ -426,7 +426,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-09T20:04:18.637Z",
       "fim": null
     },
     {
@@ -465,5 +465,5 @@
   ],
   "camp": "III Campeonato Bar do Lekão",
   "drawn": true,
-  "atualizadoEm": "2026-12-09T20:03:26.091Z"
+  "atualizadoEm": "2026-12-09T20:04:18.637Z"
 }
