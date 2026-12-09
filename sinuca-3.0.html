@@ -11,7 +11,6 @@
 header{background:linear-gradient(135deg,#12382e,var(--green2));color:#fff;padding:20px 15px;position:relative}
 header h1{font-size:23px;margin:0}header p{font-size:13px;color:#e0eee6;margin:4px 0 0}
 #btnBack{position:absolute;top:16px;right:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
-#btnBack:hover{background:rgba(255,255,255,.28)}
 main{max-width:900px;margin:auto;padding:12px 10px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
 .tabs button{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--green);padding:9px 13px;white-space:nowrap;font-weight:700}
 .tabs button.active{background:var(--green);border-color:var(--green);color:white}
@@ -67,8 +66,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .viewer-config{background:#f6f8f6;border:1px dashed #cbd6ce;border-radius:9px;padding:10px;margin-bottom:10px}
 .viewer-config summary{cursor:pointer;font-weight:700;color:var(--green);font-size:13px}
 .viewer-config[open] summary{margin-bottom:8px}
-
-/* ====== LAYOUT DA TELA DO ASSISTENTE ====== */
 .viewer-wrap{display:block}
 .viewer-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .viewer-title{font-size:16px;font-weight:700;color:var(--green)}
@@ -83,23 +80,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vcard .vscore{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
 .vcard .vscore .big{font-size:20px}
 .vcard .vscore .bolas{font-size:13px;color:var(--muted);font-weight:600}
-.vcard-live{
-  background:linear-gradient(135deg,#f0f7f2,#e3efe6);
-  border:3px solid var(--green);
-  box-shadow:0 6px 20px rgba(23,75,59,.15);
-  padding:22px;
-  border-radius:18px;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-}
-.vcard-live::before{
-  content:'EM ANDAMENTO';
-  position:absolute;top:0;left:50%;transform:translateX(-50%);
-  background:var(--green);color:#fff;
-  font-size:12px;font-weight:800;letter-spacing:1px;
-  padding:5px 18px;border-radius:0 0 10px 10px;
-}
+.vcard-live{background:linear-gradient(135deg,#f0f7f2,#e3efe6);border:3px solid var(--green);box-shadow:0 6px 20px rgba(23,75,59,.15);padding:22px;border-radius:18px;text-align:center;position:relative;overflow:hidden}
+.vcard-live::before{content:'EM ANDAMENTO';position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;padding:5px 18px;border-radius:0 0 10px 10px}
 .vcard-live .vhead{justify-content:center;color:var(--green);font-weight:700;font-size:13px;margin-top:6px;margin-bottom:4px}
 .vcard-live .vplayers{font-size:26px;line-height:1.2;margin:14px 0 6px;color:var(--ink)}
 .vcard-live .vplayers .x{color:var(--muted);font-weight:400;font-size:20px;margin:0 8px}
@@ -107,9 +89,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vcard-live .vplaceholder{color:var(--muted);font-size:16px;margin-top:14px}
 .tv-mode .vgrid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:20px;align-items:start}
 .tv-mode .vsection{margin-bottom:0}
-.tv-mode .vsection-prev{order:1}
-.tv-mode .vsection-live{order:2}
-.tv-mode .vsection-next{order:3}
+.tv-mode .vsection-prev{order:1}.tv-mode .vsection-live{order:2}.tv-mode .vsection-next{order:3}
 .tv-mode .vsection-label{font-size:16px;text-align:center;color:var(--green)}
 .tv-mode .vcard{padding:18px;font-size:18px}
 .tv-mode .vcard .vhead{font-size:14px}
@@ -120,16 +100,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .tv-mode .vcard-live .vplayers .x{font-size:30px}
 .tv-mode .vcard-live .vhead{font-size:16px}
 .tv-mode .vcard-live .vtime{font-size:16px}
-@media(min-width:1200px){
-  .tv-mode main{max-width:1400px}
-  .tv-mode .vcard-live .vplayers{font-size:52px}
-  .tv-mode .vcard-live .vplayers .x{font-size:38px}
-}
-@media(min-width:900px){
-  .viewer-wrap:not(.tv-mode) .vcard-live{padding:28px}
-  .viewer-wrap:not(.tv-mode) .vcard-live .vplayers{font-size:32px}
-  .viewer-wrap:not(.tv-mode) .vcard-live .vplayers .x{font-size:24px}
-}
+@media(min-width:1200px){.tv-mode main{max-width:1400px}.tv-mode .vcard-live .vplayers{font-size:52px}.tv-mode .vcard-live .vplayers .x{font-size:38px}}
+@media(min-width:900px){.viewer-wrap:not(.tv-mode) .vcard-live{padding:28px}.viewer-wrap:not(.tv-mode) .vcard-live .vplayers{font-size:32px}.viewer-wrap:not(.tv-mode) .vcard-live .vplayers .x{font-size:24px}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -350,17 +322,13 @@ var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final']
 
 var APP_MODE = null;
 var viewerTimer = null;
-var viewerTimeout = null;
 var viewerLastUpdate = null;
 var viewerLastAttempt = null;
 var viewerSourceOffline = false;
 var viewerSourceDesc = '';
-var viewerTickCount = 0;
 var publishTimer = null;
 
-function log(){
-  try{ console.log.apply(console, ['[Sinuca]'].concat([].slice.call(arguments))); }catch(_){}
-}
+function log(){ try{ console.log.apply(console, ['[Sinuca]'].concat([].slice.call(arguments))); }catch(_){} }
 
 function esc(x){
   return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){
@@ -438,7 +406,6 @@ function enterAdmin(){
   var jogos = document.querySelector('#navTabs button[data-tab="jogos"]');
   if(jogos) jogos.style.display = 'none';
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
-  if(viewerTimeout){ clearTimeout(viewerTimeout); viewerTimeout = null; }
   $('camp').value = S.camp || '';
   $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : (Number($('total').value)||8));
   resetForm();
@@ -465,7 +432,6 @@ function enterViewer(){
 }
 function goHome(){
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
-  if(viewerTimeout){ clearTimeout(viewerTimeout); viewerTimeout = null; }
   if(publishTimer){ clearTimeout(publishTimer); publishTimer = null; }
   APP_MODE = null;
   log('Voltou para a tela inicial');
@@ -475,31 +441,13 @@ function goHome(){
   $('adminPwd').value = '';
   $('pwdHint').textContent = '';
 }
-
-// ===== POLLING ROBUSTO =====
-// Usa setInterval + setTimeout recursivo. Se um tick falhar, o próximo acontece.
 function startViewerRefresh(){
-  if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
-  if(viewerTimeout){ clearTimeout(viewerTimeout); viewerTimeout = null; }
-  viewerTickCount = 0;
-  // Primeiro fetch imediato
+  if(viewerTimer) clearInterval(viewerTimer);
   refreshViewerData();
-  // setInterval (funciona quando aba visível)
   viewerTimer = setInterval(function(){
-    log('tick setInterval', viewerTickCount++);
-    refreshViewerData();
+    if(document.visibilityState === 'visible') refreshViewerData();
   }, VIEWER_REFRESH_MS);
-  // setTimeout recursivo (redundância)
-  function loop(){
-    if(APP_MODE !== 'viewer') return;
-    log('tick setTimeout', viewerTickCount);
-    refreshViewerData();
-    viewerTimeout = setTimeout(loop, VIEWER_REFRESH_MS);
-  }
-  // Não inicia o loop duplicado imediatamente para não fazer 2 fetches ao mesmo tempo
-  // viewerTimeout = setTimeout(loop, VIEWER_REFRESH_MS);
 }
-
 function tab(id){
   var panels = document.querySelectorAll('.panel');
   for(var i=0;i<panels.length;i++){
@@ -528,12 +476,10 @@ function toggleTvMode(){
   applyTvMode();
 }
 
-// ===== FORMULÁRIO DE JOGADOR =====
+// ===== FORMULÁRIO =====
 function resetForm(){
   editingId = null;
-  $('playerName').value='';
-  $('playerPhone').value='';
-  $('playerEmail').value='';
+  $('playerName').value=''; $('playerPhone').value=''; $('playerEmail').value='';
   $('playerSeed').checked=false;
   $('formTitle').textContent='Incluir jogador';
   $('add').textContent='Incluir';
@@ -562,23 +508,12 @@ function submitPlayer(){
   var seed = $('playerSeed').checked;
   if(editingId){
     var p = S.players.find(function(x){return x.id===editingId;});
-    if(p){
-      p.name = n;
-      p.phone = $('playerPhone').value.trim();
-      p.email = $('playerEmail').value.trim();
-      p.seed = seed;
-    }
-    resetForm();
-    persist();
-    alert('Jogador atualizado com sucesso!');
+    if(p){ p.name=n; p.phone=$('playerPhone').value.trim(); p.email=$('playerEmail').value.trim(); p.seed=seed; }
+    resetForm(); persist(); alert('Jogador atualizado com sucesso!');
   } else {
     if(S.players.length >= Number($('total').value)){ alert('O limite de participantes foi atingido.'); return; }
-    S.players.push({
-      id:'p'+Date.now()+Math.random().toString(16).slice(2),
-      name:n, phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:seed
-    });
-    resetForm();
-    persist();
+    S.players.push({id:'p'+Date.now()+Math.random().toString(16).slice(2), name:n, phone:$('playerPhone').value.trim(), email:$('playerEmail').value.trim(), seed:seed});
+    resetForm(); persist();
   }
 }
 function deletePlayer(id){
@@ -591,9 +526,9 @@ function deletePlayer(id){
 function newSeason(){
   if(!S.players.length){ alert('Não há jogadores cadastrados.'); return; }
   if(!confirm('Iniciar um novo campeonato com os mesmos '+S.players.length+' jogadores?\n\nGrupos, resultados, mata-mata e o nome do campeonato atual serão apagados.\nOs jogadores, contatos e marcações de cabeça de chave serão mantidos.')) return;
-  S.groups = []; S.matches = []; S.knockout = []; S.camp = ''; S.drawn = false;
-  editingMatch = null; editingGroups = false;
-  resetForm(); $('camp').value = '';
+  S.groups=[]; S.matches=[]; S.knockout=[]; S.camp=''; S.drawn=false;
+  editingMatch=null; editingGroups=false;
+  resetForm(); $('camp').value='';
   persist(); tab('config');
   alert('Novo campeonato pronto! Os jogadores foram mantidos.');
 }
@@ -614,10 +549,7 @@ function drawGroups(){
   shuffledHeads.forEach(function(p, i){ gs[groupOrder[i % numGroups]].players.push(p.id); });
   var rest = shuffle(S.players.filter(function(p){return !p.seed;}));
   var slots = [];
-  gs.forEach(function(g, gi){
-    var livre = 4 - g.players.length;
-    for(var k=0;k<livre;k++) slots.push(gi);
-  });
+  gs.forEach(function(g, gi){ var livre = 4 - g.players.length; for(var k=0;k<livre;k++) slots.push(gi); });
   slots = shuffle(slots);
   slots.forEach(function(gi){ if(rest.length) gs[gi].players.push(rest.shift().id); });
   S.groups = gs;
@@ -642,11 +574,7 @@ function rebuildGroupMatches(){
         var a = g.players[i], b = g.players[j];
         var key = [a,b].sort().join('|');
         var prev = oldResults[key] || {winner:'', balls:'', done:false, inicio:null, fim:null};
-        newMatches.push({
-          id:'m'+(newMatches.length+1), group:g.name, a:a, b:b,
-          winner: prev.winner, balls: prev.balls, done: prev.done,
-          inicio: prev.inicio, fim: prev.fim
-        });
+        newMatches.push({id:'m'+(newMatches.length+1), group:g.name, a:a, b:b, winner:prev.winner, balls:prev.balls, done:prev.done, inicio:prev.inicio, fim:prev.fim});
       }
     }
   });
@@ -654,30 +582,22 @@ function rebuildGroupMatches(){
 }
 function toggleEditGroups(){
   if(!S.drawn){ alert('Faça o sorteio primeiro.'); return; }
-  if(!editingGroups){
-    editingGroups = true; render(); tab('grupos');
-  } else {
+  if(!editingGroups){ editingGroups = true; render(); tab('grupos'); }
+  else {
     if(!confirm('Salvar a nova distribuição dos grupos? As partidas da fase de grupos serão recalculadas (resultados de confrontos mantidos entre os mesmos jogadores serão preservados).')) return;
     var bad = S.groups.some(function(g){return g.players.length !== 4;});
     if(bad){ alert('Cada grupo precisa ter exatamente 4 jogadores.'); return; }
     rebuildGroupMatches();
-    if(S.knockout.length){
-      S.knockout = [];
-      alert('A chave eliminatória foi apagada porque os grupos foram alterados. Monte novamente quando os resultados estiverem completos.');
-    }
-    editingGroups = false;
-    persist();
+    if(S.knockout.length){ S.knockout = []; alert('A chave eliminatória foi apagada porque os grupos foram alterados. Monte novamente quando os resultados estiverem completos.'); }
+    editingGroups = false; persist();
   }
 }
 function movePlayerToGroup(pid, newGroupName){
-  var from = null, to = null;
-  S.groups.forEach(function(g){
-    if(g.players.indexOf(pid) >= 0) from = g;
-    if(g.name === newGroupName) to = g;
-  });
-  if(!from || !to || from === to) return;
-  if(to.players.length >= 4){ alert('O grupo de destino já tem 4 jogadores.'); return; }
-  from.players = from.players.filter(function(x){return x !== pid;});
+  var from=null, to=null;
+  S.groups.forEach(function(g){ if(g.players.indexOf(pid)>=0) from=g; if(g.name===newGroupName) to=g; });
+  if(!from||!to||from===to) return;
+  if(to.players.length>=4){ alert('O grupo de destino já tem 4 jogadores.'); return; }
+  from.players = from.players.filter(function(x){return x!==pid;});
   to.players.push(pid);
   render();
 }
@@ -686,84 +606,47 @@ function movePlayerToGroup(pid, newGroupName){
 function orderedGroupMatches(){
   if(matchOrderMode === 'grupo'){
     var byGroup = {};
-    S.matches.forEach(function(m){
-      if(!byGroup[m.group]) byGroup[m.group] = [];
-      byGroup[m.group].push(m);
-    });
-    var groups = Object.keys(byGroup).sort();
-    var out = [];
+    S.matches.forEach(function(m){ if(!byGroup[m.group]) byGroup[m.group]=[]; byGroup[m.group].push(m); });
+    var groups = Object.keys(byGroup).sort(); var out = [];
     groups.forEach(function(g){
-      var arr = byGroup[g].slice().sort(function(a,b){
-        return (Number(a.id.replace('m',''))||0) - (Number(b.id.replace('m',''))||0);
-      });
+      var arr = byGroup[g].slice().sort(function(a,b){ return (Number(a.id.replace('m',''))||0)-(Number(b.id.replace('m',''))||0); });
       out = out.concat(arr);
     });
     return out;
   } else {
     var byGroup2 = {};
-    S.matches.forEach(function(m){
-      if(!byGroup2[m.group]) byGroup2[m.group] = [];
-      byGroup2[m.group].push(m);
-    });
+    S.matches.forEach(function(m){ if(!byGroup2[m.group]) byGroup2[m.group]=[]; byGroup2[m.group].push(m); });
     var groupNames = Object.keys(byGroup2).sort();
-    groupNames.forEach(function(g){
-      byGroup2[g].sort(function(a,b){
-        return (Number(a.id.replace('m',''))||0) - (Number(b.id.replace('m',''))||0);
-      });
-    });
-    var out2 = [];
-    var maxLen = 0;
-    groupNames.forEach(function(g){ if(byGroup2[g].length > maxLen) maxLen = byGroup2[g].length; });
-    for(var i=0;i<maxLen;i++){
-      groupNames.forEach(function(g){
-        if(byGroup2[g][i]) out2.push(byGroup2[g][i]);
-      });
-    }
+    groupNames.forEach(function(g){ byGroup2[g].sort(function(a,b){ return (Number(a.id.replace('m',''))||0)-(Number(b.id.replace('m',''))||0); }); });
+    var out2 = []; var maxLen = 0;
+    groupNames.forEach(function(g){ if(byGroup2[g].length>maxLen) maxLen=byGroup2[g].length; });
+    for(var i=0;i<maxLen;i++){ groupNames.forEach(function(g){ if(byGroup2[g][i]) out2.push(byGroup2[g][i]); }); }
     return out2;
   }
 }
-function setMatchOrderMode(mode){
-  matchOrderMode = mode;
-  localStorage.setItem('sinuca_order_mode', mode);
-  render();
-  schedulePublish();
-}
+function setMatchOrderMode(mode){ matchOrderMode=mode; localStorage.setItem('sinuca_order_mode', mode); render(); schedulePublish(); }
 
 // ===== ESTATÍSTICAS =====
 function stats(){
   var o = {};
-  S.players.forEach(function(p){
-    o[p.id] = {id:p.id, name:p.name, group:'', wins:0, points:0, saldo:0, losses:0};
-  });
-  S.groups.forEach(function(g){
-    g.players.forEach(function(id){ if(o[id]) o[id].group = g.name; });
-  });
+  S.players.forEach(function(p){ o[p.id] = {id:p.id, name:p.name, group:'', wins:0, points:0, saldo:0, losses:0}; });
+  S.groups.forEach(function(g){ g.players.forEach(function(id){ if(o[id]) o[id].group=g.name; }); });
   S.matches.forEach(function(m){
-    if(!m.done || !m.winner) return;
-    var loser = (m.winner===m.a) ? m.b : m.a;
-    var b = Number(m.balls)||0;
-    o[m.winner].wins++; o[m.winner].points++; o[m.winner].saldo += b; o[loser].losses++;
+    if(!m.done||!m.winner) return;
+    var loser = (m.winner===m.a)?m.b:m.a; var b = Number(m.balls)||0;
+    o[m.winner].wins++; o[m.winner].points++; o[m.winner].saldo+=b; o[loser].losses++;
   });
   return o;
 }
-function direct(a,b){
-  var m = S.matches.find(function(x){
-    return x.done && ((x.a===a&&x.b===b)||(x.a===b&&x.b===a));
-  });
-  return m ? (m.winner===a ? -1 : 1) : 0;
-}
+function direct(a,b){ var m = S.matches.find(function(x){ return x.done && ((x.a===a&&x.b===b)||(x.a===b&&x.b===a)); }); return m?(m.winner===a?-1:1):0; }
 function groupRank(g){
-  var s = stats();
-  var arr = g.players.map(function(id){return s[id];});
-  arr.sort(function(x,y){
-    return (y.points - x.points) || (y.saldo - x.saldo) || direct(x.id, y.id) || x.name.localeCompare(y.name);
-  });
+  var s = stats(); var arr = g.players.map(function(id){return s[id];});
+  arr.sort(function(x,y){ return (y.points-x.points)||(y.saldo-x.saldo)||direct(x.id,y.id)||x.name.localeCompare(y.name); });
   return arr;
 }
 function qualify(){
   if(!S.groups.length) return null;
-  var directPlayers = [];
-  var rest = [];
+  var directPlayers = []; var rest = [];
   S.groups.forEach(function(g){
     var a = groupRank(g);
     if(a.length===4){
@@ -772,10 +655,10 @@ function qualify(){
       rest.push.apply(rest, a.slice(2).map(function(x){return Object.assign({}, x, {place:3});}));
     }
   });
-  var finalSize = (S.groups.length===2) ? 4 : (S.groups.length<=4 ? 8 : 16);
+  var finalSize = (S.groups.length===2)?4:(S.groups.length<=4?8:16);
   var spots = Math.max(0, finalSize - directPlayers.length);
-  rest.sort(function(a,b){ return (b.points-a.points) || (b.saldo-a.saldo) || a.name.localeCompare(b.name); });
-  return {direct:directPlayers, repechage:rest.slice(0, spots), spots:spots, all:directPlayers.concat(rest.slice(0, spots))};
+  rest.sort(function(a,b){ return (b.points-a.points)||(b.saldo-a.saldo)||a.name.localeCompare(b.name); });
+  return {direct:directPlayers, repechage:rest.slice(0,spots), spots:spots, all:directPlayers.concat(rest.slice(0,spots))};
 }
 function table(rows){
   var html = '<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Grupo</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
@@ -786,7 +669,7 @@ function table(rows){
   return html;
 }
 
-// ===== CARD DE PARTIDA (admin) =====
+// ===== CARD DE PARTIDA =====
 function matchCard(m, knock){
   knock = !!knock;
   var isEditing = editingMatch && editingMatch.id===m.id && editingMatch.k===knock;
@@ -796,15 +679,12 @@ function matchCard(m, knock){
   var cur = currentMatch();
   var isCurrent = cur && cur.id === m.id;
   var showStart = isCurrent && !m.inicio && !m.done;
-
   var html = '<div class="match'+(running?' match-running':'')+'">';
-  var statusTxt = m.done ? 'Salvo' : (running ? 'EM ANDAMENTO' : (isCurrent ? 'PRÓXIMA' : 'Aguardando'));
+  var statusTxt = m.done?'Salvo':(running?'EM ANDAMENTO':(isCurrent?'PRÓXIMA':'Aguardando'));
   if(isEditing) statusTxt += ' • editando';
   html += '<div class="matchhead"><span>'+(knock?esc(m.round):'Grupo '+esc(m.group))+'</span><span>'+statusTxt+'</span></div>';
   html += '<div class="versus">'+esc(pname(m.a))+' × '+esc(pname(m.b))+'</div>';
-  if(m.inicio){
-    html += '<div class="hint">Início: '+formatTime(new Date(m.inicio))+(m.fim ? ' • Fim: '+formatTime(new Date(m.fim)) : ' • <span class="clock-badge">em andamento</span>')+'</div>';
-  }
+  if(m.inicio){ html += '<div class="hint">Início: '+formatTime(new Date(m.inicio))+(m.fim?' • Fim: '+formatTime(new Date(m.fim)):' • <span class="clock-badge">em andamento</span>')+'</div>'; }
   html += '<div class="matchgrid">';
   html += '<div><label>Quem venceu?</label><select class="winner" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'>';
   html += '<option value="">Selecione</option>';
@@ -814,31 +694,21 @@ function matchCard(m, knock){
   html += '<div><label>Bolas do adversário que sobraram</label><input class="balls" type="number" min="0" max="15" inputmode="numeric" placeholder="0" value="'+(m.balls==null?'':m.balls)+'" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'></div>';
   html += '</div>';
   html += '<div class="actions">';
-  if(showStart){
-    html += '<button class="btn light small start" data-id="'+m.id+'" data-k="'+kAttr+'">▶ Iniciar partida</button>';
-  }
+  if(showStart){ html += '<button class="btn light small start" data-id="'+m.id+'" data-k="'+kAttr+'">▶ Iniciar partida</button>'; }
   html += '<button class="btn small save" data-id="'+m.id+'" data-k="'+kAttr+'"'+(lock?' disabled':'')+'>Salvar resultado</button>';
-  if(m.done && !isEditing){
-    html += '<button class="btn light small editres" data-id="'+m.id+'" data-k="'+kAttr+'">✏️ Corrigir</button>';
-  }
-  if(isEditing){
-    html += '<button class="btn red small cancelres" data-id="'+m.id+'" data-k="'+kAttr+'">Cancelar</button>';
-  }
+  if(m.done && !isEditing){ html += '<button class="btn light small editres" data-id="'+m.id+'" data-k="'+kAttr+'">✏️ Corrigir</button>'; }
+  if(isEditing){ html += '<button class="btn red small cancelres" data-id="'+m.id+'" data-k="'+kAttr+'">Cancelar</button>'; }
   html += '</div></div>';
   return html;
 }
 
 function startMatch(id, k){
-  var isK = !!k;
-  var list = isK ? S.knockout : S.matches;
-  var m = list.find(function(x){return x.id===id;});
-  if(!m || m.done || m.inicio) return;
+  var isK = !!k; var list = isK?S.knockout:S.matches; var m = list.find(function(x){return x.id===id;});
+  if(!m||m.done||m.inicio) return;
   var cur = currentMatch();
-  if(!cur || cur.id !== m.id){
-    alert('Só é possível iniciar a próxima partida da sequência.');
-    return;
-  }
+  if(!cur||cur.id!==m.id){ alert('Só é possível iniciar a próxima partida da sequência.'); return; }
   m.inicio = new Date().toISOString();
+  log('Partida iniciada:', m.id, 'isK:', isK);
   persist();
   var cfg = getGhConfig();
   if(cfg.token) publishToGitHub();
@@ -847,105 +717,92 @@ function startMatch(id, k){
 function saveResult(id, k){
   var isK = !!k;
   var list = isK ? S.knockout : S.matches;
+  log('saveResult chamado — id:', id, 'isK:', isK, 'lista:', isK?'knockout':'matches', 'tamanho lista:', list.length);
   var m = list.find(function(x){return x.id===id;});
-  if(!m) return false;
+  if(!m){ log('ERRO: partida não encontrada na lista!'); alert('Partida não encontrada. Recarregue a página.'); return false; }
   var winnerSel = document.querySelector('.winner[data-id="'+id+'"][data-k="'+k+'"]');
   var ballsInp = document.querySelector('.balls[data-id="'+id+'"][data-k="'+k+'"]');
   var winner = winnerSel ? winnerSel.value : '';
   var balls = ballsInp ? ballsInp.value : '';
   if(!winner){ alert('Escolha o vencedor antes de salvar.'); return false; }
-  if(balls==='' || !Number.isInteger(+balls) || +balls<0 || +balls>15){
-    alert('Informe um número de bolas entre 0 e 15.'); return false;
-  }
+  if(balls==='' || !Number.isInteger(+balls) || +balls<0 || +balls>15){ alert('Informe um número de bolas entre 0 e 15.'); return false; }
   if(isK && m.done){
     var phaseIdx = PHASE_ORDER.indexOf(m.round);
-    var kept = S.knockout.filter(function(x){
-      var xi = PHASE_ORDER.indexOf(x.round);
-      return xi <= phaseIdx;
-    });
+    var kept = S.knockout.filter(function(x){ return PHASE_ORDER.indexOf(x.round) <= phaseIdx; });
     var later = kept.filter(function(x){ return x.round === m.round && x.id !== m.id; });
-    if(later.length && !confirm('Corrigir este resultado apagará as fases seguintes já geradas (elas serão recriadas a partir dos vencedores). Continuar?')) return false;
+    if(later.length && !confirm('Corrigir este resultado apagará as fases seguintes já geradas. Continuar?')) return false;
     S.knockout = kept;
   }
-  m.winner = winner;
-  m.balls = +balls;
-  m.done = true;
+  m.winner = winner; m.balls = +balls; m.done = true;
   if(!m.inicio) m.inicio = new Date().toISOString();
   if(!m.fim) m.fim = new Date().toISOString();
+  log('Resultado salvo:', m.id, 'vencedor:', winner, 'bolas:', m.balls);
   if(isK) advance();
   activateNextMatchAfter(m);
   editingMatch = null;
   persist();
+  log('Persistido. Knockout agora tem', S.knockout.length, 'partidas.');
   return true;
 }
 
 function advance(){
   if(!S.knockout.length) return;
   var lastRound = null, maxIdx = -1;
-  S.knockout.forEach(function(m){
-    var i = PHASE_ORDER.indexOf(m.round);
-    if(i > maxIdx){ maxIdx = i; lastRound = m.round; }
-  });
+  S.knockout.forEach(function(m){ var i = PHASE_ORDER.indexOf(m.round); if(i>maxIdx){ maxIdx=i; lastRound=m.round; } });
   if(!lastRound) return;
   var currentPhase = S.knockout.filter(function(m){ return m.round === lastRound; });
   if(currentPhase.some(function(m){ return !m.done; })) return;
   if(lastRound === 'Final') return;
   if(currentPhase.length < 2) return;
   var winners = currentPhase.map(function(m){ return m.winner; });
-  var nextRound = PHASE_ORDER[maxIdx + 1];
+  var nextRound = PHASE_ORDER[maxIdx+1];
   if(!nextRound) return;
   var already = S.knockout.some(function(m){ return m.round === nextRound; });
   if(already) return;
   var next = [];
-  for(var i=0; i<winners.length; i+=2){
-    if(winners[i+1]){
-      next.push({id:'k'+(S.knockout.length + next.length + 1), round: nextRound,
-        a: winners[i], b: winners[i+1], winner:'', balls:'', done:false, inicio:null, fim:null});
-    }
+  for(var i=0;i<winners.length;i+=2){
+    if(winners[i+1]) next.push({id:'k'+(S.knockout.length+next.length+1), round:nextRound, a:winners[i], b:winners[i+1], winner:'', balls:'', done:false, inicio:null, fim:null});
   }
-  if(next.length) S.knockout = S.knockout.concat(next);
+  if(next.length){ S.knockout = S.knockout.concat(next); log('Avançou fase. Nova partida criada:', nextRound); }
 }
 
 function buildKnockout(){
+  log('buildKnockout chamado. Grupos:', S.groups.length, 'Partidas grupo:', S.matches.length, 'Grupo completo:', !S.matches.some(function(m){return !m.done;}));
   var q = qualify();
   if(!q){ alert('Faça o sorteio primeiro.'); return; }
   if(S.matches.some(function(m){return !m.done;})){ alert('Antes, registre todas as partidas da fase de grupos.'); return; }
   var n = q.all.length;
+  log('Classificados:', n);
   if([4,8,16].indexOf(n) < 0){ alert('Não foi possível montar uma chave válida.'); return; }
-  if(!confirm('Serão classificados '+n+' jogadores. Montar a chave?')) return;
+  if(!confirm('Serão classificados '+n+' jogadores. Montar a chave?')){ log('Cancelado pelo usuário'); return; }
   var first = q.direct.filter(function(p){return p.place===1;});
   var second = q.direct.filter(function(p){return p.place===2;});
   var rep = q.repechage;
   var pairs = [];
-  if(n===4){
-    pairs = [[first[0], second[1]], [first[1], second[0]]];
-  } else {
-    var used = {};
-    var secondsAvailable = shuffle(second);
+  if(n===4){ pairs = [[first[0],second[1]],[first[1],second[0]]]; }
+  else {
+    var used = {}; var secondsAvailable = shuffle(second);
     first.forEach(function(p){
       var opponent = secondsAvailable.find(function(x){ return x.group!==p.group && !used[x.id]; });
-      if(opponent){ pairs.push([p, opponent]); used[p.id] = true; used[opponent.id] = true; }
+      if(opponent){ pairs.push([p,opponent]); used[p.id]=true; used[opponent.id]=true; }
     });
     var left = second.concat(rep).filter(function(x){return !used[x.id];});
     left.sort(function(a,b){return a.group.localeCompare(b.group);});
     var remaining = left.slice();
     while(remaining.length>=2){
-      var a = remaining.shift();
-      var idx = -1;
-      for(var i=0;i<remaining.length;i++){
-        if(remaining[i].group !== a.group){ idx = i; break; }
-      }
-      if(idx<0) idx = 0;
+      var a = remaining.shift(); var idx = -1;
+      for(var i=0;i<remaining.length;i++){ if(remaining[i].group!==a.group){ idx=i; break; } }
+      if(idx<0) idx=0;
       var b = remaining.splice(idx,1)[0];
       pairs.push([a,b]);
     }
   }
-  var firstRound = n===4 ? 'Semifinal' : n===8 ? 'Quartas de final' : 'Oitavas de final';
-  S.knockout = pairs.map(function(p,i){
-    return {id:'k'+(i+1), round:firstRound, a:p[0].id, b:p[1].id, winner:'', balls:'', done:false, inicio:null, fim:null};
-  });
+  var firstRound = n===4?'Semifinal':n===8?'Quartas de final':'Oitavas de final';
+  S.knockout = pairs.map(function(p,i){ return {id:'k'+(i+1), round:firstRound, a:p[0].id, b:p[1].id, winner:'', balls:'', done:false, inicio:null, fim:null}; });
   editingMatch = null;
+  log('Chave montada:', S.knockout.length, 'partidas em', firstRound);
   persist();
+  log('Persistido. Knockout tem', S.knockout.length, 'partidas.');
 }
 
 // ===== CLASSIFICAÇÃO FINAL =====
@@ -957,126 +814,84 @@ function finalRanking(){
   var finalMatch = finals[0];
   var st = stats();
   function statOf(id){ return st[id] || {name:pname(id), group:'', wins:0, points:0, saldo:0, losses:0}; }
-  function cmpByStats(aId, bId){
-    var A = statOf(aId), B = statOf(bId);
-    return (B.points - A.points) || (B.saldo - A.saldo) || A.name.localeCompare(B.name);
-  }
+  function cmpByStats(aId,bId){ var A=statOf(aId),B=statOf(bId); return (B.points-A.points)||(B.saldo-A.saldo)||A.name.localeCompare(B.name); }
   var ranking = [];
-  ranking.push({id: finalMatch.winner, label:'Campeão', phase:'Final'});
-  var vice = (finalMatch.winner === finalMatch.a) ? finalMatch.b : finalMatch.a;
-  ranking.push({id: vice, label:'Vice-campeão', phase:'Final'});
-  var knockoutIds = {};
-  ranking.forEach(function(r){ knockoutIds[r.id] = true; });
-  for(var pi = PHASE_ORDER.length - 2; pi >= 0; pi--){
-    var roundName = PHASE_ORDER[pi];
-    var losers = [];
-    S.knockout.forEach(function(m){
-      if(m.round !== roundName || !m.done) return;
-      var loser = (m.winner === m.a) ? m.b : m.a;
-      if(!knockoutIds[loser]) losers.push(loser);
-    });
+  ranking.push({id:finalMatch.winner, label:'Campeão', phase:'Final'});
+  var vice = (finalMatch.winner===finalMatch.a)?finalMatch.b:finalMatch.a;
+  ranking.push({id:vice, label:'Vice-campeão', phase:'Final'});
+  var knockoutIds = {}; ranking.forEach(function(r){knockoutIds[r.id]=true;});
+  for(var pi=PHASE_ORDER.length-2; pi>=0; pi--){
+    var roundName = PHASE_ORDER[pi]; var losers = [];
+    S.knockout.forEach(function(m){ if(m.round!==roundName||!m.done) return; var loser=(m.winner===m.a)?m.b:m.a; if(!knockoutIds[loser]) losers.push(loser); });
     if(!losers.length) continue;
     losers.sort(cmpByStats);
-    losers.forEach(function(id){
-      ranking.push({id:id, label:'Eliminado ('+roundName+')', phase:roundName});
-      knockoutIds[id] = true;
-    });
+    losers.forEach(function(id){ ranking.push({id:id, label:'Eliminado ('+roundName+')', phase:roundName}); knockoutIds[id]=true; });
   }
   var remaining = [];
-  S.players.forEach(function(p){
-    if(!knockoutIds[p.id]) remaining.push(p.id);
-  });
+  S.players.forEach(function(p){ if(!knockoutIds[p.id]) remaining.push(p.id); });
   remaining.sort(cmpByStats);
-  remaining.forEach(function(id){
-    ranking.push({id:id, label:'Fase de grupos', phase:'Grupos'});
-  });
-  ranking.forEach(function(r, i){ r.place = i+1; });
+  remaining.forEach(function(id){ ranking.push({id:id, label:'Fase de grupos', phase:'Grupos'}); });
+  ranking.forEach(function(r,i){ r.place=i+1; });
   return {complete:true, ranking:ranking};
 }
 function renderFinalRanking(){
-  var res = finalRanking();
-  var el = $('finalRanking');
-  if(!el) return;
-  if(!res.complete){
-    el.className = 'empty';
-    el.innerHTML = 'O campeonato ainda não foi concluído. A classificação final será liberada após todas as partidas eliminatórias (incluindo a Final) serem salvas.';
-    return;
-  }
-  el.className = '';
+  var res = finalRanking(); var el = $('finalRanking'); if(!el) return;
+  if(!res.complete){ el.className='empty'; el.innerHTML='O campeonato ainda não foi concluído. A classificação final será liberada após todas as partidas eliminatórias (incluindo a Final) serem salvas.'; return; }
+  el.className='';
   var html = '<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Grupo</th><th>Fase</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
   var st = stats();
   res.ranking.forEach(function(r){
     var s = st[r.id] || {wins:0, saldo:0, group:''};
     var cls = r.place===1?'pos1':r.place===2?'pos2':r.place===3?'pos3':'';
     var medal = r.place===1?'🥇 ':r.place===2?'🥈 ':r.place===3?'🥉 ':'';
-    html += '<tr class="'+cls+'"><td class="medal">'+medal+r.place+'º</td>' +
-            '<td><b>'+esc(pname(r.id))+'</b></td>' +
-            '<td>'+esc(s.group||'—')+'</td>' +
-            '<td>'+esc(r.label)+'</td>' +
-            '<td class="num">'+s.wins+'</td>' +
-            '<td class="num">'+(s.saldo>0?'+':'')+s.saldo+'</td></tr>';
+    html += '<tr class="'+cls+'"><td class="medal">'+medal+r.place+'º</td><td><b>'+esc(pname(r.id))+'</b></td><td>'+esc(s.group||'—')+'</td><td>'+esc(r.label)+'</td><td class="num">'+s.wins+'</td><td class="num">'+(s.saldo>0?'+':'')+s.saldo+'</td></tr>';
   });
-  html += '</tbody></table></div>';
-  el.innerHTML = html;
+  html += '</tbody></table></div>'; el.innerHTML = html;
 }
 function renderSummary(){
-  var el = $('summary');
-  if(!el) return;
-  var groupMatchesDone = S.matches.filter(function(m){return m.done;}).length;
-  var groupMatchesTotal = S.matches.length;
-  var koMatchesDone = S.knockout.filter(function(m){return m.done;}).length;
-  var koMatchesTotal = S.knockout.length;
-  var res = finalRanking();
-  var champion = res.complete ? pname(res.ranking[0].id) : null;
+  var el = $('summary'); if(!el) return;
+  var gd = S.matches.filter(function(m){return m.done;}).length; var gt = S.matches.length;
+  var kd = S.knockout.filter(function(m){return m.done;}).length; var kt = S.knockout.length;
+  var res = finalRanking(); var champion = res.complete ? pname(res.ranking[0].id) : null;
   var html = '<div class="scroll"><table><tbody>';
   html += '<tr><th>Campeonato</th><td>'+esc(S.camp||'(sem nome)')+'</td></tr>';
   html += '<tr><th>Participantes</th><td>'+S.players.length+'</td></tr>';
   html += '<tr><th>Grupos</th><td>'+S.groups.length+'</td></tr>';
-  html += '<tr><th>Partidas de grupo</th><td>'+groupMatchesDone+' / '+groupMatchesTotal+' concluídas</td></tr>';
-  html += '<tr><th>Partidas eliminatórias</th><td>'+koMatchesDone+' / '+koMatchesTotal+' concluídas</td></tr>';
-  html += '<tr><th>Situação</th><td>'+(res.complete ? '<b>Encerrado</b>' : 'Em andamento')+'</td></tr>';
+  html += '<tr><th>Partidas de grupo</th><td>'+gd+' / '+gt+' concluídas</td></tr>';
+  html += '<tr><th>Partidas eliminatórias</th><td>'+kd+' / '+kt+' concluídas</td></tr>';
+  html += '<tr><th>Situação</th><td>'+(res.complete?'<b>Encerrado</b>':'Em andamento')+'</td></tr>';
   if(champion) html += '<tr><th>Campeão</th><td><b>'+esc(champion)+'</b> 🏆</td></tr>';
-  html += '</tbody></table></div>';
-  el.className = '';
-  el.innerHTML = html;
+  html += '</tbody></table></div>'; el.className=''; el.innerHTML = html;
 }
 
 // ===== RENDER ADMIN =====
 function render(){
   if(APP_MODE !== 'admin') return;
   var drawBtn = $('draw');
-  if(drawBtn){
-    drawBtn.disabled = S.drawn;
-    drawBtn.textContent = S.drawn ? 'Sorteio já realizado' : 'Sortear grupos e partidas';
-  }
+  if(drawBtn){ drawBtn.disabled = S.drawn; drawBtn.textContent = S.drawn?'Sorteio já realizado':'Sortear grupos e partidas'; }
   $('count').textContent = S.players.length + ' de ' + $('total').value + ' participantes cadastrados';
   var playersHtml = '';
   if(S.players.length){
     S.players.forEach(function(p){
-      playersHtml += '<div class="player">';
-      playersHtml += '<div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.phone)+(p.email?' • '+esc(p.email):'')+'</small></div>';
+      playersHtml += '<div class="player"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.phone)+(p.email?' • '+esc(p.email):'')+'</small></div>';
       if(p.seed) playersHtml += '<span class="pill">Cabeça de chave</span>';
-      playersHtml += '<button class="btn light small edit" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Editar">✏️</button>';
-      playersHtml += '<button class="btn red small remove" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Excluir">🗑️</button>';
-      playersHtml += '</div>';
+      playersHtml += '<button class="btn light small edit" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Editar">✏️</button><button class="btn red small remove" data-id="'+p.id+'"'+(S.drawn?' disabled':'')+' title="Excluir">🗑️</button></div>';
     });
-  } else { playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>'; }
+  } else playersHtml = '<p class="muted">Nenhum jogador cadastrado.</p>';
   $('players').innerHTML = playersHtml;
   if(editingId && !S.players.some(function(p){return p.id===editingId;})) resetForm();
 
   var ga = $('groupActions');
   if(ga){
     if(S.drawn){
-      ga.innerHTML = editingGroups
-        ? '<button class="btn" id="saveGroups">Salvar alteração de grupos</button><button class="btn red" id="cancelGroups">Cancelar</button>'
-        : '<button class="btn light" id="editGroups">✏️ Editar grupos</button>';
-      var eg = $('editGroups'); if(eg) eg.onclick = toggleEditGroups;
-      var sg = $('saveGroups'); if(sg) sg.onclick = toggleEditGroups;
-      var cg = $('cancelGroups'); if(cg) cg.onclick = function(){ editingGroups = false; render(); };
-    } else { ga.innerHTML = ''; }
+      ga.innerHTML = editingGroups ? '<button class="btn" id="saveGroups">Salvar alteração de grupos</button><button class="btn red" id="cancelGroups">Cancelar</button>' : '<button class="btn light" id="editGroups">✏️ Editar grupos</button>';
+      var eg=$('editGroups'); if(eg) eg.onclick=toggleEditGroups;
+      var sg=$('saveGroups'); if(sg) sg.onclick=toggleEditGroups;
+      var cg=$('cancelGroups'); if(cg) cg.onclick=function(){ editingGroups=false; render(); };
+    } else ga.innerHTML='';
   }
   if(S.groups.length){
-    var gh = '';
+    var gh='';
     S.groups.forEach(function(g){
       gh += '<div class="group"><h3>Grupo '+g.name+' ('+g.players.length+'/4)</h3>';
       g.players.forEach(function(id){
@@ -1085,9 +900,7 @@ function render(){
         if(pl && pl.seed) gh += '<span class="pill">Cabeça</span>';
         if(editingGroups){
           gh += '<select class="moveGroup" data-pid="'+id+'" style="width:auto;padding:6px 8px">';
-          S.groups.forEach(function(gg){
-            gh += '<option value="'+gg.name+'"'+(gg.name===g.name?' selected':'')+'>Grupo '+gg.name+'</option>';
-          });
+          S.groups.forEach(function(gg){ gh += '<option value="'+gg.name+'"'+(gg.name===g.name?' selected':'')+'>Grupo '+gg.name+'</option>'; });
           gh += '</select>';
         }
         gh += '</div>';
@@ -1096,395 +909,206 @@ function render(){
     });
     $('groups').innerHTML = gh;
     var selects = document.querySelectorAll('.moveGroup');
-    for(var s=0;s<selects.length;s++){
-      selects[s].onchange = function(){
-        movePlayerToGroup(this.getAttribute('data-pid'), this.value);
-      };
-    }
-  } else {
-    $('groups').innerHTML = '<div class="empty">Faça o sorteio para ver os grupos.</div>';
-  }
+    for(var s=0;s<selects.length;s++) selects[s].onchange = function(){ movePlayerToGroup(this.getAttribute('data-pid'), this.value); };
+  } else $('groups').innerHTML = '<div class="empty">Faça o sorteio para ver os grupos.</div>';
+
   var orderBar = $('orderBar');
   if(orderBar){
     if(S.matches.length && S.matches.length > 4){
-      orderBar.innerHTML =
-        '<span class="hint" style="align-self:center">Ordenar jogos:</span>' +
-        '<button class="btn small '+(matchOrderMode==='grupo'?'':'light')+'" data-order="grupo">Por grupo</button>' +
-        '<button class="btn small '+(matchOrderMode==='rodada'?'':'light')+'" data-order="rodada">Um de cada grupo</button>';
+      orderBar.innerHTML = '<span class="hint" style="align-self:center">Ordenar jogos:</span><button class="btn small '+(matchOrderMode==='grupo'?'':'light')+'" data-order="grupo">Por grupo</button><button class="btn small '+(matchOrderMode==='rodada'?'':'light')+'" data-order="rodada">Um de cada grupo</button>';
       var ob = orderBar.querySelectorAll('button[data-order]');
-      for(var oi=0; oi<ob.length; oi++){
-        ob[oi].onclick = function(){ setMatchOrderMode(this.getAttribute('data-order')); };
-      }
-    } else { orderBar.innerHTML = ''; }
+      for(var oi=0; oi<ob.length; oi++) ob[oi].onclick = function(){ setMatchOrderMode(this.getAttribute('data-order')); };
+    } else orderBar.innerHTML='';
   }
-  if(S.matches.length){
-    var ordered = orderedGroupMatches();
-    $('matches').innerHTML = ordered.map(function(m){return matchCard(m,false);}).join('');
-  } else {
-    $('matches').innerHTML = '<div class="empty">As partidas serão exibidas após o sorteio.</div>';
-  }
+  if(S.matches.length) $('matches').innerHTML = orderedGroupMatches().map(function(m){return matchCard(m,false);}).join('');
+  else $('matches').innerHTML = '<div class="empty">As partidas serão exibidas após o sorteio.</div>';
+
   if(S.groups.length){
-    var th = '';
-    S.groups.forEach(function(g){
-      th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g))+'</div>';
-    });
+    var th='';
+    S.groups.forEach(function(g){ th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g))+'</div>'; });
     $('tables').innerHTML = th;
-  } else { $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>'; }
+  } else $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>';
+
   var q = qualify();
   if(q){
     var rp = '<p class="hint">Classificados diretamente: '+q.direct.length+' • Vagas de repescagem: '+q.spots+'</p>';
     rp += q.repechage.length ? table(q.repechage) : '<p class="muted">Este formato não precisa de repescagem.</p>';
     $('repechage').innerHTML = rp;
-  } else { $('repechage').innerHTML = '<div class="empty">A repescagem será calculada após os resultados.</div>'; }
+  } else $('repechage').innerHTML = '<div class="empty">A repescagem será calculada após os resultados.</div>';
+
   if(S.knockout.length){
     var byPhase = {};
-    S.knockout.forEach(function(m){
-      if(!byPhase[m.round]) byPhase[m.round] = [];
-      byPhase[m.round].push(m);
-    });
+    S.knockout.forEach(function(m){ if(!byPhase[m.round]) byPhase[m.round]=[]; byPhase[m.round].push(m); });
     var ordered2 = PHASE_ORDER.filter(function(r){ return byPhase[r] && byPhase[r].length; });
-    var kh = '';
-    ordered2.forEach(function(r){
-      kh += '<div class="phase-title">'+esc(r)+'</div>';
-      byPhase[r].forEach(function(m){ kh += matchCard(m, true); });
-    });
+    var kh='';
+    ordered2.forEach(function(r){ kh += '<div class="phase-title">'+esc(r)+'</div>'; byPhase[r].forEach(function(m){ kh += matchCard(m,true); }); });
     $('knockout').innerHTML = kh;
-  } else { $('knockout').innerHTML = '<div class="empty">A chave ainda não foi montada.</div>'; }
-  renderFinalRanking();
-  renderSummary();
+  } else $('knockout').innerHTML = '<div class="empty">A chave ainda não foi montada.</div>';
+
+  renderFinalRanking(); renderSummary();
 }
 
 // ===== BACKUP =====
-function slugify(s){
-  var semAcento = s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
-  return semAcento.replace(/[^a-zA-Z0-9 _-]/g, '').replace(/\s+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
-}
+function slugify(s){ var semAcento = s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s; return semAcento.replace(/[^a-zA-Z0-9 _-]/g,'').replace(/\s+/g,'_').replace(/_+/g,'_').replace(/^_+|_+$/g,'').slice(0,60); }
 function doExport(){
-  var status = $('exportStatus');
-  if(status) status.textContent = '';
+  var status = $('exportStatus'); if(status) status.textContent='';
   try{
-    var data = JSON.stringify(S, null, 2);
-    var today = new Date();
+    var data = JSON.stringify(S,null,2); var today = new Date();
     var dateStr = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
-    var baseName = (S.camp && S.camp.trim()) ? slugify(S.camp.trim()) : 'backup_sinuca_bar';
-    if(!baseName) baseName = 'backup_sinuca_bar';
-    var filename = baseName + '_' + dateStr + '.json';
-    var blob = new Blob([data], {type:'application/json;charset=utf-8'});
-    var url = null, usedFallback = false;
-    try{ url = URL.createObjectURL(blob); }catch(_){ url = null; }
-    var a = document.createElement('a');
-    a.href = url || ('data:application/json;charset=utf-8,' + encodeURIComponent(data));
-    a.download = filename;
-    a.style.display = 'none';
+    var baseName = (S.camp&&S.camp.trim())?slugify(S.camp.trim()):'backup_sinuca_bar'; if(!baseName) baseName='backup_sinuca_bar';
+    var filename = baseName+'_'+dateStr+'.json';
+    var blob = new Blob([data],{type:'application/json;charset=utf-8'}); var url=null;
+    try{ url = URL.createObjectURL(blob); }catch(_){ url=null; }
+    var a = document.createElement('a'); a.href = url||('data:application/json;charset=utf-8,'+encodeURIComponent(data)); a.download = filename; a.style.display='none';
     document.body.appendChild(a);
-    try{ a.click(); }
-    catch(_){ usedFallback = true; window.open('data:application/json;charset=utf-8,' + encodeURIComponent(data), '_blank'); }
+    try{ a.click(); }catch(_){ window.open('data:application/json;charset=utf-8,'+encodeURIComponent(data),'_blank'); }
     document.body.removeChild(a);
-    if(url) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(_){} }, 1500);
-    if(status){ status.style.color = '#1b6b3a'; status.textContent = '✔ Backup exportado: ' + filename; }
-    alert('Backup exportado com sucesso!\nArquivo: ' + filename);
+    if(url) setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(_){} },1500);
+    if(status){ status.style.color='#1b6b3a'; status.textContent='✔ Backup exportado: '+filename; }
+    alert('Backup exportado com sucesso!\nArquivo: '+filename);
   }catch(err){
-    if(status){ status.style.color = '#963b34'; status.textContent = '✖ Falha ao exportar: ' + (err && err.message ? err.message : 'erro'); }
+    if(status){ status.style.color='#963b34'; status.textContent='✖ Falha ao exportar: '+(err&&err.message?err.message:'erro'); }
     alert('Não foi possível exportar o backup.');
   }
 }
 
-// ===== GITHUB (ADMIN) =====
-function getGhConfig(){
-  try{
-    var raw = localStorage.getItem(GH_CONFIG_KEY);
-    return raw ? JSON.parse(raw) : {user:'', repo:'', branch:'main', path:'publico.json', token:''};
-  }catch(_){ return {user:'', repo:'', branch:'main', path:'publico.json', token:''}; }
-}
+// ===== GITHUB =====
+function getGhConfig(){ try{ var raw=localStorage.getItem(GH_CONFIG_KEY); return raw?JSON.parse(raw):{user:'',repo:'',branch:'main',path:'publico.json',token:''}; }catch(_){ return {user:'',repo:'',branch:'main',path:'publico.json',token:''}; } }
 function saveGhConfig(cfg){ localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg)); }
 function loadGhConfigIntoForm(){
   var cfg = getGhConfig();
-  if($('ghUser')) $('ghUser').value = cfg.user || '';
-  if($('ghRepo')) $('ghRepo').value = cfg.repo || '';
-  if($('ghBranch')) $('ghBranch').value = cfg.branch || 'main';
-  if($('ghPath')) $('ghPath').value = cfg.path || 'publico.json';
-  if($('ghToken')) $('ghToken').value = cfg.token || '';
+  if($('ghUser')) $('ghUser').value = cfg.user||'';
+  if($('ghRepo')) $('ghRepo').value = cfg.repo||'';
+  if($('ghBranch')) $('ghBranch').value = cfg.branch||'main';
+  if($('ghPath')) $('ghPath').value = cfg.path||'publico.json';
+  if($('ghToken')) $('ghToken').value = cfg.token||'';
   updateGhStatus();
 }
-function readGhConfigFromForm(){
-  return {
-    user: $('ghUser').value.trim(),
-    repo: $('ghRepo').value.trim(),
-    branch: $('ghBranch').value.trim() || 'main',
-    path: $('ghPath').value.trim() || 'publico.json',
-    token: $('ghToken').value.trim()
-  };
-}
+function readGhConfigFromForm(){ return {user:$('ghUser').value.trim(), repo:$('ghRepo').value.trim(), branch:$('ghBranch').value.trim()||'main', path:$('ghPath').value.trim()||'publico.json', token:$('ghToken').value.trim()}; }
 function updateGhStatus(msg, isError){
-  var el = $('ghStatus');
-  if(!el) return;
-  if(msg){ el.style.color = isError ? '#963b34' : '#1b6b3a'; el.textContent = msg; return; }
+  var el=$('ghStatus'); if(!el) return;
+  if(msg){ el.style.color = isError?'#963b34':'#1b6b3a'; el.textContent = msg; return; }
   var cfg = getGhConfig();
-  if(cfg.user && cfg.repo && cfg.token){
-    el.style.color = '#1b6b3a';
-    el.textContent = '✔ Configurado para ' + cfg.user + '/' + cfg.repo + ' (' + cfg.path + ')';
-  } else {
-    el.style.color = '#963b34';
-    el.textContent = '⚠ Não configurado. Preencha usuário, repositório e token para publicar.';
-  }
+  if(cfg.user&&cfg.repo&&cfg.token){ el.style.color='#1b6b3a'; el.textContent='✔ Configurado para '+cfg.user+'/'+cfg.repo+' ('+cfg.path+')'; }
+  else { el.style.color='#963b34'; el.textContent='⚠ Não configurado. Preencha usuário, repositório e token para publicar.'; }
 }
-
 function utf8ToBase64(str){ return btoa(unescape(encodeURIComponent(str))); }
 
 function publishToGitHub(){
   var cfg = readGhConfigFromForm();
-  if(!cfg.user || !cfg.repo || !cfg.token){
-    updateGhStatus('⚠ Preencha usuário, repositório e token antes de publicar.', true);
-    return;
-  }
-  saveGhConfig(cfg);
-  updateGhStatus('⏳ Publicando…', false);
-  var apiUrl = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo + '/contents/' + encodeURIComponent(cfg.path);
-  var headers = {
-    'Authorization': 'Bearer ' + cfg.token,
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28'
-  };
-  var content = utf8ToBase64(JSON.stringify(S, null, 2));
-  fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), {headers:headers})
-    .then(function(r){ return r.status === 404 ? {sha:null} : r.json().then(function(j){ return {sha:j.sha}; }); })
+  if(!cfg.user||!cfg.repo||!cfg.token){ updateGhStatus('⚠ Preencha usuário, repositório e token antes de publicar.', true); return; }
+  saveGhConfig(cfg); updateGhStatus('⏳ Publicando…', false);
+  var apiUrl = 'https://api.github.com/repos/'+cfg.user+'/'+cfg.repo+'/contents/'+encodeURIComponent(cfg.path);
+  var headers = {'Authorization':'Bearer '+cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'};
+  var content = utf8ToBase64(JSON.stringify(S,null,2));
+  fetch(apiUrl+'?ref='+encodeURIComponent(cfg.branch), {headers:headers})
+    .then(function(r){ return r.status===404?{sha:null}:r.json().then(function(j){ return {sha:j.sha}; }); })
     .then(function(info){
-      var body = {
-        message: 'Atualiza campeonato (' + new Date().toISOString() + ')',
-        content: content,
-        branch: cfg.branch
-      };
+      var body = {message:'Atualiza campeonato ('+new Date().toISOString()+')', content:content, branch:cfg.branch};
       if(info.sha) body.sha = info.sha;
-      return fetch(apiUrl, {
-        method: 'PUT',
-        headers: Object.assign({'Content-Type':'application/json'}, headers),
-        body: JSON.stringify(body)
-      });
+      return fetch(apiUrl, {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},headers), body:JSON.stringify(body)});
     })
-    .then(function(r){
-      if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+': '+t.slice(0,200)); });
-      updateGhStatus('✔ Publicado às ' + formatTime(new Date()), false);
-      log('Publicado no GitHub');
-    })
-    .catch(function(err){
-      updateGhStatus('✖ Falha ao publicar: ' + err.message, true);
-      log('Falha ao publicar:', err.message);
-    });
+    .then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+': '+t.slice(0,200)); }); updateGhStatus('✔ Publicado às '+formatTime(new Date()), false); log('Publicado no GitHub'); })
+    .catch(function(err){ updateGhStatus('✖ Falha ao publicar: '+err.message, true); log('Falha ao publicar:', err.message); });
 }
 function schedulePublish(){
   if(APP_MODE !== 'admin') return;
-  var cfg = getGhConfig();
-  if(!cfg.user || !cfg.repo || !cfg.token) return;
+  var cfg = getGhConfig(); if(!cfg.user||!cfg.repo||!cfg.token) return;
   if(publishTimer) clearTimeout(publishTimer);
-  publishTimer = setTimeout(function(){ publishTimer = null; publishToGitHub(); }, PUBLISH_DEBOUNCE_MS);
+  publishTimer = setTimeout(function(){ publishTimer=null; publishToGitHub(); }, PUBLISH_DEBOUNCE_MS);
 }
 
-// ===== TESTE DE CONEXÃO (ADMIN) =====
+// ===== TESTE CONEXÃO ADMIN =====
 function testGitHubConnection(){
-  var cfg = readGhConfigFromForm();
-  var box = $('ghTestResult');
-  box.style.display = '';
-  box.className = 'test-result run';
-  box.textContent = '⏳ Testando…';
-  if(!cfg.user || !cfg.repo || !cfg.token){
-    box.className = 'test-result err';
-    box.textContent = '✖ Preencha usuário, repositório e token antes de testar.';
-    return;
-  }
+  var cfg = readGhConfigFromForm(); var box = $('ghTestResult'); box.style.display=''; box.className='test-result run'; box.textContent='⏳ Testando…';
+  if(!cfg.user||!cfg.repo||!cfg.token){ box.className='test-result err'; box.textContent='✖ Preencha usuário, repositório e token antes de testar.'; return; }
   saveGhConfig(cfg);
-  var lines = [];
-  var apiRepo = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo;
-  var apiFile = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo + '/contents/' + encodeURIComponent(cfg.path) + '?ref=' + encodeURIComponent(cfg.branch);
-  var rawUrl = 'https://raw.githubusercontent.com/' + cfg.user + '/' + cfg.repo + '/' + cfg.branch + '/' + cfg.path + '?t=' + Date.now();
-  var headers = {
-    'Authorization': 'Bearer ' + cfg.token,
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28'
-  };
-
-  fetch(apiRepo, {headers:headers})
-    .then(function(r){
-      if(r.status === 401) throw new Error('Token inválido ou expirado (401).');
-      if(r.status === 403) throw new Error('Token sem permissão ou rate limit (403).');
-      if(r.status === 404) throw new Error('Repositório não encontrado ou token sem acesso (404).');
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function(repo){
-      var perm = repo.permissions || {};
-      lines.push('✔ Repositório: ' + repo.full_name + (repo.private ? ' (privado)' : ' (público)'));
-      lines.push('   Push: ' + (perm.push ? 'SIM' : 'NÃO'));
-      if(!perm.push) lines.push('   ⚠ Token precisa de "Contents: Read and write" para publicar.');
-      return fetch(apiFile, {headers:headers});
-    })
-    .then(function(r){
-      if(r.status === 404){
-        lines.push('⚠ Arquivo "' + cfg.path + '" NÃO existe no branch "' + cfg.branch + '".');
-        lines.push('   O primeiro "Publicar agora" criará o arquivo.');
-        return null;
-      }
-      if(!r.ok) throw new Error('Erro ao consultar arquivo: HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function(fileInfo){
-      if(fileInfo){
-        lines.push('✔ Arquivo: ' + cfg.path + ' (sha ' + (fileInfo.sha||'').slice(0,7) + '…) — ' + (fileInfo.size||0) + ' bytes');
-      }
-      return fetch(rawUrl, {cache:'no-store'}).then(function(r){
-        if(!r.ok){
-          lines.push('⚠ Leitura raw falhou: HTTP ' + r.status);
-          return null;
-        }
-        return r.text().then(function(txt){
-          lines.push('✔ Leitura raw OK — ' + txt.length + ' bytes.');
-          try{
-            var parsed = JSON.parse(txt);
-            if(parsed && typeof parsed === 'object'){
-              lines.push('   JSON válido. Chaves: ' + Object.keys(parsed).join(', '));
-              lines.push('   Jogadores no arquivo: ' + (Array.isArray(parsed.players) ? parsed.players.length : 0));
-            }
-          }catch(_){
-            lines.push('   ⚠ Conteúdo não é JSON válido.');
-          }
-          return null;
-        });
-      });
-    })
-    .then(function(){
-      box.className = 'test-result ok';
-      box.textContent = 'Resultado:\n\n' + lines.join('\n') + '\n\n✅ Conexão pronta para publicar.';
-    })
-    .catch(function(err){
-      box.className = 'test-result err';
-      box.textContent = 'Resultado:\n\n' + lines.join('\n') + (lines.length?'\n\n':'') + '✖ ' + err.message;
-    });
+  var lines=[]; var apiRepo='https://api.github.com/repos/'+cfg.user+'/'+cfg.repo;
+  var apiFile='https://api.github.com/repos/'+cfg.user+'/'+cfg.repo+'/contents/'+encodeURIComponent(cfg.path)+'?ref='+encodeURIComponent(cfg.branch);
+  var rawUrl='https://raw.githubusercontent.com/'+cfg.user+'/'+cfg.repo+'/'+cfg.branch+'/'+cfg.path+'?t='+Date.now();
+  var headers={'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  fetch(apiRepo,{headers:headers})
+    .then(function(r){ if(r.status===401) throw new Error('Token inválido ou expirado (401).'); if(r.status===403) throw new Error('Token sem permissão ou rate limit (403).'); if(r.status===404) throw new Error('Repositório não encontrado ou token sem acesso (404).'); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(repo){ var perm=repo.permissions||{}; lines.push('✔ Repositório: '+repo.full_name+(repo.private?' (privado)':' (público)')); lines.push('   Push: '+(perm.push?'SIM':'NÃO')); if(!perm.push) lines.push('   ⚠ Token precisa de "Contents: Read and write".'); return fetch(apiFile,{headers:headers}); })
+    .then(function(r){ if(r.status===404){ lines.push('⚠ Arquivo "'+cfg.path+'" NÃO existe no branch "'+cfg.branch+'".'); lines.push('   O primeiro "Publicar agora" criará o arquivo.'); return null; } if(!r.ok) throw new Error('Erro ao consultar arquivo: HTTP '+r.status); return r.json(); })
+    .then(function(fileInfo){ if(fileInfo) lines.push('✔ Arquivo: '+cfg.path+' (sha '+(fileInfo.sha||'').slice(0,7)+'…) — '+(fileInfo.size||0)+' bytes'); return fetch(rawUrl,{cache:'no-store'}).then(function(r){ if(!r.ok){ lines.push('⚠ Leitura raw falhou: HTTP '+r.status); return null; } return r.text().then(function(txt){ lines.push('✔ Leitura raw OK — '+txt.length+' bytes.'); try{ var parsed=JSON.parse(txt); if(parsed&&typeof parsed==='object'){ lines.push('   JSON válido. Jogadores: '+(Array.isArray(parsed.players)?parsed.players.length:0)); } }catch(_){ lines.push('   ⚠ Conteúdo não é JSON válido.'); } return null; }); }); })
+    .then(function(){ box.className='test-result ok'; box.textContent='Resultado:\n\n'+lines.join('\n')+'\n\n✅ Conexão pronta para publicar.'; })
+    .catch(function(err){ box.className='test-result err'; box.textContent='Resultado:\n\n'+lines.join('\n')+(lines.length?'\n\n':'')+'✖ '+err.message; });
 }
 
-// ===== VIEWER: config e busca =====
+// ===== VIEWER =====
 function getViewerConfig(){
-  try{
-    var raw = localStorage.getItem(VIEWER_CFG_KEY);
-    if(raw){
-      var parsed = JSON.parse(raw);
-      if(parsed && parsed.user && parsed.repo) return parsed;
-    }
-  }catch(_){}
-  // Fallback: herda do admin (só leitura)
-  var g = getGhConfig();
-  if(g.user && g.repo) return {user:g.user, repo:g.repo, branch:g.branch, path:g.path};
-  // Última tentativa: arquivo local na mesma pasta
-  return {user:'', repo:'', branch:'main', path:'publico.json'};
+  try{ var raw=localStorage.getItem(VIEWER_CFG_KEY); if(raw){ var p=JSON.parse(raw); if(p&&p.user&&p.repo) return p; } }catch(_){}
+  var g = getGhConfig(); if(g.user&&g.repo) return {user:g.user,repo:g.repo,branch:g.branch,path:g.path};
+  return {user:'',repo:'',branch:'main',path:'publico.json'};
 }
 function saveViewerConfig(cfg){ localStorage.setItem(VIEWER_CFG_KEY, JSON.stringify(cfg)); }
 function loadViewerCfgIntoForm(){
   var cfg = getViewerConfig();
-  if($('vwUser')) $('vwUser').value = cfg.user || '';
-  if($('vwRepo')) $('vwRepo').value = cfg.repo || '';
-  if($('vwBranch')) $('vwBranch').value = cfg.branch || 'main';
-  if($('vwPath')) $('vwPath').value = cfg.path || 'publico.json';
-  if(!cfg.user || !cfg.repo){
-    $('viewerCfgBox').open = true;
-  }
+  if($('vwUser')) $('vwUser').value=cfg.user||'';
+  if($('vwRepo')) $('vwRepo').value=cfg.repo||'';
+  if($('vwBranch')) $('vwBranch').value=cfg.branch||'main';
+  if($('vwPath')) $('vwPath').value=cfg.path||'publico.json';
+  if(!cfg.user||!cfg.repo) $('viewerCfgBox').open=true;
 }
-function readViewerCfgFromForm(){
-  return {
-    user: $('vwUser').value.trim(),
-    repo: $('vwRepo').value.trim(),
-    branch: $('vwBranch').value.trim() || 'main',
-    path: $('vwPath').value.trim() || 'publico.json'
-  };
-}
+function readViewerCfgFromForm(){ return {user:$('vwUser').value.trim(),repo:$('vwRepo').value.trim(),branch:$('vwBranch').value.trim()||'main',path:$('vwPath').value.trim()||'publico.json'}; }
 function viewerUrls(cfg){
-  var raw = 'https://raw.githubusercontent.com/' + cfg.user + '/' + cfg.repo + '/' + cfg.branch + '/' + cfg.path;
-  var api = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo + '/contents/' + encodeURIComponent(cfg.path) + '?ref=' + encodeURIComponent(cfg.branch);
+  var raw = 'https://raw.githubusercontent.com/'+cfg.user+'/'+cfg.repo+'/'+cfg.branch+'/'+cfg.path;
+  var api = 'https://api.github.com/repos/'+cfg.user+'/'+cfg.repo+'/contents/'+encodeURIComponent(cfg.path)+'?ref='+encodeURIComponent(cfg.branch);
   return {raw:raw, api:api};
 }
 function testViewerRead(){
-  var cfg = readViewerCfgFromForm();
-  var box = $('vwTestResult');
-  box.style.display = '';
-  box.className = 'test-result run';
-  box.textContent = '⏳ Testando leitura…';
-  if(!cfg.user || !cfg.repo){
-    box.className = 'test-result err';
-    box.textContent = '✖ Preencha usuário e repositório.';
-    return;
-  }
+  var cfg = readViewerCfgFromForm(); var box = $('vwTestResult'); box.style.display=''; box.className='test-result run'; box.textContent='⏳ Testando leitura…';
+  if(!cfg.user||!cfg.repo){ box.className='test-result err'; box.textContent='✖ Preencha usuário e repositório.'; return; }
   saveViewerConfig(cfg);
-  var urls = viewerUrls(cfg);
-  var rawUrl = urls.raw + '?t=' + Date.now();
-  var lines = [];
-  lines.push('URL raw: ' + urls.raw);
-  fetch(rawUrl, {cache:'no-store'})
-    .then(function(r){
-      lines.push('HTTP raw: ' + r.status);
-      if(!r.ok) throw new Error('raw HTTP ' + r.status);
-      return r.text();
-    })
+  var urls = viewerUrls(cfg); var lines=[];
+  lines.push('URL API: '+urls.api);
+  fetch(urls.api,{headers:{'Accept':'application/vnd.github.raw'}})
+    .then(function(r){ lines.push('HTTP API: '+r.status); if(!r.ok) throw new Error('API HTTP '+r.status); return r.text(); })
     .then(function(txt){
-      lines.push('Bytes recebidos: ' + txt.length);
-      if(!txt || !txt.trim()) throw new Error('Arquivo vazio. Publique pelo admin primeiro.');
-      var parsed = JSON.parse(txt);
-      if(!parsed || typeof parsed !== 'object') throw new Error('JSON inválido.');
+      lines.push('Bytes recebidos: '+txt.length);
+      if(!txt||!txt.trim()) throw new Error('Arquivo vazio. Publique pelo admin primeiro.');
+      var parsed = JSON.parse(txt); if(!parsed||typeof parsed!=='object') throw new Error('JSON inválido.');
       lines.push('✔ JSON válido.');
-      lines.push('Jogadores: ' + (Array.isArray(parsed.players) ? parsed.players.length : 0));
-      lines.push('Partidas de grupo: ' + (Array.isArray(parsed.matches) ? parsed.matches.length : 0));
-      lines.push('Partidas eliminatórias: ' + (Array.isArray(parsed.knockout) ? parsed.knockout.length : 0));
-      lines.push('Campeonato: ' + (parsed.camp || '(sem nome)'));
-      box.className = 'test-result ok';
-      box.textContent = lines.join('\n') + '\n\n✅ Leitura funcionando.';
+      lines.push('Jogadores: '+(Array.isArray(parsed.players)?parsed.players.length:0));
+      lines.push('Partidas de grupo: '+(Array.isArray(parsed.matches)?parsed.matches.length:0));
+      lines.push('Partidas eliminatórias: '+(Array.isArray(parsed.knockout)?parsed.knockout.length:0));
+      lines.push('Campeonato: '+(parsed.camp||'(sem nome)'));
+      box.className='test-result ok'; box.textContent=lines.join('\n')+'\n\n✅ Leitura funcionando.';
     })
-    .catch(function(err){
-      box.className = 'test-result err';
-      box.textContent = lines.join('\n') + '\n\n✖ ' + err.message;
-    });
+    .catch(function(err){ box.className='test-result err'; box.textContent=lines.join('\n')+'\n\n✖ '+err.message; });
 }
 
 function renderViewerBadge(){
-  var badge = $('viewerStatus');
-  var dot = $('viewerDot');
-  if(!badge || !dot) return;
-  if(viewerSourceOffline){
-    dot.className = 'dot off';
-    badge.textContent = 'Sem conexão — exibindo dados de ' + (viewerLastUpdate || 'cache') + (viewerSourceDesc ? ' | ' + viewerSourceDesc : '') + ' | última tentativa: ' + (viewerLastAttempt || '—');
-  } else if(viewerLastUpdate){
-    dot.className = 'dot';
-    badge.textContent = 'Atualizado às ' + viewerLastUpdate + (viewerSourceDesc ? ' | ' + viewerSourceDesc : '') + ' | últ. tentativa: ' + (viewerLastAttempt || '—');
-  } else {
-    dot.className = 'dot wait';
-    badge.textContent = 'Carregando… últ. tentativa: ' + (viewerLastAttempt || '—');
-  }
+  var badge = $('viewerStatus'); var dot = $('viewerDot'); if(!badge||!dot) return;
+  if(viewerSourceOffline){ dot.className='dot off'; badge.textContent='Sem conexão — dados de '+(viewerLastUpdate||'cache')+(viewerSourceDesc?' | '+viewerSourceDesc:'')+' | tentativa: '+(viewerLastAttempt||'—'); }
+  else if(viewerLastUpdate){ dot.className='dot'; badge.textContent='Atualizado às '+viewerLastUpdate+(viewerSourceDesc?' | '+viewerSourceDesc:'')+' | tentativa: '+(viewerLastAttempt||'—'); }
+  else { dot.className='dot wait'; badge.textContent='Carregando… tentativa: '+(viewerLastAttempt||'—'); }
 }
 
+// API primeiro (cache menor), raw como fallback
 function fetchViewerJson(){
   var cfg = getViewerConfig();
-  if(!cfg.user || !cfg.repo){
-    // Última tentativa: arquivo local na mesma pasta do HTML
-    var localUrl = (cfg.path || 'publico.json') + '?t=' + Date.now();
+  if(!cfg.user||!cfg.repo){
+    var localUrl = (cfg.path||'publico.json')+'?t='+Date.now();
     log('Sem config GitHub. Tentando arquivo local:', localUrl);
-    return fetch(localUrl, {cache:'no-store'})
-      .then(function(r){
-        if(!r.ok) throw new Error('local HTTP ' + r.status);
-        return r.text();
-      })
-      .then(function(txt){ return JSON.parse(txt); });
+    return fetch(localUrl,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('local HTTP '+r.status); return r.text(); }).then(function(txt){ return JSON.parse(txt); });
   }
   var urls = viewerUrls(cfg);
-  var rawUrl = urls.raw + '?t=' + Date.now();
-  log('Buscando raw:', rawUrl);
-  return fetch(rawUrl, {cache:'no-store'})
+  // 1) API com Accept raw (cache curto, reflete commit em segundos)
+  log('Buscando via API:', urls.api);
+  return fetch(urls.api, {headers:{'Accept':'application/vnd.github.raw'}})
     .then(function(r){
-      if(!r.ok) throw new Error('raw HTTP ' + r.status);
+      if(!r.ok) throw new Error('api HTTP '+r.status);
       return r.text();
     })
     .then(function(txt){ return JSON.parse(txt); })
-    .catch(function(errRaw){
-      log('raw falhou:', errRaw.message, '— tentando API');
-      return fetch(urls.api, {headers:{'Accept':'application/vnd.github.raw'}})
-        .then(function(r){
-          if(!r.ok) throw new Error('api HTTP ' + r.status + ' (raw: ' + errRaw.message + ')');
-          return r.text();
-        })
+    .catch(function(errApi){
+      // 2) Fallback: raw (cache de até 5 min)
+      var rawUrl = urls.raw+'?t='+Date.now();
+      log('API falhou ('+errApi.message+'), tentando raw:', rawUrl);
+      return fetch(rawUrl,{cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw new Error('raw HTTP '+r.status+' (api: '+errApi.message+')'); return r.text(); })
         .then(function(txt){ return JSON.parse(txt); });
     });
 }
@@ -1494,306 +1118,143 @@ function refreshViewerData(){
   renderViewerBadge();
   fetchViewerJson()
     .then(function(data){
-      if(!data || typeof data !== 'object'){
-        viewerSourceOffline = true;
-        viewerSourceDesc = 'JSON inválido';
-        renderViewerBadge();
-        return;
-      }
-      // Aplica ao S local
-      S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, data);
-      if(!Array.isArray(S.players)) S.players = [];
-      if(!Array.isArray(S.groups)) S.groups = [];
-      if(!Array.isArray(S.matches)) S.matches = [];
-      if(!Array.isArray(S.knockout)) S.knockout = [];
-      if(typeof S.camp !== 'string') S.camp = '';
-      if(typeof S.drawn !== 'boolean') S.drawn = false;
-      viewerSourceOffline = false;
+      if(!data||typeof data!=='object'){ viewerSourceOffline=true; viewerSourceDesc='JSON inválido'; renderViewerBadge(); return; }
+      S = Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false}, data);
+      if(!Array.isArray(S.players)) S.players=[];
+      if(!Array.isArray(S.groups)) S.groups=[];
+      if(!Array.isArray(S.matches)) S.matches=[];
+      if(!Array.isArray(S.knockout)) S.knockout=[];
+      if(typeof S.camp!=='string') S.camp='';
+      if(typeof S.drawn!=='boolean') S.drawn=false;
+      viewerSourceOffline=false;
       var cfg = getViewerConfig();
-      viewerSourceDesc = (cfg.user || 'local') + '/' + (cfg.repo || '');
-      viewerLastUpdate = formatTime(new Date(data.atualizadoEm || Date.now()));
+      viewerSourceDesc = (cfg.user||'local')+'/'+(cfg.repo||'');
+      viewerLastUpdate = formatTime(new Date(data.atualizadoEm||Date.now()));
       try{ localStorage.setItem(VIEWER_CACHE_KEY, JSON.stringify(data)); }catch(_){}
-      renderViewer();
-      renderViewerBadge();
-      log('Dados atualizados com sucesso. Jogadores:', S.players.length, 'Partidas:', S.matches.length, 'KO:', S.knockout.length);
+      renderViewer(); renderViewerBadge();
+      log('Atualizado. Jogadores:', S.players.length, 'Partidas grupo:', S.matches.length, 'KO:', S.knockout.length);
     })
     .catch(function(err){
-      viewerSourceOffline = true;
-      viewerSourceDesc = err && err.message ? err.message : 'erro';
+      viewerSourceOffline=true; viewerSourceDesc=err&&err.message?err.message:'erro';
       log('Falha na busca:', err.message);
-      var cached = null;
-      try{ cached = JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY)); }catch(_){}
-      if(cached){
-        S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, cached);
-        if(cached.atualizadoEm) viewerLastUpdate = formatTime(new Date(cached.atualizadoEm));
-        renderViewer();
-      }
+      var cached=null; try{ cached=JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY)); }catch(_){}
+      if(cached){ S=Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false},cached); if(cached.atualizadoEm) viewerLastUpdate=formatTime(new Date(cached.atualizadoEm)); renderViewer(); }
       renderViewerBadge();
     });
 }
 
-// ===== VIEWER: render =====
 function renderViewer(){
-  var jogos = [];
-  var byId = {};
+  var jogos=[]; var byId={};
   orderedAllMatches().forEach(function(m){
-    var isGroup = (typeof m.group === 'string');
-    var rec = {
-      id: m.id, fase: isGroup ? 'grupo' : m.round,
-      grupo: isGroup ? m.group : '',
-      a: pname(m.a), b: pname(m.b),
-      vencedor: m.done ? pname(m.winner) : null,
-      bolas: m.done ? Number(m.balls) : null,
-      status: m.done ? 'salvo' : (m.inicio ? 'em_andamento' : 'pendente'),
-      inicio: m.inicio || null,
-      fim: m.fim || null
-    };
-    jogos.push(rec);
-    byId[m.id] = rec;
+    var isGroup = (typeof m.group==='string');
+    var rec = {id:m.id, fase:isGroup?'grupo':m.round, grupo:isGroup?m.group:'', a:pname(m.a), b:pname(m.b), vencedor:m.done?pname(m.winner):null, bolas:m.done?Number(m.balls):null, status:m.done?'salvo':(m.inicio?'em_andamento':'pendente'), inicio:m.inicio||null, fim:m.fim||null};
+    jogos.push(rec); byId[m.id]=rec;
   });
   var ordem = jogos.map(function(j){return j.id;});
+  var running = jogos.filter(function(j){ return j.status==='em_andamento'; });
+  var live = running.length?running[0]:null; var liveIdx=-1;
+  if(!live){ for(var i=0;i<ordem.length;i++){ var j=byId[ordem[i]]; if(j&&j.status==='pendente'){ live=j; liveIdx=i; break; } } }
+  else liveIdx = ordem.indexOf(live.id);
+  var prev=[];
+  if(liveIdx>0) for(var p=liveIdx-1;p>=0&&prev.length<2;p--){ var pj=byId[ordem[p]]; if(pj&&pj.status==='salvo') prev.push(pj); }
+  var next=[];
+  if(liveIdx>=0) for(var n=liveIdx+1;n<ordem.length&&next.length<2;n++){ var nj=byId[ordem[n]]; if(nj&&nj.status==='pendente') next.push(nj); }
+  $('liveMatch').innerHTML = live?liveCard(live):'<div class="vcard empty">Nenhum jogo em andamento.</div>';
+  $('prevMatches').innerHTML = prev.length?prev.map(function(j){return smallCard(j,'past');}).join(''):'<div class="vcard empty">Sem jogos anteriores.</div>';
+  $('nextMatches').innerHTML = next.length?next.map(function(j){return smallCard(j,'next');}).join(''):'<div class="vcard empty">Sem próximos jogos.</div>';
 
-  var running = jogos.filter(function(j){ return j.status === 'em_andamento'; });
-  var live = running.length ? running[0] : null;
-  var liveIdx = -1;
-  if(!live){
-    for(var i=0;i<ordem.length;i++){
-      var j = byId[ordem[i]];
-      if(j && j.status === 'pendente'){ live = j; liveIdx = i; break; }
-    }
-  } else {
-    liveIdx = ordem.indexOf(live.id);
-  }
-
-  var prev = [];
-  if(liveIdx>0){
-    for(var p=liveIdx-1;p>=0 && prev.length<2;p--){
-      var pj = byId[ordem[p]];
-      if(pj && pj.status==='salvo') prev.push(pj);
-    }
-  }
-  var next = [];
-  if(liveIdx>=0){
-    for(var n=liveIdx+1;n<ordem.length && next.length<2;n++){
-      var nj = byId[ordem[n]];
-      if(nj && nj.status==='pendente') next.push(nj);
-    }
-  }
-
-  $('liveMatch').innerHTML = live ? liveCard(live) : '<div class="vcard empty">Nenhum jogo em andamento.</div>';
-  $('prevMatches').innerHTML = prev.length ? prev.map(function(j){return smallCard(j,'past');}).join('') : '<div class="vcard empty">Sem jogos anteriores.</div>';
-  $('nextMatches').innerHTML = next.length ? next.map(function(j){return smallCard(j,'next');}).join('') : '<div class="vcard empty">Sem próximos jogos.</div>';
-
-  // Classificação (ignora telefone/e-mail)
   if(S.groups.length){
-    var html = '';
+    var html='';
     S.groups.forEach(function(g){
       html += '<div class="group"><h3>Grupo '+g.name+'</h3><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
-      groupRank(g).forEach(function(p, i){
-        html += '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>';
-      });
+      groupRank(g).forEach(function(p,i){ html += '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>'; });
       html += '</tbody></table></div></div>';
     });
     $('tables').innerHTML = html;
-  } else {
-    $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>';
-  }
+  } else $('tables').innerHTML = '<div class="empty">A classificação será calculada após os resultados.</div>';
   $('repechage').innerHTML = '';
 
   var res = finalRanking();
   if(res.complete){
-    var html2 = '<div class="scroll"><table><tbody>';
-    html2 += '<tr><th>Campeonato</th><td>'+esc(S.camp || '(sem nome)')+'</td></tr>';
-    html2 += '<tr><th>Campeão</th><td><b>'+esc(pname(res.ranking[0].id))+'</b> 🏆</td></tr>';
-    html2 += '</tbody></table></div>';
-    $('finalRanking').innerHTML = html2;
-    $('finalRanking').className = '';
-    $('summary').innerHTML = '<p class="hint">Campeonato encerrado.</p>';
-    $('summary').className = '';
+    var html2 = '<div class="scroll"><table><tbody><tr><th>Campeonato</th><td>'+esc(S.camp||'(sem nome)')+'</td></tr><tr><th>Campeão</th><td><b>'+esc(pname(res.ranking[0].id))+'</b> 🏆</td></tr></tbody></table></div>';
+    $('finalRanking').innerHTML = html2; $('finalRanking').className='';
+    $('summary').innerHTML = '<p class="hint">Campeonato encerrado.</p>'; $('summary').className='';
   } else {
-    $('finalRanking').className = 'empty';
-    $('finalRanking').innerHTML = 'O campeonato ainda não foi concluído.';
-    $('summary').className = 'empty';
-    $('summary').innerHTML = 'Sem dados para exibir.';
+    $('finalRanking').className='empty'; $('finalRanking').innerHTML='O campeonato ainda não foi concluído.';
+    $('summary').className='empty'; $('summary').innerHTML='Sem dados para exibir.';
   }
 }
 
 function smallCard(j, kind){
-  var cls = 'vcard' + (kind==='past' ? ' match-past' : '');
-  var header = j.fase === 'grupo' ? ('Grupo ' + (j.grupo||'')) : (j.fase||'');
-  var html = '<div class="'+cls+'">';
+  var cls='vcard'+(kind==='past'?' match-past':'');
+  var header = j.fase==='grupo'?('Grupo '+(j.grupo||'')):(j.fase||'');
+  var html='<div class="'+cls+'">';
   html += '<div class="vhead"><span>'+esc(header)+'</span><span>'+(j.status==='salvo'?'Salvo':(j.status==='em_andamento'?'Em andamento':'Pendente'))+'</span></div>';
   html += '<div class="vplayers">'+esc(j.a)+' <span style="color:var(--muted);font-weight:400">×</span> '+esc(j.b)+'</div>';
-  if(j.inicio){
-    html += '<div class="hint" style="font-size:11px;margin-bottom:4px">Início: '+formatDateTime(j.inicio)+(j.fim ? ' • Fim: '+formatDateTime(j.fim) : '')+'</div>';
-  }
-  if(j.status==='salvo'){
-    html += '<div class="vscore"><span>'+esc(j.vencedor)+'</span><span class="bolas">'+j.bolas+' bola(s)</span></div>';
-  } else if(j.status==='em_andamento'){
-    html += '<div class="hint"><span class="clock-badge">Em andamento</span></div>';
-  } else {
-    html += '<div class="hint">Aguardando resultado</div>';
-  }
-  html += '</div>';
-  return html;
+  if(j.inicio) html += '<div class="hint" style="font-size:11px;margin-bottom:4px">Início: '+formatDateTime(j.inicio)+(j.fim?' • Fim: '+formatDateTime(j.fim):'')+'</div>';
+  if(j.status==='salvo') html += '<div class="vscore"><span>'+esc(j.vencedor)+'</span><span class="bolas">'+j.bolas+' bola(s)</span></div>';
+  else if(j.status==='em_andamento') html += '<div class="hint"><span class="clock-badge">Em andamento</span></div>';
+  else html += '<div class="hint">Aguardando resultado</div>';
+  html += '</div>'; return html;
 }
-
 function liveCard(j){
-  var header = j.fase === 'grupo' ? ('Grupo ' + (j.grupo||'')) : (j.fase||'');
-  var html = '<div class="vcard vcard-live">';
-  html += '<div class="vhead">'+esc(header)+'</div>';
-  html += '<div class="vplayers">'+esc(j.a)+' <span class="x">×</span> '+esc(j.b)+'</div>';
-  if(j.inicio){
-    html += '<div class="vtime">Início: '+formatDateTime(j.inicio)+'</div>';
-  } else {
-    html += '<div class="vplaceholder">Aguardando início…</div>';
-  }
-  html += '</div>';
-  return html;
+  var header = j.fase==='grupo'?('Grupo '+(j.grupo||'')):(j.fase||'');
+  var html='<div class="vcard vcard-live"><div class="vhead">'+esc(header)+'</div><div class="vplayers">'+esc(j.a)+' <span class="x">×</span> '+esc(j.b)+'</div>';
+  if(j.inicio) html += '<div class="vtime">Início: '+formatDateTime(j.inicio)+'</div>';
+  else html += '<div class="vplaceholder">Aguardando início…</div>';
+  html += '</div>'; return html;
 }
 
 // ===== INIT =====
 (function init(){
-  try{
-    var raw = localStorage.getItem('sinuca_bar_copa');
-    if(raw){
-      var old = JSON.parse(raw);
-      if(old && typeof old === 'object'){
-        S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, old);
-        if(!Array.isArray(S.players)) S.players = [];
-        if(!Array.isArray(S.groups)) S.groups = [];
-        if(!Array.isArray(S.matches)) S.matches = [];
-        if(!Array.isArray(S.knockout)) S.knockout = [];
-        if(typeof S.camp !== 'string') S.camp = '';
-        if(typeof S.drawn !== 'boolean') S.drawn = false;
-      }
-    }
-  }catch(_){}
-  $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
-  $('camp').value = S.camp || '';
+  try{ var raw=localStorage.getItem('sinuca_bar_copa'); if(raw){ var old=JSON.parse(raw); if(old&&typeof old==='object'){ S=Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false},old); if(!Array.isArray(S.players))S.players=[]; if(!Array.isArray(S.groups))S.groups=[]; if(!Array.isArray(S.matches))S.matches=[]; if(!Array.isArray(S.knockout))S.knockout=[]; if(typeof S.camp!=='string')S.camp=''; if(typeof S.drawn!=='boolean')S.drawn=false; } } }catch(_){}
+  $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0?S.players.length:8);
+  $('camp').value = S.camp||'';
   resetForm();
 
   $('btnAdmin').onclick = function(){ $('adminLogin').classList.add('active'); $('adminPwd').value=ADMIN_PASSWORD; $('pwdHint').textContent=''; $('adminPwd').focus(); };
   $('btnViewer').onclick = function(){ enterViewer(); };
   $('pwdCancel').onclick = function(){ $('adminLogin').classList.remove('active'); };
-  $('pwdOk').onclick = function(){
-    if($('adminPwd').value === ADMIN_PASSWORD){ enterAdmin(); }
-    else { $('pwdHint').textContent = 'Senha incorreta.'; }
-  };
+  $('pwdOk').onclick = function(){ if($('adminPwd').value===ADMIN_PASSWORD) enterAdmin(); else $('pwdHint').textContent='Senha incorreta.'; };
   $('adminPwd').addEventListener('keydown', function(e){ if(e.key==='Enter') $('pwdOk').click(); });
+  $('btnBack').onclick = goHome;
 
-  $('btnBack').onclick = function(){ goHome(); };
-
-  document.querySelectorAll('#navTabs button').forEach(function(b){
-    b.addEventListener('click', function(){ tab(this.getAttribute('data-tab')); });
-  });
-
+  document.querySelectorAll('#navTabs button').forEach(function(b){ b.addEventListener('click', function(){ tab(this.getAttribute('data-tab')); }); });
   $('btnTvToggle').addEventListener('click', toggleTvMode);
 
   $('add').addEventListener('click', submitPlayer);
-  $('cancel').addEventListener('click', function(){ resetForm(); });
+  $('cancel').addEventListener('click', resetForm);
   $('draw').addEventListener('click', drawGroups);
   $('build').addEventListener('click', buildKnockout);
   $('newSeason').addEventListener('click', newSeason);
-  $('clear').addEventListener('click', function(){
-    if(confirm('Apagar todos os jogadores, grupos e resultados?')){
-      S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
-      editingMatch = null; editingGroups = false;
-      resetForm();
-      persist();
-    }
-  });
-  $('players').addEventListener('click', function(e){
-    var editBtn = e.target.closest('.edit');
-    var removeBtn = e.target.closest('.remove');
-    if(editBtn){ startEdit(editBtn.getAttribute('data-id')); }
-    else if(removeBtn){ deletePlayer(removeBtn.getAttribute('data-id')); }
-  });
+  $('clear').addEventListener('click', function(){ if(confirm('Apagar todos os jogadores, grupos e resultados?')){ S={players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false}; editingMatch=null; editingGroups=false; resetForm(); persist(); } });
+  $('players').addEventListener('click', function(e){ var eb=e.target.closest('.edit'); var rb=e.target.closest('.remove'); if(eb) startEdit(eb.getAttribute('data-id')); else if(rb) deletePlayer(rb.getAttribute('data-id')); });
 
   function handleMatchClick(e){
-    var startBtn = e.target.closest('.start');
-    var saveBtn = e.target.closest('.save');
-    var editRes = e.target.closest('.editres');
-    var cancelRes = e.target.closest('.cancelres');
-    if(startBtn){ startMatch(startBtn.getAttribute('data-id'), startBtn.getAttribute('data-k')==='true'); return; }
-    if(saveBtn){ saveResult(saveBtn.getAttribute('data-id'), saveBtn.getAttribute('data-k')==='true'); return; }
-    if(editRes){
-      editingMatch = {id:editRes.getAttribute('data-id'), k:editRes.getAttribute('data-k')==='true'};
-      render();
-      var c = editRes.closest('.match'); if(c) c.scrollIntoView({behavior:'smooth', block:'center'});
-      return;
-    }
-    if(cancelRes){ editingMatch = null; render(); return; }
+    var st=e.target.closest('.start'); var sv=e.target.closest('.save'); var er=e.target.closest('.editres'); var cr=e.target.closest('.cancelres');
+    if(st){ startMatch(st.getAttribute('data-id'), st.getAttribute('data-k')==='true'); return; }
+    if(sv){ saveResult(sv.getAttribute('data-id'), sv.getAttribute('data-k')==='true'); return; }
+    if(er){ editingMatch={id:er.getAttribute('data-id'),k:er.getAttribute('data-k')==='true'}; render(); var c=er.closest('.match'); if(c)c.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if(cr){ editingMatch=null; render(); return; }
   }
   $('matches').addEventListener('click', handleMatchClick);
   $('knockout').addEventListener('click', handleMatchClick);
 
-  $('camp').addEventListener('change', function(){ S.camp = this.value; persist(); });
-  $('total').addEventListener('change', function(){
-    if(S.players.length && !confirm('Alterar a quantidade. Confira o cadastro antes de sortear.')){
-      this.value = S.players.length; return;
-    }
-    render();
-  });
+  $('camp').addEventListener('change', function(){ S.camp=this.value; persist(); });
+  $('total').addEventListener('change', function(){ if(S.players.length&&!confirm('Alterar a quantidade. Confira o cadastro antes de sortear.')){ this.value=S.players.length; return; } render(); });
   $('export').addEventListener('click', doExport);
-  $('import').addEventListener('change', function(e){
-    var f = e.target.files[0];
-    if(!f) return;
-    var reader = new FileReader();
-    reader.onload = function(ev){
-      try{
-        var x = JSON.parse(ev.target.result);
-        if(!Array.isArray(x.players) || !Array.isArray(x.groups) || !Array.isArray(x.matches)) throw 0;
-        S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, x);
-        if(!Array.isArray(S.knockout)) S.knockout = [];
-        if(typeof S.camp !== 'string') S.camp = '';
-        if(typeof S.drawn !== 'boolean') S.drawn = false;
-        editingMatch = null; editingGroups = false;
-        resetForm();
-        $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
-        $('camp').value = S.camp || '';
-        persist();
-        alert('Backup importado com sucesso.');
-      }catch(_){ alert('Não foi possível importar esse backup.'); }
-    };
-    reader.readAsText(f);
-    e.target.value = '';
-  });
+  $('import').addEventListener('change', function(e){ var f=e.target.files[0]; if(!f) return; var reader=new FileReader(); reader.onload=function(ev){ try{ var x=JSON.parse(ev.target.result); if(!Array.isArray(x.players)||!Array.isArray(x.groups)||!Array.isArray(x.matches)) throw 0; S=Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false},x); if(!Array.isArray(S.knockout))S.knockout=[]; if(typeof S.camp!=='string')S.camp=''; if(typeof S.drawn!=='boolean')S.drawn=false; editingMatch=null; editingGroups=false; resetForm(); $('total').value=String([8,12,16,24,32].indexOf(S.players.length)>=0?S.players.length:8); $('camp').value=S.camp||''; persist(); alert('Backup importado com sucesso.'); }catch(_){ alert('Não foi possível importar esse backup.'); } }; reader.readAsText(f); e.target.value=''; });
 
-  // GitHub (admin)
-  $('ghSave').addEventListener('click', function(){
-    saveGhConfig(readGhConfigFromForm());
-    updateGhStatus('✔ Configuração salva neste dispositivo.', false);
-  });
+  $('ghSave').addEventListener('click', function(){ saveGhConfig(readGhConfigFromForm()); updateGhStatus('✔ Configuração salva neste dispositivo.', false); });
   $('ghTest').addEventListener('click', testGitHubConnection);
   $('ghPublish').addEventListener('click', publishToGitHub);
-  $('ghForget').addEventListener('click', function(){
-    if(!confirm('Esquecer o token do GitHub neste dispositivo?')) return;
-    var cfg = readGhConfigFromForm();
-    cfg.token = '';
-    saveGhConfig(cfg);
-    $('ghToken').value = '';
-    updateGhStatus('Token removido. Informe um novo para publicar.', false);
-    var box = $('ghTestResult');
-    box.style.display = 'none';
-    box.textContent = '';
-  });
+  $('ghForget').addEventListener('click', function(){ if(!confirm('Esquecer o token do GitHub neste dispositivo?')) return; var cfg=readGhConfigFromForm(); cfg.token=''; saveGhConfig(cfg); $('ghToken').value=''; updateGhStatus('Token removido. Informe um novo para publicar.', false); var box=$('ghTestResult'); box.style.display='none'; box.textContent=''; });
 
-  // Viewer (fonte)
-  $('vwSave').addEventListener('click', function(){
-    saveViewerConfig(readViewerCfgFromForm());
-    refreshViewerData();
-  });
+  $('vwSave').addEventListener('click', function(){ saveViewerConfig(readViewerCfgFromForm()); refreshViewerData(); });
   $('vwTest').addEventListener('click', testViewerRead);
   $('viewerRefresh').addEventListener('click', refreshViewerData);
 
-  // Reage a mudanças de visibilidade da aba
-  document.addEventListener('visibilitychange', function(){
-    if(document.visibilityState === 'visible' && APP_MODE === 'viewer'){
-      log('Aba visível novamente — atualizando imediatamente');
-      refreshViewerData();
-    }
-  });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible' && APP_MODE==='viewer'){ log('Aba visível — atualizando'); refreshViewerData(); } });
 })();
 </script>
 </body>
