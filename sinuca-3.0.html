@@ -67,6 +67,84 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .viewer-config{background:#f6f8f6;border:1px dashed #cbd6ce;border-radius:9px;padding:10px;margin-bottom:10px}
 .viewer-config summary{cursor:pointer;font-weight:700;color:var(--green);font-size:13px}
 .viewer-config[open] summary{margin-bottom:8px}
+
+/* ====== LAYOUT DA TELA DO ASSISTENTE ====== */
+.viewer-wrap{display:block}
+.viewer-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.viewer-title{font-size:16px;font-weight:700;color:var(--green)}
+.btn-tv{background:#e8f0ea;color:var(--green);border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.btn-tv.active{background:var(--green);color:#fff}
+.vgrid{display:block}
+.vsection{margin-bottom:14px}
+.vsection-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.vcard .vhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}
+.vcard .vplayers{font-weight:700;font-size:15px;margin-bottom:6px}
+.vcard .vscore{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.vcard .vscore .big{font-size:20px}
+.vcard .vscore .bolas{font-size:13px;color:var(--muted);font-weight:600}
+
+/* Card em andamento (base) */
+.vcard-live{
+  background:linear-gradient(135deg,#f0f7f2,#e3efe6);
+  border:3px solid var(--green);
+  box-shadow:0 6px 20px rgba(23,75,59,.15);
+  padding:22px;
+  border-radius:18px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.vcard-live::before{
+  content:'EM ANDAMENTO';
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:1px;
+  padding:5px 18px;border-radius:0 0 10px 10px;
+}
+.vcard-live .vhead{justify-content:center;color:var(--green);font-weight:700;font-size:13px;margin-top:6px;margin-bottom:4px}
+.vcard-live .vplayers{font-size:26px;line-height:1.2;margin:14px 0 6px;color:var(--ink)}
+.vcard-live .vplayers .x{color:var(--muted);font-weight:400;font-size:20px;margin:0 8px}
+.vcard-live .vtime{color:var(--muted);font-size:13px;margin-top:6px}
+.vcard-live .vplaceholder{color:var(--muted);font-size:16px;margin-top:14px}
+
+/* Modo TV: 3 colunas, centralizado, fontes grandes */
+.tv-mode .vgrid{
+  display:grid;
+  grid-template-columns:1fr 1.5fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+.tv-mode .vsection{margin-bottom:0}
+.tv-mode .vsection-prev{order:1}
+.tv-mode .vsection-live{order:2}
+.tv-mode .vsection-next{order:3}
+.tv-mode .vsection-label{font-size:16px;text-align:center;color:var(--green)}
+.tv-mode .vcard{padding:18px;font-size:18px}
+.tv-mode .vcard .vhead{font-size:14px}
+.tv-mode .vcard .vplayers{font-size:22px}
+.tv-mode .vcard .vscore .big{font-size:26px}
+.tv-mode .vcard-live{padding:32px 20px}
+.tv-mode .vcard-live .vplayers{font-size:40px;margin:22px 0 12px}
+.tv-mode .vcard-live .vplayers .x{font-size:30px}
+.tv-mode .vcard-live .vhead{font-size:16px}
+.tv-mode .vcard-live .vtime{font-size:16px}
+.tv-mode .vsection-label{font-size:16px}
+
+/* Modo TV em telas muito largas */
+@media(min-width:1200px){
+  .tv-mode main{max-width:1400px}
+  .tv-mode .vcard-live .vplayers{font-size:52px}
+  .tv-mode .vcard-live .vplayers .x{font-size:38px}
+}
+
+/* Se a tela for grande sem modo TV, dá uma forcinha */
+@media(min-width:900px){
+  .viewer-wrap:not(.tv-mode) .vcard-live{padding:28px}
+  .viewer-wrap:not(.tv-mode) .vcard-live .vplayers{font-size:32px}
+  .viewer-wrap:not(.tv-mode) .vcard-live .vplayers .x{font-size:24px}
+}
+
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -218,16 +296,35 @@ input[type=checkbox]{width:auto;margin-right:6px}
       </div>
       <div id="vwTestResult" style="display:none"></div>
     </details>
+
     <div class="viewer-badge">
       <div><span class="dot wait" id="viewerDot"></span><span id="viewerStatus">Carregando…</span></div>
-      <button class="btn light small" id="viewerRefresh">↻ Atualizar</button>
     </div>
-    <h2>Jogo em andamento</h2>
-    <div id="liveMatch" class="empty">Nenhum jogo em andamento.</div>
-    <h2 style="margin-top:16px">Anteriores</h2>
-    <div id="prevMatches" class="empty">Sem jogos anteriores.</div>
-    <h2 style="margin-top:16px">Próximos</h2>
-    <div id="nextMatches" class="empty">Sem próximos jogos.</div>
+
+    <div class="viewer-wrap" id="viewerWrap">
+      <div class="viewer-topbar">
+        <div class="viewer-title" id="viewerTitle">Acompanhamento</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-tv" id="btnTvToggle">📺 Modo TV</button>
+          <button class="btn light small" id="viewerRefresh">↻ Atualizar</button>
+        </div>
+      </div>
+
+      <div class="vgrid" id="vgrid">
+        <div class="vsection vsection-prev">
+          <div class="vsection-label">Últimos jogos</div>
+          <div id="prevMatches"><div class="vcard empty">Sem jogos anteriores.</div></div>
+        </div>
+        <div class="vsection vsection-live">
+          <div class="vsection-label">Jogo em andamento</div>
+          <div id="liveMatch"><div class="vcard empty">Nenhum jogo em andamento.</div></div>
+        </div>
+        <div class="vsection vsection-next">
+          <div class="vsection-label">Próximos jogos</div>
+          <div id="nextMatches"><div class="vcard empty">Sem próximos jogos.</div></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -254,6 +351,7 @@ var PUBLISH_DEBOUNCE_MS = 2000;
 var GH_CONFIG_KEY = 'sinuca_gh_config';
 var VIEWER_CACHE_KEY = 'sinuca_publico_cache';
 var VIEWER_CFG_KEY = 'sinuca_viewer_cfg';
+var VIEWER_TV_KEY = 'sinuca_viewer_tv';
 
 var $ = function(id){ return document.getElementById(id); };
 var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false};
@@ -261,6 +359,7 @@ var editingId = null;
 var editingMatch = null;
 var editingGroups = false;
 var matchOrderMode = localStorage.getItem('sinuca_order_mode') || 'grupo';
+var tvMode = localStorage.getItem(VIEWER_TV_KEY) === '1';
 
 var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final'];
 
@@ -365,8 +464,7 @@ function enterViewer(){
   });
   $('hSub').textContent = 'Acompanhamento do campeonato';
   loadViewerCfgIntoForm();
-  // Se o assistente está no mesmo dispositivo do admin, herda a config do GitHub
-  // (com token) — só para leitura. Não exibe o token na UI.
+  applyTvMode();
   tab('jogos');
   startViewerRefresh();
 }
@@ -396,6 +494,23 @@ function tab(id){
   for(var j=0;j<btns.length;j++){
     btns[j].classList.toggle('active', btns[j].getAttribute('data-tab')===id);
   }
+}
+
+// ===== MODO TV =====
+function applyTvMode(){
+  var wrap = $('viewerWrap');
+  if(!wrap) return;
+  wrap.classList.toggle('tv-mode', !!tvMode);
+  var btn = $('btnTvToggle');
+  if(btn){
+    btn.classList.toggle('active', !!tvMode);
+    btn.textContent = tvMode ? '📱 Modo Celular' : '📺 Modo TV';
+  }
+}
+function toggleTvMode(){
+  tvMode = !tvMode;
+  localStorage.setItem(VIEWER_TV_KEY, tvMode ? '1' : '0');
+  applyTvMode();
 }
 
 // ===== FORMULÁRIO DE JOGADOR =====
@@ -656,7 +771,7 @@ function table(rows){
   return html;
 }
 
-// ===== CARD DE PARTIDA =====
+// ===== CARD DE PARTIDA (admin) =====
 function matchCard(m, knock){
   knock = !!knock;
   var isEditing = editingMatch && editingMatch.id===m.id && editingMatch.k===knock;
@@ -1115,7 +1230,6 @@ function publishToGitHub(){
     'Accept': 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28'
   };
-  // Publica o JSON COMPLETO (com dados pessoais). O assistente ignora o que não usa.
   var content = utf8ToBase64(JSON.stringify(S, null, 2));
   fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), {headers:headers})
     .then(function(r){ return r.status === 404 ? {sha:null} : r.json().then(function(j){ return {sha:j.sha}; }); })
@@ -1229,13 +1343,12 @@ function testGitHubConnection(){
     });
 }
 
-// ===== VIEWER (fonte) =====
+// ===== VIEWER: config e busca =====
 function getViewerConfig(){
   try{
     var raw = localStorage.getItem(VIEWER_CFG_KEY);
     if(raw) return JSON.parse(raw);
   }catch(_){}
-  // fallback: herda do admin (só leitura)
   var g = getGhConfig();
   if(g.user && g.repo) return {user:g.user, repo:g.repo, branch:g.branch, path:g.path};
   return {user:'', repo:'', branch:'main', path:'publico.json'};
@@ -1247,7 +1360,6 @@ function loadViewerCfgIntoForm(){
   if($('vwRepo')) $('vwRepo').value = cfg.repo || '';
   if($('vwBranch')) $('vwBranch').value = cfg.branch || 'main';
   if($('vwPath')) $('vwPath').value = cfg.path || 'publico.json';
-  // Abre o painel se estiver incompleto, para o usuário configurar
   if(!cfg.user || !cfg.repo){
     $('viewerCfgBox').open = true;
   }
@@ -1322,7 +1434,6 @@ function renderViewerBadge(){
   }
 }
 
-// Busca em duas etapas: raw e, se falhar, API contents com Accept raw
 function fetchViewerJson(){
   var cfg = getViewerConfig();
   if(!cfg.user || !cfg.repo){
@@ -1337,7 +1448,6 @@ function fetchViewerJson(){
     })
     .then(function(txt){ return JSON.parse(txt); })
     .catch(function(errRaw){
-      // fallback: API contents com Accept: application/vnd.github.raw
       return fetch(urls.api, {headers:{'Accept':'application/vnd.github.raw'}})
         .then(function(r){
           if(!r.ok) throw new Error('api HTTP ' + r.status + ' (raw: ' + errRaw.message + ')');
@@ -1356,7 +1466,6 @@ function refreshViewerData(){
         renderViewerBadge();
         return;
       }
-      // Aplica ao S local (para os renders reaproveitarem)
       S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, data);
       viewerSourceOffline = false;
       viewerSourceDesc = (getViewerConfig().user || '') + '/' + (getViewerConfig().repo || '');
@@ -1379,8 +1488,8 @@ function refreshViewerData(){
     });
 }
 
+// ===== VIEWER: render =====
 function renderViewer(){
-  // Reaproveita a mesma lógica (somente leitura) dos jogos/classificação/relatórios
   var jogos = [];
   var byId = {};
   orderedAllMatches().forEach(function(m){
@@ -1426,9 +1535,10 @@ function renderViewer(){
       if(nj && nj.status==='pendente') next.push(nj);
     }
   }
-  $('liveMatch').innerHTML = live ? viewerCard(live, 'live') : '<div class="empty">Nenhum jogo em andamento.</div>';
-  $('prevMatches').innerHTML = prev.length ? prev.map(function(j){return viewerCard(j,'past');}).join('') : '<div class="empty">Sem jogos anteriores.</div>';
-  $('nextMatches').innerHTML = next.length ? next.map(function(j){return viewerCard(j,'next');}).join('') : '<div class="empty">Sem próximos jogos.</div>';
+
+  $('liveMatch').innerHTML = live ? liveCard(live) : '<div class="vcard empty">Nenhum jogo em andamento.</div>';
+  $('prevMatches').innerHTML = prev.length ? prev.map(function(j){return smallCard(j,'past');}).join('') : '<div class="vcard empty">Sem jogos anteriores.</div>';
+  $('nextMatches').innerHTML = next.length ? next.map(function(j){return smallCard(j,'next');}).join('') : '<div class="vcard empty">Sem próximos jogos.</div>';
 
   // Classificação (ignora telefone/e-mail)
   if(S.groups.length){
@@ -1464,23 +1574,35 @@ function renderViewer(){
   }
 }
 
-function viewerCard(j, kind){
-  var cls = 'match';
-  if(kind==='live') cls += ' match-live';
-  if(kind==='past') cls += ' match-past';
+function smallCard(j, kind){
+  var cls = 'vcard' + (kind==='past' ? ' match-past' : '');
   var header = j.fase === 'grupo' ? ('Grupo ' + (j.grupo||'')) : (j.fase||'');
   var html = '<div class="'+cls+'">';
-  html += '<div class="matchhead"><span>'+esc(header)+'</span><span>'+(j.status==='salvo'?'Salvo':(j.status==='em_andamento'?'EM ANDAMENTO':'Pendente'))+'</span></div>';
-  html += '<div class="versus">'+esc(j.a)+' × '+esc(j.b)+'</div>';
+  html += '<div class="vhead"><span>'+esc(header)+'</span><span>'+(j.status==='salvo'?'Salvo':(j.status==='em_andamento'?'Em andamento':'Pendente'))+'</span></div>';
+  html += '<div class="vplayers">'+esc(j.a)+' <span style="color:var(--muted);font-weight:400">×</span> '+esc(j.b)+'</div>';
   if(j.inicio){
-    html += '<div class="hint">Início: '+formatDateTime(j.inicio)+(j.fim ? ' • Fim: '+formatDateTime(j.fim) : '')+'</div>';
+    html += '<div class="hint" style="font-size:11px;margin-bottom:4px">Início: '+formatDateTime(j.inicio)+(j.fim ? ' • Fim: '+formatDateTime(j.fim) : '')+'</div>';
   }
   if(j.status==='salvo'){
-    html += '<div class="score-line"><span>Vencedor: <span class="big">'+esc(j.vencedor)+'</span></span><span>Bolas: '+j.bolas+'</span></div>';
+    html += '<div class="vscore"><span>'+esc(j.vencedor)+'</span><span class="bolas">'+j.bolas+' bola(s)</span></div>';
   } else if(j.status==='em_andamento'){
-    html += '<div class="hint" style="margin-top:6px"><span class="clock-badge">Em andamento</span></div>';
+    html += '<div class="hint"><span class="clock-badge">Em andamento</span></div>';
   } else {
-    html += '<div class="hint" style="margin-top:6px">Aguardando resultado</div>';
+    html += '<div class="hint">Aguardando resultado</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function liveCard(j){
+  var header = j.fase === 'grupo' ? ('Grupo ' + (j.grupo||'')) : (j.fase||'');
+  var html = '<div class="vcard vcard-live">';
+  html += '<div class="vhead">'+esc(header)+'</div>';
+  html += '<div class="vplayers">'+esc(j.a)+' <span class="x">×</span> '+esc(j.b)+'</div>';
+  if(j.inicio){
+    html += '<div class="vtime">Início: '+formatDateTime(j.inicio)+'</div>';
+  } else {
+    html += '<div class="vplaceholder">Aguardando início…</div>';
   }
   html += '</div>';
   return html;
@@ -1521,6 +1643,9 @@ function viewerCard(j, kind){
   document.querySelectorAll('#navTabs button').forEach(function(b){
     b.addEventListener('click', function(){ tab(this.getAttribute('data-tab')); });
   });
+
+  // Modo TV
+  $('btnTvToggle').addEventListener('click', toggleTvMode);
 
   $('add').addEventListener('click', submitPlayer);
   $('cancel').addEventListener('click', function(){ resetForm(); });
