@@ -157,11 +157,11 @@
       "group": "A",
       "a": "p17966516985200db6417f7610e8",
       "b": "p1796651765167c44f5c816d995",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p17966516985200db6417f7610e8",
+      "balls": 1,
+      "done": true,
+      "inicio": "2026-12-09T13:11:31.052Z",
+      "fim": "2026-12-09T13:11:43.614Z"
     },
     {
       "id": "m2",
@@ -223,11 +223,11 @@
       "group": "B",
       "a": "p1796651684153d5112ccc158ae",
       "b": "p17966519627156b5d658e18471",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796651684153d5112ccc158ae",
+      "balls": 2,
+      "done": true,
+      "inicio": "2026-12-09T13:11:43.614Z",
+      "fim": "2026-12-09T13:12:41.972Z"
     },
     {
       "id": "m8",
@@ -289,11 +289,11 @@
       "group": "C",
       "a": "p1796651744291609fa9bc01f268",
       "b": "p1796652034621186063f74c1a1",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796651744291609fa9bc01f268",
+      "balls": 3,
+      "done": true,
+      "inicio": "2026-12-09T13:12:04.527Z",
+      "fim": "2026-12-09T13:12:04.527Z"
     },
     {
       "id": "m14",
@@ -358,7 +358,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-09T13:12:04.527Z",
       "fim": null
     },
     {
