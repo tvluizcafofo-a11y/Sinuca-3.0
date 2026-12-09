@@ -423,11 +423,11 @@
       "round": "Quartas de final",
       "a": "p1796652082019ab417c90db097",
       "b": "p1796651684153d5112ccc158ae",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652082019ab417c90db097",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-09T20:04:18.637Z",
-      "fim": null
+      "fim": "2026-12-09T20:12:38.947Z"
     },
     {
       "id": "k2",
@@ -437,7 +437,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-09T20:12:38.948Z",
       "fim": null
     },
     {
@@ -465,5 +465,5 @@
   ],
   "camp": "III Campeonato Bar do Lekão",
   "drawn": true,
-  "atualizadoEm": "2026-12-09T20:09:50.867Z"
+  "atualizadoEm": "2026-12-09T20:12:38.949Z"
 }
