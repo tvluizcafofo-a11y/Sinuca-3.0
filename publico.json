@@ -422,48 +422,48 @@
       "id": "k1",
       "round": "Quartas de final",
       "a": "p1796652082019ab417c90db097",
-      "b": "p1796652027271cac9feb8355d1",
-      "winner": "p1796652082019ab417c90db097",
-      "balls": 2,
-      "done": true,
-      "inicio": "2026-12-09T17:20:13.569Z",
-      "fim": "2026-12-09T17:20:13.569Z"
+      "b": "p1796651684153d5112ccc158ae",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
     },
     {
       "id": "k2",
       "round": "Quartas de final",
       "a": "p1796651734214aeaf59da00d7e",
-      "b": "p17966516985200db6417f7610e8",
-      "winner": "p1796651734214aeaf59da00d7e",
-      "balls": 1,
-      "done": true,
-      "inicio": "2026-12-09T17:20:13.570Z",
-      "fim": "2026-12-09T17:25:43.153Z"
+      "b": "p1796651781223150c559ae9d43",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
     },
     {
       "id": "k3",
       "round": "Quartas de final",
       "a": "p1796651744291609fa9bc01f268",
-      "b": "p1796651684153d5112ccc158ae",
-      "winner": "p1796651684153d5112ccc158ae",
-      "balls": 2,
-      "done": true,
-      "inicio": "2026-12-09T17:25:43.158Z",
-      "fim": "2026-12-09T17:25:50.711Z"
+      "b": "p17966516985200db6417f7610e8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
     },
     {
       "id": "k4",
-      "round": "Semifinal",
-      "a": "p1796652082019ab417c90db097",
-      "b": "p1796651734214aeaf59da00d7e",
-      "winner": "p1796652082019ab417c90db097",
-      "balls": 2,
-      "done": true,
-      "inicio": "2026-12-09T17:25:50.712Z",
-      "fim": "2026-12-09T17:26:47.872Z"
+      "round": "Quartas de final",
+      "a": "p179665210183020070f074b264",
+      "b": "p1796652027271cac9feb8355d1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
     }
   ],
   "camp": "III Campeonato Bar do Lekão",
   "drawn": true,
-  "atualizadoEm": "2026-12-09T20:03:09.033Z"
+  "atualizadoEm": "2026-12-09T20:03:26.091Z"
 }
