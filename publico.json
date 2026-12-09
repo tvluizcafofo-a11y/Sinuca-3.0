@@ -1,6 +1,6 @@
 {
   "camp": "",
-  "atualizadoEm": "2026-12-08T17:04:29.670Z",
+  "atualizadoEm": "2026-12-09T12:39:21.119Z",
   "ordem": [
     "m1",
     "m7",
@@ -36,8 +36,8 @@
       "b": "Cassio",
       "vencedor": null,
       "bolas": null,
-      "status": "pendente",
-      "inicio": null,
+      "status": "em_andamento",
+      "inicio": "2026-12-09T12:39:21.089Z",
       "fim": null
     },
     {
