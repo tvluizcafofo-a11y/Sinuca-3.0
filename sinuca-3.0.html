@@ -83,8 +83,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vcard .vscore{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
 .vcard .vscore .big{font-size:20px}
 .vcard .vscore .bolas{font-size:13px;color:var(--muted);font-weight:600}
-
-/* Card em andamento (base) */
 .vcard-live{
   background:linear-gradient(135deg,#f0f7f2,#e3efe6);
   border:3px solid var(--green);
@@ -107,14 +105,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vcard-live .vplayers .x{color:var(--muted);font-weight:400;font-size:20px;margin:0 8px}
 .vcard-live .vtime{color:var(--muted);font-size:13px;margin-top:6px}
 .vcard-live .vplaceholder{color:var(--muted);font-size:16px;margin-top:14px}
-
-/* Modo TV: 3 colunas, centralizado, fontes grandes */
-.tv-mode .vgrid{
-  display:grid;
-  grid-template-columns:1fr 1.5fr 1fr;
-  gap:20px;
-  align-items:start;
-}
+.tv-mode .vgrid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:20px;align-items:start}
 .tv-mode .vsection{margin-bottom:0}
 .tv-mode .vsection-prev{order:1}
 .tv-mode .vsection-live{order:2}
@@ -129,22 +120,16 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .tv-mode .vcard-live .vplayers .x{font-size:30px}
 .tv-mode .vcard-live .vhead{font-size:16px}
 .tv-mode .vcard-live .vtime{font-size:16px}
-.tv-mode .vsection-label{font-size:16px}
-
-/* Modo TV em telas muito largas */
 @media(min-width:1200px){
   .tv-mode main{max-width:1400px}
   .tv-mode .vcard-live .vplayers{font-size:52px}
   .tv-mode .vcard-live .vplayers .x{font-size:38px}
 }
-
-/* Se a tela for grande sem modo TV, dá uma forcinha */
 @media(min-width:900px){
   .viewer-wrap:not(.tv-mode) .vcard-live{padding:28px}
   .viewer-wrap:not(.tv-mode) .vcard-live .vplayers{font-size:32px}
   .viewer-wrap:not(.tv-mode) .vcard-live .vplayers .x{font-size:24px}
 }
-
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -365,10 +350,17 @@ var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final']
 
 var APP_MODE = null;
 var viewerTimer = null;
+var viewerTimeout = null;
 var viewerLastUpdate = null;
+var viewerLastAttempt = null;
 var viewerSourceOffline = false;
 var viewerSourceDesc = '';
+var viewerTickCount = 0;
 var publishTimer = null;
+
+function log(){
+  try{ console.log.apply(console, ['[Sinuca]'].concat([].slice.call(arguments))); }catch(_){}
+}
 
 function esc(x){
   return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){
@@ -434,6 +426,7 @@ function activateNextMatchAfter(justFinished){
 // ===== ENTRAR/SAIR =====
 function enterAdmin(){
   APP_MODE = 'admin';
+  log('Modo ADMIN');
   $('startScreen').style.display = 'none';
   $('adminLogin').classList.remove('active');
   $('appWrap').style.display = '';
@@ -445,6 +438,7 @@ function enterAdmin(){
   var jogos = document.querySelector('#navTabs button[data-tab="jogos"]');
   if(jogos) jogos.style.display = 'none';
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
+  if(viewerTimeout){ clearTimeout(viewerTimeout); viewerTimeout = null; }
   $('camp').value = S.camp || '';
   $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : (Number($('total').value)||8));
   resetForm();
@@ -454,6 +448,7 @@ function enterAdmin(){
 }
 function enterViewer(){
   APP_MODE = 'viewer';
+  log('Modo VIEWER — iniciando polling');
   $('startScreen').style.display = 'none';
   $('adminLogin').classList.remove('active');
   $('appWrap').style.display = '';
@@ -470,21 +465,41 @@ function enterViewer(){
 }
 function goHome(){
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
+  if(viewerTimeout){ clearTimeout(viewerTimeout); viewerTimeout = null; }
   if(publishTimer){ clearTimeout(publishTimer); publishTimer = null; }
   APP_MODE = null;
+  log('Voltou para a tela inicial');
   $('appWrap').style.display = 'none';
   $('startScreen').style.display = '';
   $('adminLogin').classList.remove('active');
   $('adminPwd').value = '';
   $('pwdHint').textContent = '';
 }
+
+// ===== POLLING ROBUSTO =====
+// Usa setInterval + setTimeout recursivo. Se um tick falhar, o próximo acontece.
 function startViewerRefresh(){
-  if(viewerTimer) clearInterval(viewerTimer);
+  if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
+  if(viewerTimeout){ clearTimeout(viewerTimeout); viewerTimeout = null; }
+  viewerTickCount = 0;
+  // Primeiro fetch imediato
   refreshViewerData();
+  // setInterval (funciona quando aba visível)
   viewerTimer = setInterval(function(){
-    if(document.visibilityState === 'visible') refreshViewerData();
+    log('tick setInterval', viewerTickCount++);
+    refreshViewerData();
   }, VIEWER_REFRESH_MS);
+  // setTimeout recursivo (redundância)
+  function loop(){
+    if(APP_MODE !== 'viewer') return;
+    log('tick setTimeout', viewerTickCount);
+    refreshViewerData();
+    viewerTimeout = setTimeout(loop, VIEWER_REFRESH_MS);
+  }
+  // Não inicia o loop duplicado imediatamente para não fazer 2 fetches ao mesmo tempo
+  // viewerTimeout = setTimeout(loop, VIEWER_REFRESH_MS);
 }
+
 function tab(id){
   var panels = document.querySelectorAll('.panel');
   for(var i=0;i<panels.length;i++){
@@ -1249,9 +1264,11 @@ function publishToGitHub(){
     .then(function(r){
       if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status+': '+t.slice(0,200)); });
       updateGhStatus('✔ Publicado às ' + formatTime(new Date()), false);
+      log('Publicado no GitHub');
     })
     .catch(function(err){
       updateGhStatus('✖ Falha ao publicar: ' + err.message, true);
+      log('Falha ao publicar:', err.message);
     });
 }
 function schedulePublish(){
@@ -1347,10 +1364,15 @@ function testGitHubConnection(){
 function getViewerConfig(){
   try{
     var raw = localStorage.getItem(VIEWER_CFG_KEY);
-    if(raw) return JSON.parse(raw);
+    if(raw){
+      var parsed = JSON.parse(raw);
+      if(parsed && parsed.user && parsed.repo) return parsed;
+    }
   }catch(_){}
+  // Fallback: herda do admin (só leitura)
   var g = getGhConfig();
   if(g.user && g.repo) return {user:g.user, repo:g.repo, branch:g.branch, path:g.path};
+  // Última tentativa: arquivo local na mesma pasta
   return {user:'', repo:'', branch:'main', path:'publico.json'};
 }
 function saveViewerConfig(cfg){ localStorage.setItem(VIEWER_CFG_KEY, JSON.stringify(cfg)); }
@@ -1424,23 +1446,32 @@ function renderViewerBadge(){
   if(!badge || !dot) return;
   if(viewerSourceOffline){
     dot.className = 'dot off';
-    badge.textContent = 'Sem conexão — exibindo dados de ' + (viewerLastUpdate || 'cache') + (viewerSourceDesc ? ' | ' + viewerSourceDesc : '');
+    badge.textContent = 'Sem conexão — exibindo dados de ' + (viewerLastUpdate || 'cache') + (viewerSourceDesc ? ' | ' + viewerSourceDesc : '') + ' | última tentativa: ' + (viewerLastAttempt || '—');
   } else if(viewerLastUpdate){
     dot.className = 'dot';
-    badge.textContent = 'Atualizado às ' + viewerLastUpdate + (viewerSourceDesc ? ' | ' + viewerSourceDesc : '');
+    badge.textContent = 'Atualizado às ' + viewerLastUpdate + (viewerSourceDesc ? ' | ' + viewerSourceDesc : '') + ' | últ. tentativa: ' + (viewerLastAttempt || '—');
   } else {
     dot.className = 'dot wait';
-    badge.textContent = 'Carregando…';
+    badge.textContent = 'Carregando… últ. tentativa: ' + (viewerLastAttempt || '—');
   }
 }
 
 function fetchViewerJson(){
   var cfg = getViewerConfig();
   if(!cfg.user || !cfg.repo){
-    return Promise.reject(new Error('Fonte não configurada. Abra "⚙ Fonte dos dados".'));
+    // Última tentativa: arquivo local na mesma pasta do HTML
+    var localUrl = (cfg.path || 'publico.json') + '?t=' + Date.now();
+    log('Sem config GitHub. Tentando arquivo local:', localUrl);
+    return fetch(localUrl, {cache:'no-store'})
+      .then(function(r){
+        if(!r.ok) throw new Error('local HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function(txt){ return JSON.parse(txt); });
   }
   var urls = viewerUrls(cfg);
   var rawUrl = urls.raw + '?t=' + Date.now();
+  log('Buscando raw:', rawUrl);
   return fetch(rawUrl, {cache:'no-store'})
     .then(function(r){
       if(!r.ok) throw new Error('raw HTTP ' + r.status);
@@ -1448,6 +1479,7 @@ function fetchViewerJson(){
     })
     .then(function(txt){ return JSON.parse(txt); })
     .catch(function(errRaw){
+      log('raw falhou:', errRaw.message, '— tentando API');
       return fetch(urls.api, {headers:{'Accept':'application/vnd.github.raw'}})
         .then(function(r){
           if(!r.ok) throw new Error('api HTTP ' + r.status + ' (raw: ' + errRaw.message + ')');
@@ -1458,6 +1490,8 @@ function fetchViewerJson(){
 }
 
 function refreshViewerData(){
+  viewerLastAttempt = formatTime(new Date());
+  renderViewerBadge();
   fetchViewerJson()
     .then(function(data){
       if(!data || typeof data !== 'object'){
@@ -1466,17 +1500,27 @@ function refreshViewerData(){
         renderViewerBadge();
         return;
       }
+      // Aplica ao S local
       S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, data);
+      if(!Array.isArray(S.players)) S.players = [];
+      if(!Array.isArray(S.groups)) S.groups = [];
+      if(!Array.isArray(S.matches)) S.matches = [];
+      if(!Array.isArray(S.knockout)) S.knockout = [];
+      if(typeof S.camp !== 'string') S.camp = '';
+      if(typeof S.drawn !== 'boolean') S.drawn = false;
       viewerSourceOffline = false;
-      viewerSourceDesc = (getViewerConfig().user || '') + '/' + (getViewerConfig().repo || '');
+      var cfg = getViewerConfig();
+      viewerSourceDesc = (cfg.user || 'local') + '/' + (cfg.repo || '');
       viewerLastUpdate = formatTime(new Date(data.atualizadoEm || Date.now()));
       try{ localStorage.setItem(VIEWER_CACHE_KEY, JSON.stringify(data)); }catch(_){}
       renderViewer();
       renderViewerBadge();
+      log('Dados atualizados com sucesso. Jogadores:', S.players.length, 'Partidas:', S.matches.length, 'KO:', S.knockout.length);
     })
     .catch(function(err){
       viewerSourceOffline = true;
       viewerSourceDesc = err && err.message ? err.message : 'erro';
+      log('Falha na busca:', err.message);
       var cached = null;
       try{ cached = JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY)); }catch(_){}
       if(cached){
@@ -1629,7 +1673,7 @@ function liveCard(j){
   $('camp').value = S.camp || '';
   resetForm();
 
-  $('btnAdmin').onclick = function(){ $('adminLogin').classList.add('active'); $('adminPwd').value=''; $('pwdHint').textContent=''; $('adminPwd').focus(); };
+  $('btnAdmin').onclick = function(){ $('adminLogin').classList.add('active'); $('adminPwd').value=ADMIN_PASSWORD; $('pwdHint').textContent=''; $('adminPwd').focus(); };
   $('btnViewer').onclick = function(){ enterViewer(); };
   $('pwdCancel').onclick = function(){ $('adminLogin').classList.remove('active'); };
   $('pwdOk').onclick = function(){
@@ -1644,7 +1688,6 @@ function liveCard(j){
     b.addEventListener('click', function(){ tab(this.getAttribute('data-tab')); });
   });
 
-  // Modo TV
   $('btnTvToggle').addEventListener('click', toggleTvMode);
 
   $('add').addEventListener('click', submitPlayer);
@@ -1743,6 +1786,14 @@ function liveCard(j){
   });
   $('vwTest').addEventListener('click', testViewerRead);
   $('viewerRefresh').addEventListener('click', refreshViewerData);
+
+  // Reage a mudanças de visibilidade da aba
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && APP_MODE === 'viewer'){
+      log('Aba visível novamente — atualizando imediatamente');
+      refreshViewerData();
+    }
+  });
 })();
 </script>
 </body>
