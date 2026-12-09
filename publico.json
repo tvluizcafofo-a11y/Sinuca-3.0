@@ -417,8 +417,53 @@
       "fim": "2026-12-09T21:41:21.452Z"
     }
   ],
-  "knockout": [],
+  "knockout": [
+    {
+      "id": "k1",
+      "round": "Quartas de final",
+      "a": "p1796651765167c44f5c816d995",
+      "b": "p1796651781223150c559ae9d43",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k2",
+      "round": "Quartas de final",
+      "a": "p1796652034621186063f74c1a1",
+      "b": "p1796651684153d5112ccc158ae",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k3",
+      "round": "Quartas de final",
+      "a": "p1796652027271cac9feb8355d1",
+      "b": "p1796652082019ab417c90db097",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k4",
+      "round": "Quartas de final",
+      "a": "p1796651734214aeaf59da00d7e",
+      "b": "p179665210183020070f074b264",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    }
+  ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-09T21:41:21.452Z"
+  "atualizadoEm": "2026-12-09T21:53:09.868Z"
 }
