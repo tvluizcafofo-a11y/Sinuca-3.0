@@ -204,7 +204,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-09T15:50:04.207Z",
       "fim": null
     },
     {
@@ -388,11 +388,11 @@
       "group": "D",
       "a": "p1796652137729f031aabb93d56",
       "b": "p1796652042324c1b98866f93f4",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652042324c1b98866f93f4",
+      "balls": 3,
+      "done": true,
       "inicio": "2026-12-09T15:44:38.635Z",
-      "fim": null
+      "fim": "2026-12-09T15:50:04.203Z"
     },
     {
       "id": "m23",
