@@ -8,8 +8,10 @@
 <style>
 :root{--green:#174b3b;--green2:#28654f;--bg:#f2f5f2;--ink:#1b2922;--muted:#68756d;--line:#dce4de;--white:#fff;--gold:#f4dfaa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(135deg,#12382e,var(--green2));color:#fff;padding:20px 15px}
+header{background:linear-gradient(135deg,#12382e,var(--green2));color:#fff;padding:20px 15px;position:relative}
 header h1{font-size:23px;margin:0}header p{font-size:13px;color:#e0eee6;margin:4px 0 0}
+#btnBack{position:absolute;top:16px;right:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+#btnBack:hover{background:rgba(255,255,255,.28)}
 main{max-width:900px;margin:auto;padding:12px 10px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
 .tabs button{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--green);padding:9px 13px;white-space:nowrap;font-weight:700}
 .tabs button.active{background:var(--green);border-color:var(--green);color:white}
@@ -57,6 +59,10 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .score-line{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin-top:6px}
 .score-line .big{font-size:20px}
 .clock-badge{background:#fff3cd;color:#8a6a17;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700}
+.test-result{margin-top:10px;padding:10px;border-radius:9px;font-size:13px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5}
+.test-result.ok{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
+.test-result.err{background:#fdecea;border:1px solid #f5c6c2;color:#963b34}
+.test-result.run{background:#e3f2fd;border:1px solid #90caf9;color:#0d47a1}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -84,7 +90,11 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </div>
 
 <div id="appWrap" style="display:none">
-<header><h1 id="hTitle">Sinuca de Bar — Campeonato</h1><p id="hSub">Grupos, resultados, classificação e fase eliminatória</p></header>
+<header>
+  <button id="btnBack" title="Voltar à tela inicial">↩ Voltar</button>
+  <h1 id="hTitle">Sinuca de Bar — Campeonato</h1>
+  <p id="hSub">Grupos, resultados, classificação e fase eliminatória</p>
+</header>
 <main>
 <nav class="tabs" id="navTabs">
   <button data-tab="config" data-admin="1">Configurações</button>
@@ -162,10 +172,12 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <input id="ghToken" type="password" placeholder="github_pat_...">
 <div class="actions">
   <button class="btn" id="ghSave">Salvar configuração</button>
+  <button class="btn light" id="ghTest">🔍 Testar conexão</button>
   <button class="btn light" id="ghPublish">Publicar agora</button>
   <button class="btn red" id="ghForget">Esquecer token</button>
 </div>
 <p class="hint" id="ghStatus"></p>
+<div id="ghTestResult" style="display:none"></div>
 </div>
 </section>
 
@@ -272,15 +284,12 @@ function formatDateTime(iso){
   return formatTime(d);
 }
 
-// ===== ORDEM GLOBAL DAS PARTIDAS =====
-// Grupos seguem a ordem escolhida (por grupo / um de cada grupo); depois mata-mata na ordem das fases.
+// ===== ORDEM GLOBAL =====
 function orderedAllMatches(){
   var group = orderedGroupMatches();
-  var ko = S.knockout.slice(); // já estão na ordem das fases e dentro da fase
+  var ko = S.knockout.slice();
   return group.concat(ko);
 }
-
-// Retorna a partida "atual" (primeira pendente na ordem global) ou null
 function currentMatch(){
   var all = orderedAllMatches();
   for(var i=0;i<all.length;i++){
@@ -288,9 +297,6 @@ function currentMatch(){
   }
   return null;
 }
-
-// Ativa a próxima partida pendente (se ainda não tiver inicio), dado um ponto de referência.
-// Regra: só ativa a PRÓXIMA partida pendente depois da partida concluída.
 function activateNextMatchAfter(justFinished){
   var all = orderedAllMatches();
   var idx = all.indexOf(justFinished);
@@ -299,12 +305,12 @@ function activateNextMatchAfter(justFinished){
     var m = all[i];
     if(!m.done){
       if(!m.inicio) m.inicio = new Date().toISOString();
-      return; // ativa só a próxima
+      return;
     }
   }
 }
 
-// ===== TELA INICIAL =====
+// ===== ENTRAR/SAIR DOS MODOS =====
 function enterAdmin(){
   APP_MODE = 'admin';
   $('startScreen').style.display = 'none';
@@ -318,8 +324,13 @@ function enterAdmin(){
   var jogos = document.querySelector('#navTabs button[data-tab="jogos"]');
   if(jogos) jogos.style.display = 'none';
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
-  tab('config');
+  // Garante que o formulário reflita o estado salvo
+  $('camp').value = S.camp || '';
+  $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : (Number($('total').value)||8));
+  resetForm();
   loadGhConfigIntoForm();
+  tab('config');
+  render(); // render imediato ao entrar
 }
 function enterViewer(){
   APP_MODE = 'viewer';
@@ -334,6 +345,17 @@ function enterViewer(){
   $('hSub').textContent = 'Acompanhamento do campeonato';
   tab('jogos');
   startViewerRefresh();
+}
+function goHome(){
+  // Encerra timers
+  if(viewerTimer){ clearInterval(viewerTimer); viewerTimer = null; }
+  if(publishTimer){ clearTimeout(publishTimer); publishTimer = null; }
+  APP_MODE = null;
+  $('appWrap').style.display = 'none';
+  $('startScreen').style.display = '';
+  $('adminLogin').classList.remove('active');
+  $('adminPwd').value = '';
+  $('pwdHint').textContent = '';
 }
 function startViewerRefresh(){
   if(viewerTimer) clearInterval(viewerTimer);
@@ -458,10 +480,7 @@ function rebuildGroupMatches(){
   var oldResults = {};
   S.matches.forEach(function(m){
     var key = [m.a, m.b].sort().join('|');
-    oldResults[key] = {
-      winner:m.winner, balls:m.balls, done:m.done,
-      inicio:m.inicio||null, fim:m.fim||null
-    };
+    oldResults[key] = {winner:m.winner, balls:m.balls, done:m.done, inicio:m.inicio||null, fim:m.fim||null};
   });
   var newMatches = [];
   S.groups.forEach(function(g){
@@ -510,7 +529,7 @@ function movePlayerToGroup(pid, newGroupName){
   render();
 }
 
-// ===== ORDENAÇÃO (grupo) =====
+// ===== ORDENAÇÃO =====
 function orderedGroupMatches(){
   if(matchOrderMode === 'grupo'){
     var byGroup = {};
@@ -553,8 +572,6 @@ function orderedGroupMatches(){
 function setMatchOrderMode(mode){
   matchOrderMode = mode;
   localStorage.setItem('sinuca_order_mode', mode);
-  // Se mudou a ordem e não há nenhuma partida em andamento, mantém a primeira pendente como atual
-  // (não força inicio — respeitamos a regra: só ativa manualmente a primeira)
   render();
   schedulePublish();
 }
@@ -616,9 +633,7 @@ function table(rows){
   return html;
 }
 
-// ===== CARD DE PARTIDA (admin) =====
-// Regra: o botão ▶ Iniciar só aparece na partida "atual" (primeira pendente da ordem)
-// e somente se ela ainda não foi iniciada. As demais são ativadas automaticamente.
+// ===== CARD DE PARTIDA =====
 function matchCard(m, knock){
   knock = !!knock;
   var isEditing = editingMatch && editingMatch.id===m.id && editingMatch.k===knock;
@@ -665,7 +680,6 @@ function startMatch(id, k){
   var list = isK ? S.knockout : S.matches;
   var m = list.find(function(x){return x.id===id;});
   if(!m || m.done || m.inicio) return;
-  // Só permite iniciar a partida atual (primeira pendente da ordem)
   var cur = currentMatch();
   if(!cur || cur.id !== m.id){
     alert('Só é possível iniciar a próxima partida da sequência.');
@@ -673,7 +687,6 @@ function startMatch(id, k){
   }
   m.inicio = new Date().toISOString();
   persist();
-  // Publica imediatamente para o assistente ver rápido (sem esperar o debounce)
   var cfg = getGhConfig();
   if(cfg.token) publishToGitHub();
 }
@@ -704,15 +717,10 @@ function saveResult(id, k){
   m.winner = winner;
   m.balls = +balls;
   m.done = true;
-  if(!m.inicio) m.inicio = new Date().toISOString(); // se salvou sem iniciar
+  if(!m.inicio) m.inicio = new Date().toISOString();
   if(!m.fim) m.fim = new Date().toISOString();
   if(isK) advance();
-
-  // Ativa automaticamente a próxima partida da sequência (se ainda não iniciada)
-  // Para o mata-mata, a próxima pode ter sido criada por advance(); por isso reordenamos
-  // e consideramos a ordem global atualizada.
   activateNextMatchAfter(m);
-
   editingMatch = null;
   persist();
   return true;
@@ -1162,6 +1170,95 @@ function schedulePublish(){
   publishTimer = setTimeout(function(){ publishTimer = null; publishToGitHub(); }, PUBLISH_DEBOUNCE_MS);
 }
 
+// ===== TESTAR CONEXÃO GITHUB =====
+function testGitHubConnection(){
+  var cfg = readGhConfigFromForm();
+  var box = $('ghTestResult');
+  box.style.display = '';
+  box.className = 'test-result run';
+  box.textContent = '⏳ Testando…\n\n' +
+    '1) Validando token e acesso ao repositório\n' +
+    '2) Verificando existência do arquivo no branch\n' +
+    '3) Verificando leitura pública do arquivo (raw)';
+  if(!cfg.user || !cfg.repo || !cfg.token){
+    box.className = 'test-result err';
+    box.textContent = '✖ Preencha usuário, repositório e token antes de testar.';
+    return;
+  }
+  saveGhConfig(cfg);
+  var lines = [];
+  var apiRepo = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo;
+  var apiFile = 'https://api.github.com/repos/' + cfg.user + '/' + cfg.repo + '/contents/' + encodeURIComponent(cfg.path) + '?ref=' + encodeURIComponent(cfg.branch);
+  var rawUrl = 'https://raw.githubusercontent.com/' + cfg.user + '/' + cfg.repo + '/' + cfg.branch + '/' + cfg.path + '?t=' + Date.now();
+  var headers = {
+    'Authorization': 'Bearer ' + cfg.token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+
+  // 1) Repositório + token
+  fetch(apiRepo, {headers:headers})
+    .then(function(r){
+      if(r.status === 401){ throw new Error('Token inválido ou expirado (401).'); }
+      if(r.status === 403){ throw new Error('Token sem permissão ou rate limit (403).'); }
+      if(r.status === 404){ throw new Error('Repositório não encontrado ou token sem acesso (404).'); }
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(repo){
+      var perm = repo.permissions || {};
+      lines.push('✔ Repositório acessível: ' + repo.full_name + (repo.private ? ' (privado)' : ' (público)'));
+      lines.push('   Permissão de escrita: ' + (perm.push ? 'SIM' : 'NÃO'));
+      if(!perm.push) lines.push('   ⚠ O token precisa de "Contents: Read and write" para publicar.');
+      // 2) Arquivo
+      return fetch(apiFile, {headers:headers});
+    })
+    .then(function(r){
+      if(r.status === 404){
+        lines.push('⚠ Arquivo "' + cfg.path + '" NÃO existe no branch "' + cfg.branch + '".');
+        lines.push('   O primeiro "Publicar agora" criará o arquivo.');
+        return null;
+      }
+      if(!r.ok) throw new Error('Erro ao consultar arquivo: HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(fileInfo){
+      if(fileInfo){
+        lines.push('✔ Arquivo encontrado: ' + cfg.path + ' (sha ' + (fileInfo.sha||'').slice(0,7) + '…)');
+        lines.push('   Tamanho: ' + (fileInfo.size||0) + ' bytes');
+      }
+      // 3) Leitura raw
+      return fetch(rawUrl, {cache:'no-store'}).then(function(r){
+        if(!r.ok){
+          lines.push('⚠ Leitura pública (raw) falhou: HTTP ' + r.status);
+          lines.push('   Verifique se o repositório é público e o Pages está ativo (se for usar Pages).');
+          return null;
+        }
+        return r.text().then(function(txt){
+          lines.push('✔ Leitura pública (raw) OK — ' + txt.length + ' bytes.');
+          try{
+            var parsed = JSON.parse(txt);
+            if(parsed && typeof parsed === 'object'){
+              lines.push('   JSON válido. Campos: ' + Object.keys(parsed).join(', '));
+              if(parsed.atualizadoEm) lines.push('   Última atualização: ' + parsed.atualizadoEm);
+            }
+          }catch(_){
+            lines.push('   ⚠ Conteúdo não é JSON válido (talvez o arquivo ainda não tenha sido publicado).');
+          }
+          return null;
+        });
+      });
+    })
+    .then(function(){
+      box.className = 'test-result ok';
+      box.textContent = 'Resultado do teste:\n\n' + lines.join('\n') + '\n\n✅ Conexão pronta para publicar.';
+    })
+    .catch(function(err){
+      box.className = 'test-result err';
+      box.textContent = 'Resultado do teste:\n\n' + lines.join('\n') + (lines.length?'\n\n':'') + '✖ ' + err.message;
+    });
+}
+
 // ===== MODO ASSISTENTE =====
 function renderViewerBadge(){
   var badge = $('viewerStatus');
@@ -1213,11 +1310,8 @@ function renderViewer(data){
   var jogos = data.jogos;
   var ordem = Array.isArray(data.ordem) && data.ordem.length ? data.ordem : jogos.map(function(j){return j.id;});
 
-  // Jogo em andamento: prioridade para status "em_andamento" (inicio sem fim)
   var running = jogos.filter(function(j){ return j.status === 'em_andamento'; });
   var live = running.length ? running[0] : null;
-
-  // Fallback: primeiro pendente na ordem
   var liveIdx = -1;
   if(!live){
     for(var i=0;i<ordem.length;i++){
@@ -1307,9 +1401,22 @@ function viewerCard(j, kind){
 
 // ===== INIT =====
 (function init(){
+  // Carrega dados salvos
   try{
-    var old = JSON.parse(localStorage.getItem('sinuca_bar_copa'));
-    if(old) S = Object.assign({}, S, old);
+    var raw = localStorage.getItem('sinuca_bar_copa');
+    if(raw){
+      var old = JSON.parse(raw);
+      if(old && typeof old === 'object'){
+        S = Object.assign({players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false}, old);
+        // Sanitização defensiva
+        if(!Array.isArray(S.players)) S.players = [];
+        if(!Array.isArray(S.groups)) S.groups = [];
+        if(!Array.isArray(S.matches)) S.matches = [];
+        if(!Array.isArray(S.knockout)) S.knockout = [];
+        if(typeof S.camp !== 'string') S.camp = '';
+        if(typeof S.drawn !== 'boolean') S.drawn = false;
+      }
+    }
   }catch(_){}
   $('total').value = String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : 8);
   $('camp').value = S.camp || '';
@@ -1323,6 +1430,9 @@ function viewerCard(j, kind){
     else { $('pwdHint').textContent = 'Senha incorreta.'; }
   };
   $('adminPwd').addEventListener('keydown', function(e){ if(e.key==='Enter') $('pwdOk').click(); });
+
+  // Botão Voltar
+  $('btnBack').onclick = function(){ goHome(); };
 
   document.querySelectorAll('#navTabs button').forEach(function(b){
     b.addEventListener('click', function(){ tab(this.getAttribute('data-tab')); });
@@ -1402,6 +1512,7 @@ function viewerCard(j, kind){
     saveGhConfig(readGhConfigFromForm());
     updateGhStatus('✔ Configuração salva neste dispositivo.', false);
   });
+  $('ghTest').addEventListener('click', testGitHubConnection);
   $('ghPublish').addEventListener('click', publishToGitHub);
   $('ghForget').addEventListener('click', function(){
     if(!confirm('Esquecer o token do GitHub neste dispositivo?')) return;
@@ -1410,6 +1521,9 @@ function viewerCard(j, kind){
     saveGhConfig(cfg);
     $('ghToken').value = '';
     updateGhStatus('Token removido. Informe um novo para publicar.', false);
+    var box = $('ghTestResult');
+    box.style.display = 'none';
+    box.textContent = '';
   });
 
   $('viewerRefresh').addEventListener('click', refreshViewerData);
