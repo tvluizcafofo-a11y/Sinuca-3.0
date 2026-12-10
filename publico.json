@@ -139,6 +139,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p179690294954214eece252024b",
+      "name": "Nelio",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -526,5 +533,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:41:55.233Z"
+  "atualizadoEm": "2026-12-10T11:42:29.543Z"
 }
