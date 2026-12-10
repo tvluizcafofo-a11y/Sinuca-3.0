@@ -739,14 +739,14 @@
       "round": "Semifinal",
       "a": "p1796652082019ab417c90db097",
       "b": "p1796651734214aeaf59da00d7e",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652082019ab417c90db097",
+      "balls": 2,
+      "done": true,
       "inicio": "2026-12-10T12:03:50.570Z",
-      "fim": null
+      "fim": "2026-12-10T12:05:10.794Z"
     }
   ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T12:03:50.570Z"
+  "atualizadoEm": "2026-12-10T12:05:10.794Z"
 }
