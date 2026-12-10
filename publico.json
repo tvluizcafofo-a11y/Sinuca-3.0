@@ -673,11 +673,11 @@
       "round": "Oitavas de final",
       "a": "p179690286749779efacd3835488",
       "b": "p17966516985200db6417f7610e8",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p17966516985200db6417f7610e8",
+      "balls": 2,
+      "done": true,
       "inicio": "2026-12-10T12:01:26.868Z",
-      "fim": null
+      "fim": "2026-12-10T12:01:45.105Z"
     },
     {
       "id": "k6",
@@ -687,7 +687,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-10T12:01:45.105Z",
       "fim": null
     },
     {
@@ -704,5 +704,5 @@
   ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T12:01:26.868Z"
+  "atualizadoEm": "2026-12-10T12:01:45.105Z"
 }
