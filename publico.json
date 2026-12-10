@@ -160,6 +160,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p17969030108757a54738488026",
+      "name": "Bruno",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -547,5 +554,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:43:18.686Z"
+  "atualizadoEm": "2026-12-10T11:43:30.876Z"
 }
