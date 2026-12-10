@@ -132,6 +132,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p179690291523227200ba7f3628",
+      "name": "Lorinho",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -519,5 +526,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:41:07.497Z"
+  "atualizadoEm": "2026-12-10T11:41:55.233Z"
 }
