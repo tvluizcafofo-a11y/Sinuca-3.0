@@ -47,7 +47,7 @@
       "name": "Forasteiro",
       "phone": "",
       "email": "",
-      "seed": true
+      "seed": false
     },
     {
       "id": "p179665195626091f68601c622a8",
@@ -90,5 +90,5 @@
   "knockout": [],
   "camp": "Teste 12",
   "drawn": false,
-  "atualizadoEm": "2026-12-10T20:35:59.277Z"
+  "atualizadoEm": "2026-12-10T20:36:49.683Z"
 }
