@@ -71,7 +71,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .viewer-config{background:#f6f8f6;border:1px dashed #cbd6ce;border-radius:9px;padding:10px;margin-bottom:10px}
 .viewer-config summary{cursor:pointer;font-weight:700;color:var(--green);font-size:13px}
 .viewer-config[open] summary{margin-bottom:8px}
-.viewer-wrap{display:block}
+.viewer-wrap{display:block;padding-bottom:90px}
 .viewer-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .viewer-title{font-size:16px;font-weight:700;color:var(--green)}
 .btn-tv{background:#e8f0ea;color:var(--green);border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
@@ -96,13 +96,67 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vmatch-row{padding:10px 14px;border-bottom:1px solid var(--line)}
 .vmatch-row:last-child{border-bottom:0}
 .vmatch-row.done{background:#f8faf8}
-.vmatch-row.live{background:#fffaf0;border-left:4px solid #e8b84b;padding-left:10px}
+.vmatch-row.live-hero{
+  background:linear-gradient(90deg,#e3efe6 0%,#f0f7f2 100%);
+  border-left:6px solid var(--green);
+  padding:18px 16px 18px 14px;
+  position:relative;
+}
+.vmatch-row.live-hero::before{
+  content:'● EM ANDAMENTO';
+  display:inline-block;
+  background:var(--green);color:#fff;
+  font-size:11px;font-weight:900;letter-spacing:1px;
+  padding:3px 10px;border-radius:12px;
+  margin-bottom:10px;
+}
+.vmatch-row.live-hero .vmatch-players{
+  font-size:20px;font-weight:900;margin:6px 0 8px;color:var(--ink);
+}
+.vmatch-row.live-hero .vmatch-players .x{
+  color:var(--green);font-size:18px;margin:0 10px;
+}
+.vmatch-row.live-hero .vmatch-result.live-txt{
+  color:var(--green);font-size:14px;font-weight:700;
+}
 .vmatch-players{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:3px}
 .vmatch-players .x{color:var(--muted);font-weight:400;margin:0 6px}
 .vmatch-result{font-size:12px;color:var(--muted)}
 .vmatch-result b{color:var(--ink)}
 .vmatch-result.live-txt{color:#8a6a17;font-weight:700}
 .vmatch-result.pending-txt{font-style:italic;opacity:.7}
+
+/* Botão flutuante para ir ao jogo atual */
+.jump-to-live{
+  position:fixed;
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  left:50%;
+  transform:translateX(-50%);
+  z-index:40;
+  background:var(--green);color:#fff;
+  border:0;border-radius:28px;
+  padding:13px 22px;
+  font-size:14px;font-weight:800;letter-spacing:.3px;
+  cursor:pointer;
+  display:none;align-items:center;gap:8px;
+  animation:jumpPulse 2s ease-in-out infinite;
+  white-space:nowrap;
+  box-shadow:0 6px 24px rgba(23,75,59,.45);
+}
+.jump-to-live.visible{ display:inline-flex; }
+.jump-to-live:hover{ background:#0f3a2c; }
+.jump-to-live:active{ transform:translateX(-50%) scale(.96); }
+.jump-icon{ font-size:16px; }
+@keyframes jumpPulse{
+  0%,100% { box-shadow:0 6px 24px rgba(23,75,59,.45), 0 0 0 0 rgba(23,75,59,.55); }
+  50% { box-shadow:0 6px 24px rgba(23,75,59,.45), 0 0 0 14px rgba(23,75,59,0); }
+}
+
+/* TV mode */
+.tv-mode .vmatch-row.live-hero{ padding:24px 20px 24px 18px; }
+.tv-mode .vmatch-row.live-hero .vmatch-players{ font-size:26px; }
+.tv-mode .vmatch-row.live-hero .vmatch-players .x{ font-size:22px; }
+.tv-mode .vmatch-row.live-hero::before{ font-size:13px; padding:4px 12px; }
 .tv-mode .vcard-live{padding:32px 20px}
 .tv-mode .vcard-live .vplayers{font-size:40px;margin:22px 0 12px}
 .tv-mode .vcard-live .vplayers .x{font-size:30px}
@@ -110,8 +164,11 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .tv-mode .vmatch-row{padding:14px 18px}
 .tv-mode .vmatch-players{font-size:18px}
 .tv-mode .vmatch-result{font-size:14px}
+.tv-mode .jump-to-live{ font-size:18px; padding:16px 26px; }
 @media(min-width:1200px){.tv-mode main{max-width:1400px}.tv-mode .vcard-live .vplayers{font-size:52px}.tv-mode .vcard-live .vplayers .x{font-size:38px}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+/* Champion hero */
 .champion-hero{display:none;position:relative;background:linear-gradient(135deg,#FFD700 0%,#FFA500 40%,#FFD700 100%);background-size:200% 200%;animation:goldShimmer 3s ease-in-out infinite;border-radius:24px;padding:40px 20px 50px;text-align:center;overflow:hidden;box-shadow:0 0 60px rgba(255,215,0,.6),0 20px 60px rgba(0,0,0,.3);margin-bottom:16px;border:4px solid #fff}
 @keyframes goldShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .champion-inner{position:relative;z-index:2}
@@ -293,10 +350,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
           <button class="btn light small" id="viewerRefresh">↻ Atualizar</button>
         </div>
       </div>
-      <div class="vsection vsection-live">
-        <div class="vsection-label">Jogo em andamento</div>
-        <div id="liveMatch"><div class="vcard empty">Nenhum jogo em andamento.</div></div>
-      </div>
       <div class="vsection vsection-all">
         <div class="vsection-label">Todos os confrontos</div>
         <div id="allMatches"><div class="vcard empty">Sem confrontos ainda.</div></div>
@@ -317,6 +370,12 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </section>
 <footer>Sinuca de bar: pares contra ímpares; a bola 1 é o castigo final.</footer>
 </main>
+
+<button id="jumpToLive" class="jump-to-live" title="Ir para o jogo em andamento">
+  <span class="jump-icon">📍</span>
+  <span class="jump-text" id="jumpText">Jogo atual</span>
+</button>
+
 </div>
 
 <script>
@@ -349,6 +408,7 @@ var viewerSourceDesc = '';
 var publishTimer = null;
 var publishInProgress = false;
 var publishQueued = false;
+var autoCenteredViewer = false;
 
 var audioCtx = null;
 var championSoundPlayed = false;
@@ -399,7 +459,7 @@ function renderChampionHero(res){
   for(var i=0;i<50;i++){
     var l=(Math.random()*100).toFixed(1), d=(Math.random()*4).toFixed(2), du=(2.5+Math.random()*2.5).toFixed(2);
     var c=colors[Math.floor(Math.random()*colors.length)], sz=(6+Math.random()*10).toFixed(0), br=(Math.random()>.5)?'50%':'2px';
-    cf += '<div class="confetti" style="position:absolute;top:-20px;left:'+l+'%;width:'+sz+'px;height:'+sz+'px;background:'+c+';border-radius:'+br+';animation:confettiFall '+du+'s linear '+d+'s infinite"></div>';
+    cf += '<div style="position:absolute;top:-20px;left:'+l+'%;width:'+sz+'px;height:'+sz+'px;background:'+c+';border-radius:'+br+';animation:confettiFall '+du+'s linear '+d+'s infinite"></div>';
   }
   hero.innerHTML = '<style>@keyframes confettiFall{0%{top:-20px;opacity:1;transform:rotate(0)}100%{top:100%;opacity:0;transform:rotate(720deg)}}</style>' +
     '<div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">'+cf+'</div>' +
@@ -449,6 +509,7 @@ function activateNextMatchAfter(justFinished){
 function enterAdmin(){
   APP_MODE='admin';
   try{ localStorage.setItem(MODE_KEY,'admin'); }catch(_){}
+  var jb=$('jumpToLive'); if(jb) jb.classList.remove('visible');
   try{
     var raw=localStorage.getItem(LOCAL_KEY);
     if(raw){
@@ -479,6 +540,7 @@ function enterAdmin(){
   setTimeout(maybeAutoGenerateKnockout, 50);
 }
 function enterViewer(){
+  autoCenteredViewer = false;
   APP_MODE='viewer';
   try{ localStorage.setItem(MODE_KEY,'viewer'); }catch(_){}
   ensureAudio();
@@ -504,6 +566,7 @@ function enterViewer(){
 }
 function goHome(){
   try{ localStorage.removeItem(MODE_KEY); }catch(_){}
+  var jb=$('jumpToLive'); if(jb) jb.classList.remove('visible');
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer=null; }
   if(publishTimer){ clearTimeout(publishTimer); publishTimer=null; }
   if(APP_MODE==='admin'){ var cfg=getGhConfig(); if(cfg.user&&cfg.repo&&cfg.token) publishOnClose(); }
@@ -524,6 +587,23 @@ function tab(id){
 }
 function applyTvMode(){ var w=$('viewerWrap'); if(!w) return; w.classList.toggle('tv-mode', !!tvMode); var b=$('btnTvToggle'); if(b){ b.classList.toggle('active',!!tvMode); b.textContent = tvMode?'📱 Modo Celular':'📺 Modo TV'; } }
 function toggleTvMode(){ tvMode=!tvMode; localStorage.setItem(VIEWER_TV_KEY, tvMode?'1':'0'); applyTvMode(); }
+
+// ===== CENTRALIZAR NO JOGO ATUAL =====
+function centerOnLive(){
+  if(APP_MODE !== 'viewer') return;
+  // Se estiver em outra aba, muda para jogos primeiro
+  var jogosTab = document.querySelector('#navTabs button[data-tab="jogos"]');
+  if(jogosTab && jogosTab.classList.contains('active') === false){
+    tab('jogos');
+  }
+  setTimeout(function(){
+    var el = document.getElementById('liveMatchAnchor');
+    if(el){
+      try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+      catch(_){ el.scrollIntoView(); }
+    }
+  }, 120);
+}
 
 function resetForm(){
   editingId=null;
@@ -746,9 +826,7 @@ function advance(){
   if(lastRound==='Final') return;
   if(cur.length < 2) return;
   var winners = cur.map(function(m){ return m.winner; });
-  if(winners.length % 2 !== 0){
-    console.warn('[Sinuca] Vencedores ímpares em ' + lastRound + ': ' + winners.length + '. O último será descartado.');
-  }
+  if(winners.length % 2 !== 0){ console.warn('[Sinuca] Vencedores ímpares em '+lastRound+': '+winners.length); }
   var nextRound = PHASE_ORDER[maxIdx+1]; if(!nextRound) return;
   if(S.knockout.some(function(m){ return m.round===nextRound; })) return;
   var next=[];
@@ -758,8 +836,7 @@ function advance(){
   if(next.length) S.knockout = S.knockout.concat(next);
 }
 
-// ============ GERAÇÃO DA CHAVE ============
-// Estratégia: 1º × 2º de grupos diferentes; se faltar par, permite mesmo grupo para garantir todos os pares.
+// ===== GERAÇÃO DA CHAVE =====
 function buildKnockoutPairs(q, n){
   var first = q.direct.filter(function(p){return p.place===1;});
   var second = q.direct.filter(function(p){return p.place===2;});
@@ -773,65 +850,39 @@ function buildKnockoutPairs(q, n){
     return pairs;
   }
 
-  // 1) Pareamento preferencial: 1º × 2º de grupo diferente (fallback: qualquer 2º)
   var secPool = shuffle(second.slice());
   first.forEach(function(f){
     if(used[f.id]) return;
     var idx = -1;
-    for(var i=0;i<secPool.length;i++){
-      if(!used[secPool[i].id] && secPool[i].group !== f.group){ idx=i; break; }
-    }
-    if(idx < 0){
-      for(var j=0;j<secPool.length;j++){
-        if(!used[secPool[j].id]){ idx=j; break; }
-      }
-    }
+    for(var i=0;i<secPool.length;i++){ if(!used[secPool[i].id] && secPool[i].group !== f.group){ idx=i; break; } }
+    if(idx < 0){ for(var j=0;j<secPool.length;j++){ if(!used[secPool[j].id]){ idx=j; break; } } }
     if(idx >= 0){
       var s = secPool[idx];
-      pairs.push([f, s]);
-      used[f.id] = true; used[s.id] = true;
+      pairs.push([f, s]); used[f.id] = true; used[s.id] = true;
       secPool.splice(idx, 1);
     }
   });
 
-  // 2) Junta todos os não pareados
   var all = first.concat(second, rep);
-  var seen = {};
-  var remaining = [];
-  all.forEach(function(p){
-    if(seen[p.id]) return;
-    seen[p.id] = true;
-    if(!used[p.id]) remaining.push(p);
-  });
-
-  // 3) Garante número par
-  if(remaining.length % 2 !== 0){
-    console.warn('[Sinuca] Contagem ímpar em pool de pares:', remaining.length, '— descartando último');
-    remaining.pop();
-  }
-
-  // 4) Pareia o resto (preferindo grupos diferentes, mas nunca deixando ninguém de fora)
+  var seen = {}; var remaining = [];
+  all.forEach(function(p){ if(seen[p.id]) return; seen[p.id]=true; if(!used[p.id]) remaining.push(p); });
+  if(remaining.length % 2 !== 0){ console.warn('[Sinuca] Pool ímpar:', remaining.length, '— descartando último'); remaining.pop(); }
   remaining.sort(function(a,b){ return (a.group||'').localeCompare(b.group||''); });
   while(remaining.length >= 2){
     var a = remaining.shift();
     var pickIdx = 0;
-    for(var k=0;k<remaining.length;k++){
-      if(remaining[k].group !== a.group){ pickIdx = k; break; }
-    }
+    for(var k=0;k<remaining.length;k++){ if(remaining[k].group !== a.group){ pickIdx = k; break; } }
     var b = remaining.splice(pickIdx, 1)[0];
     pairs.push([a, b]);
   }
-
-  console.log('[Sinuca] buildKnockoutPairs: jogadores=' + all.length + ' pares=' + pairs.length + ' (esperado ' + Math.floor(n/2) + ')');
+  console.log('[Sinuca] buildKnockoutPairs: jogadores='+all.length+' pares='+pairs.length+' (esperado '+Math.floor(n/2)+')');
   return pairs;
 }
-
 function applyKnockout(pairs, n){
   var round = n===4?'Semifinal':n===8?'Quartas de final':'Oitavas de final';
   S.knockout = pairs.map(function(p,i){ return {id:'k'+(i+1), round:round, a:p[0].id, b:p[1].id, winner:'', balls:'', done:false, inicio:null, fim:null}; });
   editingMatch = null;
 }
-
 function buildKnockout(){
   var q = qualify();
   if(!q){ alert('Faça o sorteio primeiro.'); return; }
@@ -842,33 +893,27 @@ function buildKnockout(){
   if(S.knockout.length && !confirm('Já existe uma chave eliminatória. Substituir toda a chave (perde partidas já jogadas)?')) return;
   var pairs = buildKnockoutPairs(q, n);
   if(pairs.length !== expected){
-    alert('ERRO: foram gerados '+pairs.length+' de '+expected+' confrontos. Isso indica inconsistência na classificação dos grupos.\n\nVerifique o console (F12).');
+    alert('ERRO: foram gerados '+pairs.length+' de '+expected+' confrontos. Verifique console (F12).');
     return;
   }
   applyKnockout(pairs, n);
   persist({publishNow:true});
 }
-
-// Verifica se a chave tem o número certo de partidas na primeira rodada; regenera se necessário
 function maybeAutoGenerateKnockout(){
   if(!S.groups.length) return;
   if(S.matches.some(function(m){return !m.done;})) return;
-  if(S.knockout.some(function(m){ return m.done; })) return; // Já tem partidas jogadas, não mexe
+  if(S.knockout.some(function(m){ return m.done; })) return;
   var q = qualify(); if(!q) return;
   var n = q.all.length; if(n < 4) return;
   var expected = Math.floor(n/2);
   var firstRound = n===4?'Semifinal':n===8?'Quartas de final':'Oitavas de final';
   var existingFirst = S.knockout.filter(function(m){ return m.round===firstRound; });
-  if(S.knockout.length && existingFirst.length === expected) return; // Está completo
-  console.log('[Sinuca] Auto-gerando mata-mata (n=' + n + ', esperado=' + expected + ')');
+  if(S.knockout.length && existingFirst.length === expected) return;
+  console.log('[Sinuca] Auto-gerando mata-mata (n='+n+', esperado='+expected+')');
   var pairs = buildKnockoutPairs(q, n);
-  if(pairs.length !== expected){
-    console.error('[Sinuca] Auto-geração ABORTADA: ' + pairs.length + ' de ' + expected);
-    return;
-  }
+  if(pairs.length !== expected){ console.error('[Sinuca] Auto-geração ABORTADA: '+pairs.length+' de '+expected); return; }
   applyKnockout(pairs, n);
 }
-
 function repairKnockout(){
   if(!S.knockout.length){ buildKnockout(); return; }
   var q = qualify(); if(!q){ alert('Sem grupos.'); return; }
@@ -876,30 +921,22 @@ function repairKnockout(){
   var expected = Math.floor(n/2);
   var firstRound = n===4?'Semifinal':n===8?'Quartas de final':'Oitavas de final';
   var existing = S.knockout.filter(function(m){ return m.round===firstRound; });
-  if(existing.length === expected){
-    alert('A chave já está completa com '+expected+' partidas em '+firstRound+'.');
-    return;
-  }
+  if(existing.length === expected){ alert('A chave já está completa com '+expected+' partidas em '+firstRound+'.'); return; }
   if(S.knockout.some(function(m){ return m.done; })){
-    alert('Já existem partidas jogadas no mata-mata.\n\nNão é possível regenerar sem perder esses resultados.\n\nUse "🗑️ Apagar mata-mata" para recomeçar do zero.');
+    alert('Já existem partidas jogadas no mata-mata.\n\nNão é possível regenerar sem perder esses resultados.\n\nUse "🗑️ Apagar mata-mata" para recomeçar.');
     return;
   }
   if(!confirm('A chave está incompleta ('+existing.length+' de '+expected+'). Regerar toda a chave?')) return;
   var pairs = buildKnockoutPairs(q, n);
-  if(pairs.length !== expected){
-    alert('ERRO: ainda gera '+pairs.length+' de '+expected+' pares. Verifique console.');
-    return;
-  }
+  if(pairs.length !== expected){ alert('ERRO: ainda gera '+pairs.length+' de '+expected+'. Verifique console.'); return; }
   applyKnockout(pairs, n);
   persist({publishNow:true});
   alert('Chave reparada com '+S.knockout.length+' partidas.');
 }
-
 function eraseKnockout(){
   if(!S.knockout.length){ alert('Não há chave para apagar.'); return; }
   if(!confirm('Apagar toda a chave eliminatória?\n\nPartidas, resultados e placares do mata-mata serão perdidos.\n\nGrupos e classificação NÃO são afetados.')) return;
-  S.knockout = [];
-  editingMatch = null;
+  S.knockout = []; editingMatch = null;
   persist({publishNow:true});
   alert('Chave eliminatória apagada. Use "Montar chave eliminatória" para criar de novo.');
 }
@@ -978,7 +1015,6 @@ function render(){
   } else ph='<p class="muted">Sem jogadores.</p>';
   $('players').innerHTML = ph;
   if(editingId && !S.players.some(function(p){return p.id===editingId;})) resetForm();
-
   var ga=$('groupActions');
   if(ga){
     if(S.drawn){
@@ -1009,7 +1045,6 @@ function render(){
     var ss=document.querySelectorAll('.moveGroup');
     for(var s=0;s<ss.length;s++) ss[s].onchange=function(){ movePlayerToGroup(this.getAttribute('data-pid'), this.value); };
   } else $('groups').innerHTML='<div class="empty">Faça o sorteio.</div>';
-
   var ob=$('orderBar');
   if(ob){
     if(S.matches.length>4){
@@ -1020,20 +1055,17 @@ function render(){
   }
   if(S.matches.length) $('matches').innerHTML = orderedGroupMatches().map(function(m){return matchCard(m,false);}).join('');
   else $('matches').innerHTML='<div class="empty">Sem partidas.</div>';
-
   if(S.groups.length){
     var th='';
     S.groups.forEach(function(g){ th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g))+'</div>'; });
     $('tables').innerHTML = th;
   } else $('tables').innerHTML='<div class="empty">Sem dados.</div>';
-
   var q=qualify();
   if(q){
     var rp='<p class="hint">Diretos: '+q.direct.length+' • Repescagem: '+q.spots+'</p>';
     rp += q.repechage.length ? table(q.repechage) : '<p class="muted">Não precisa de repescagem.</p>';
     $('repechage').innerHTML = rp;
   } else $('repechage').innerHTML='<div class="empty">Sem dados.</div>';
-
   if(S.knockout.length){
     var bp={};
     S.knockout.forEach(function(m){ if(!bp[m.round]) bp[m.round]=[]; bp[m.round].push(m); });
@@ -1042,7 +1074,6 @@ function render(){
     ord.forEach(function(r){ kh += '<div class="phase-title">'+esc(r)+'</div>'; bp[r].forEach(function(m){ kh += matchCard(m,true); }); });
     $('knockout').innerHTML = kh;
   } else $('knockout').innerHTML='<div class="empty">Chave ainda não montada.</div>';
-
   renderFinalRanking(); renderSummary();
 }
 
@@ -1099,7 +1130,7 @@ function publishToGitHub(reason){
       if(info.sha) b.sha=info.sha;
       return fetch(url, {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},h), body:JSON.stringify(b)});
     })
-    .then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error('HTTP '+r.status); }); setSync('ok',''); updateGhStatus('✔ Publicado '+formatTime(new Date()), false); })
+    .then(function(r){ if(!r.ok) return r.text().then(function(){ throw new Error('HTTP '+r.status); }); setSync('ok',''); updateGhStatus('✔ Publicado '+formatTime(new Date()), false); })
     .catch(function(e){ setSync('error', e.message); updateGhStatus('✖ '+e.message, true); })
     .then(function(){ publishInProgress=false; if(publishQueued){ publishQueued=false; publishToGitHub('queued'); } });
 }
@@ -1140,11 +1171,8 @@ function loadFromGitHubOnStart(){
         try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){}
         render(); setSync('ok','');
         maybeAutoGenerateKnockout(); render();
-      } else if(lt > rt){
-        setSync('pending','Publicando local…'); publishToGitHub('init');
-      } else {
-        setSync('ok',''); maybeAutoGenerateKnockout(); render();
-      }
+      } else if(lt > rt){ setSync('pending','Publicando local…'); publishToGitHub('init'); }
+      else { setSync('ok',''); maybeAutoGenerateKnockout(); render(); }
     })
     .catch(function(e){ log('Load error:', e.message); setSync('error', e.message); });
 }
@@ -1196,7 +1224,7 @@ function fetchViewerJson(){
   return fetch(u.api+'&t='+Date.now(), {headers:{'Accept':'application/vnd.github.raw'}})
     .then(function(r){ if(!r.ok) throw new Error('api '+r.status); return r.text(); })
     .then(function(t){ return JSON.parse(t); })
-    .catch(function(ae){ return fetch(u.raw+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('raw '+r.status); return r.text(); }).then(function(t){ return JSON.parse(t); }); });
+    .catch(function(){ return fetch(u.raw+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('raw '+r.status); return r.text(); }).then(function(t){ return JSON.parse(t); }); });
 }
 function refreshViewerData(){
   viewerLastAttempt=formatTime(new Date()); renderViewerBadge();
@@ -1229,12 +1257,19 @@ function recOf(m){
   var ig=(typeof m.group==='string');
   return {id:m.id, fase:ig?'grupo':m.round, grupo:ig?m.group:'', a:pname(m.a), b:pname(m.b), vencedor:m.done?pname(m.winner):null, bolas:m.done?Number(m.balls):null, status:m.done?'salvo':(m.inicio?'em_andamento':'pendente'), inicio:m.inicio||null, fim:m.fim||null};
 }
+
+// ===== RENDER VIEWER: todos os confrontos em ordem cronológica, live em destaque =====
 function renderViewer(){
-  var all=orderedAllMatches();
-  var live=null;
-  for(var i=0;i<all.length;i++){ if(all[i].inicio && !all[i].fim){ live=all[i]; break; } }
-  if(!live){ for(var k=0;k<all.length;k++){ if(!all[k].done){ live=all[k]; break; } } }
-  $('liveMatch').innerHTML = live ? liveCard(recOf(live)) : '<div class="vcard empty">Nenhum jogo em andamento.</div>';
+  var all = orderedAllMatches();
+
+  // Encontra jogo em andamento (iniciado e não finalizado)
+  var liveMatchObj = null;
+  for(var i=0;i<all.length;i++){ if(all[i].inicio && !all[i].fim){ liveMatchObj = all[i]; break; } }
+  // Focus: o live ou o primeiro pendente
+  var focusMatchObj = liveMatchObj;
+  if(!focusMatchObj){ for(var k=0;k<all.length;k++){ if(!all[k].done){ focusMatchObj = all[k]; break; } } }
+  var focusId = focusMatchObj ? focusMatchObj.id : null;
+  var liveId = liveMatchObj ? liveMatchObj.id : null;
 
   var html='';
   if(S.matches.length){
@@ -1243,7 +1278,7 @@ function renderViewer(){
     html += '<div class="phase-block"><div class="phase-heading">Fase de Grupos</div>';
     Object.keys(bg).sort().forEach(function(g){
       html += '<div class="subgroup-heading">Grupo '+esc(g)+'</div>';
-      bg[g].forEach(function(m){ html += matchRow(recOf(m)); });
+      bg[g].forEach(function(m){ html += matchRow(recOf(m), m.id===liveId, m.id===focusId); });
     });
     html += '</div>';
   }
@@ -1253,12 +1288,29 @@ function renderViewer(){
     PHASE_ORDER.forEach(function(r){
       if(!br[r] || !br[r].length) return;
       html += '<div class="phase-block"><div class="phase-heading">'+esc(r)+'</div>';
-      br[r].forEach(function(m){ html += matchRow(recOf(m)); });
+      br[r].forEach(function(m){ html += matchRow(recOf(m), m.id===liveId, m.id===focusId); });
       html += '</div>';
     });
   }
   $('allMatches').innerHTML = html || '<div class="vcard empty">Sem confrontos ainda.</div>';
 
+  // Botão flutuante
+  var jb = $('jumpToLive'), jt = $('jumpText');
+  if(jb){
+    if(focusId){ jb.classList.add('visible'); if(jt) jt.textContent = liveId ? 'Jogo em andamento' : 'Próximo jogo'; }
+    else jb.classList.remove('visible');
+  }
+
+  // Auto-scroll (apenas na 1ª renderização desta sessão viewer)
+  if(!autoCenteredViewer && focusId){
+    autoCenteredViewer = true;
+    setTimeout(function(){
+      var el = document.getElementById('liveMatchAnchor');
+      if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(_){ el.scrollIntoView(); } }
+    }, 400);
+  }
+
+  // Classificação
   if(S.groups.length){
     var tb='';
     S.groups.forEach(function(g){
@@ -1270,6 +1322,7 @@ function renderViewer(){
   } else $('tables').innerHTML='<div class="empty">Sem dados.</div>';
   $('repechage').innerHTML='';
 
+  // Relatórios
   var res=finalRanking();
   if(res.complete){
     var h='<div class="scroll"><table><tbody><tr><th>Campeonato</th><td>'+esc(S.camp||'(sem nome)')+'</td></tr><tr><th>Campeão</th><td><b>'+esc(pname(res.ranking[0].id))+'</b> 🏆</td></tr></tbody></table></div>';
@@ -1281,18 +1334,14 @@ function renderViewer(){
   }
   renderChampionHero(res);
 }
-function liveCard(j){
-  var hd = j.fase==='grupo'?('Grupo '+(j.grupo||'')):(j.fase||'');
-  var h='<div class="vcard vcard-live"><div class="vhead">'+esc(hd)+'</div><div class="vplayers">'+esc(j.a)+' <span class="x">×</span> '+esc(j.b)+'</div>';
-  if(j.inicio) h += '<div class="vtime">Início: '+formatDateTime(j.inicio)+'</div>';
-  else h += '<div class="vplaceholder">Aguardando início…</div>';
-  h += '</div>'; return h;
-}
-function matchRow(j){
+
+function matchRow(j, isLive, isFocus){
   var c='vmatch-row';
   if(j.status==='salvo') c += ' done';
-  if(j.status==='em_andamento') c += ' live';
-  var h='<div class="'+c+'"><div class="vmatch-players">'+esc(j.a)+' <span class="x">×</span> '+esc(j.b)+'</div>';
+  if(isLive) c += ' live-hero';
+  var idAttr = isFocus ? ' id="liveMatchAnchor"' : '';
+  var h='<div class="'+c+'"'+idAttr+'>';
+  h += '<div class="vmatch-players">'+esc(j.a)+' <span class="x">×</span> '+esc(j.b)+'</div>';
   if(j.status==='salvo'){
     var b=j.bolas;
     h += '<div class="vmatch-result">✓ <b>'+esc(j.vencedor)+'</b> venceu — '+b+' bola'+(b===1?'':'s')+(j.fim?' • '+formatDateTime(j.fim):'')+'</div>';
@@ -1301,7 +1350,8 @@ function matchRow(j){
   } else {
     h += '<div class="vmatch-result pending-txt">Aguardando resultado</div>';
   }
-  h += '</div>'; return h;
+  h += '</div>';
+  return h;
 }
 
 (function init(){
@@ -1345,7 +1395,7 @@ function matchRow(j){
   $('knockout').addEventListener('click', handleMatchClick);
 
   $('camp').addEventListener('change', function(){ S.camp=this.value; persist(); });
-  $('total').addEventListener('change', function(){ if(S.players.length&&!confirm('Alterar quantidade? Confira cadastro antes de sortear.')){ this.value=S.players.length; return; } render(); });
+  $('total').addEventListener('change', function(){ if(S.players.length&&!confirm('Alterar quantidade?')){ this.value=S.players.length; return; } render(); });
   $('export').addEventListener('click', doExport);
   $('import').addEventListener('change', function(e){
     var f=e.target.files[0]; if(!f) return;
@@ -1374,6 +1424,10 @@ function matchRow(j){
   $('vwSave').addEventListener('click', function(){ saveViewerConfig(readViewerCfgFromForm()); refreshViewerData(); });
   $('vwTest').addEventListener('click', testViewerRead);
   $('viewerRefresh').addEventListener('click', refreshViewerData);
+
+  // Botão "ir para o jogo em andamento"
+  var jb = $('jumpToLive');
+  if(jb) jb.addEventListener('click', centerOnLive);
 
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible' && APP_MODE==='viewer') refreshViewerData(); });
   document.addEventListener('click', unlockAudioOnGesture);
