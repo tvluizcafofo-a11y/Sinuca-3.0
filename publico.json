@@ -1,9 +1,122 @@
 {
-  "players": [],
+  "players": [
+    {
+      "id": "p1796651684153d5112ccc158ae",
+      "name": "Wilson",
+      "phone": "",
+      "email": "",
+      "seed": true
+    },
+    {
+      "id": "p17966516985200db6417f7610e8",
+      "name": "Juninho Carranca",
+      "phone": "",
+      "email": "",
+      "seed": true
+    },
+    {
+      "id": "p1796651734214aeaf59da00d7e",
+      "name": "Rodrigo Digão",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796651744291609fa9bc01f268",
+      "name": "Ernane",
+      "phone": "",
+      "email": "",
+      "seed": true
+    },
+    {
+      "id": "p179665175267406effb4f6a812",
+      "name": "Rodrigo",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796651765167c44f5c816d995",
+      "name": "Caloi",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796651781223150c559ae9d43",
+      "name": "Forasteiro",
+      "phone": "",
+      "email": "",
+      "seed": true
+    },
+    {
+      "id": "p179665195626091f68601c622a8",
+      "name": "Cassio",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p17966519627156b5d658e18471",
+      "name": "Tulinho",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796652027271cac9feb8355d1",
+      "name": "Lau Taxi",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796652034621186063f74c1a1",
+      "name": "Tripinha",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796652042324c1b98866f93f4",
+      "name": "André",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796652082019ab417c90db097",
+      "name": "Sr. Geraldo",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p179665210183020070f074b264",
+      "name": "Robacena",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796652124240ec52285f6a31f8",
+      "name": "Felipe Lekão",
+      "phone": "",
+      "email": "",
+      "seed": false
+    },
+    {
+      "id": "p1796652137729f031aabb93d56",
+      "name": "Fábio Barba",
+      "phone": "",
+      "email": "",
+      "seed": false
+    }
+  ],
   "groups": [],
   "matches": [],
   "knockout": [],
-  "camp": "",
+  "camp": "III Campeonato Bar do Lekão",
   "drawn": false,
-  "atualizadoEm": "2026-12-10T19:31:14.938Z"
+  "atualizadoEm": "2026-12-10T19:31:58.628Z"
 }
