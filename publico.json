@@ -146,6 +146,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p1796902984926dff957ba63065",
+      "name": "Tio Dé",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -533,5 +540,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:42:29.543Z"
+  "atualizadoEm": "2026-12-10T11:43:04.927Z"
 }
