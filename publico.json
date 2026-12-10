@@ -125,6 +125,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p179690286749779efacd3835488",
+      "name": "Clenio",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -512,5 +519,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:40:32.998Z"
+  "atualizadoEm": "2026-12-10T11:41:07.497Z"
 }
