@@ -169,10 +169,462 @@
       "seed": false
     }
   ],
-  "groups": [],
-  "matches": [],
+  "groups": [
+    {
+      "name": "A",
+      "players": [
+        "p17966516985200db6417f7610e8",
+        "p179665210183020070f074b264",
+        "p1796902832997f6d2de87f76d98",
+        "p179665175267406effb4f6a812"
+      ]
+    },
+    {
+      "name": "B",
+      "players": [
+        "p1796651684153d5112ccc158ae",
+        "p1796652082019ab417c90db097",
+        "p1796651765167c44f5c816d995",
+        "p179665195626091f68601c622a8"
+      ]
+    },
+    {
+      "name": "C",
+      "players": [
+        "p1796651781223150c559ae9d43",
+        "p1796652034621186063f74c1a1",
+        "p17966519627156b5d658e18471",
+        "p1796652042324c1b98866f93f4"
+      ]
+    },
+    {
+      "name": "D",
+      "players": [
+        "p179690291523227200ba7f3628",
+        "p1796902984926dff957ba63065",
+        "p179690294954214eece252024b",
+        "p1796651734214aeaf59da00d7e"
+      ]
+    },
+    {
+      "name": "E",
+      "players": [
+        "p1796652137729f031aabb93d56",
+        "p179690286749779efacd3835488",
+        "p1796652027271cac9feb8355d1",
+        "p17969028115082c76729f2602b8"
+      ]
+    },
+    {
+      "name": "F",
+      "players": [
+        "p1796651744291609fa9bc01f268",
+        "p1796902998686787a4f680234d",
+        "p1796652124240ec52285f6a31f8",
+        "p17969030108757a54738488026"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "id": "m1",
+      "group": "A",
+      "a": "p17966516985200db6417f7610e8",
+      "b": "p179665210183020070f074b264",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m2",
+      "group": "A",
+      "a": "p17966516985200db6417f7610e8",
+      "b": "p1796902832997f6d2de87f76d98",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m3",
+      "group": "A",
+      "a": "p17966516985200db6417f7610e8",
+      "b": "p179665175267406effb4f6a812",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m4",
+      "group": "A",
+      "a": "p179665210183020070f074b264",
+      "b": "p1796902832997f6d2de87f76d98",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m5",
+      "group": "A",
+      "a": "p179665210183020070f074b264",
+      "b": "p179665175267406effb4f6a812",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m6",
+      "group": "A",
+      "a": "p1796902832997f6d2de87f76d98",
+      "b": "p179665175267406effb4f6a812",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m7",
+      "group": "B",
+      "a": "p1796651684153d5112ccc158ae",
+      "b": "p1796652082019ab417c90db097",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m8",
+      "group": "B",
+      "a": "p1796651684153d5112ccc158ae",
+      "b": "p1796651765167c44f5c816d995",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m9",
+      "group": "B",
+      "a": "p1796651684153d5112ccc158ae",
+      "b": "p179665195626091f68601c622a8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m10",
+      "group": "B",
+      "a": "p1796652082019ab417c90db097",
+      "b": "p1796651765167c44f5c816d995",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m11",
+      "group": "B",
+      "a": "p1796652082019ab417c90db097",
+      "b": "p179665195626091f68601c622a8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m12",
+      "group": "B",
+      "a": "p1796651765167c44f5c816d995",
+      "b": "p179665195626091f68601c622a8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m13",
+      "group": "C",
+      "a": "p1796651781223150c559ae9d43",
+      "b": "p1796652034621186063f74c1a1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m14",
+      "group": "C",
+      "a": "p1796651781223150c559ae9d43",
+      "b": "p17966519627156b5d658e18471",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m15",
+      "group": "C",
+      "a": "p1796651781223150c559ae9d43",
+      "b": "p1796652042324c1b98866f93f4",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m16",
+      "group": "C",
+      "a": "p1796652034621186063f74c1a1",
+      "b": "p17966519627156b5d658e18471",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m17",
+      "group": "C",
+      "a": "p1796652034621186063f74c1a1",
+      "b": "p1796652042324c1b98866f93f4",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m18",
+      "group": "C",
+      "a": "p17966519627156b5d658e18471",
+      "b": "p1796652042324c1b98866f93f4",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m19",
+      "group": "D",
+      "a": "p179690291523227200ba7f3628",
+      "b": "p1796902984926dff957ba63065",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m20",
+      "group": "D",
+      "a": "p179690291523227200ba7f3628",
+      "b": "p179690294954214eece252024b",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m21",
+      "group": "D",
+      "a": "p179690291523227200ba7f3628",
+      "b": "p1796651734214aeaf59da00d7e",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m22",
+      "group": "D",
+      "a": "p1796902984926dff957ba63065",
+      "b": "p179690294954214eece252024b",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m23",
+      "group": "D",
+      "a": "p1796902984926dff957ba63065",
+      "b": "p1796651734214aeaf59da00d7e",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m24",
+      "group": "D",
+      "a": "p179690294954214eece252024b",
+      "b": "p1796651734214aeaf59da00d7e",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m25",
+      "group": "E",
+      "a": "p1796652137729f031aabb93d56",
+      "b": "p179690286749779efacd3835488",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m26",
+      "group": "E",
+      "a": "p1796652137729f031aabb93d56",
+      "b": "p1796652027271cac9feb8355d1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m27",
+      "group": "E",
+      "a": "p1796652137729f031aabb93d56",
+      "b": "p17969028115082c76729f2602b8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m28",
+      "group": "E",
+      "a": "p179690286749779efacd3835488",
+      "b": "p1796652027271cac9feb8355d1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m29",
+      "group": "E",
+      "a": "p179690286749779efacd3835488",
+      "b": "p17969028115082c76729f2602b8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m30",
+      "group": "E",
+      "a": "p1796652027271cac9feb8355d1",
+      "b": "p17969028115082c76729f2602b8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m31",
+      "group": "F",
+      "a": "p1796651744291609fa9bc01f268",
+      "b": "p1796902998686787a4f680234d",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m32",
+      "group": "F",
+      "a": "p1796651744291609fa9bc01f268",
+      "b": "p1796652124240ec52285f6a31f8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m33",
+      "group": "F",
+      "a": "p1796651744291609fa9bc01f268",
+      "b": "p17969030108757a54738488026",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m34",
+      "group": "F",
+      "a": "p1796902998686787a4f680234d",
+      "b": "p1796652124240ec52285f6a31f8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m35",
+      "group": "F",
+      "a": "p1796902998686787a4f680234d",
+      "b": "p17969030108757a54738488026",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "m36",
+      "group": "F",
+      "a": "p1796652124240ec52285f6a31f8",
+      "b": "p17969030108757a54738488026",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    }
+  ],
   "knockout": [],
   "camp": "",
-  "drawn": false,
-  "atualizadoEm": "2026-12-10T11:44:35.696Z"
+  "drawn": true,
+  "atualizadoEm": "2026-12-10T11:45:03.768Z"
 }
