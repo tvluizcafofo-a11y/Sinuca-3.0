@@ -111,6 +111,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p17969028115082c76729f2602b8",
+      "name": "Alexi",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -498,5 +505,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:39:48.583Z"
+  "atualizadoEm": "2026-12-10T11:40:11.508Z"
 }
