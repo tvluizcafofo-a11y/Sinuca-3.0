@@ -467,11 +467,11 @@
       "round": "Semifinal",
       "a": "p1796652082019ab417c90db097",
       "b": "p179665210183020070f074b264",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652082019ab417c90db097",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-10T19:48:14.520Z",
-      "fim": null
+      "fim": "2026-12-10T19:52:12.185Z"
     },
     {
       "id": "k6",
@@ -481,11 +481,11 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-10T19:52:12.185Z",
       "fim": null
     }
   ],
   "camp": "III Campeonato Bar do Lekão",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T19:48:14.520Z"
+  "atualizadoEm": "2026-12-10T19:52:12.185Z"
 }
