@@ -83,13 +83,6 @@
       "phone": "",
       "email": "",
       "seed": false
-    },
-    {
-      "id": "p1796652082019ab417c90db097",
-      "name": "Sr. Geraldo",
-      "phone": "",
-      "email": "",
-      "seed": false
     }
   ],
   "groups": [],
@@ -97,5 +90,5 @@
   "knockout": [],
   "camp": "Teste 12",
   "drawn": false,
-  "atualizadoEm": "2026-12-10T20:35:42.702Z"
+  "atualizadoEm": "2026-12-10T20:35:59.277Z"
 }
