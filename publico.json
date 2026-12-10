@@ -632,7 +632,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-10T11:54:47.220Z",
       "fim": null
     },
     {
@@ -704,5 +704,5 @@
   ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:54:23.703Z"
+  "atualizadoEm": "2026-12-10T11:54:47.220Z"
 }
