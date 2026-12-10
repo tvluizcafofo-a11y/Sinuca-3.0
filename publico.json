@@ -353,14 +353,36 @@
       "round": "Quartas de final",
       "a": "p17966516985200db6417f7610e8",
       "b": "p179665195626091f68601c622a8",
+      "winner": "p179665195626091f68601c622a8",
+      "balls": 1,
+      "done": true,
+      "inicio": "2026-12-10T20:47:17.250Z",
+      "fim": "2026-12-10T20:47:24.758Z"
+    },
+    {
+      "id": "k5",
+      "round": "Semifinal",
+      "a": "p1796652027271cac9feb8355d1",
+      "b": "p1796652042324c1b98866f93f4",
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": "2026-12-10T20:47:17.250Z",
+      "inicio": "2026-12-10T20:47:24.759Z",
+      "fim": null
+    },
+    {
+      "id": "k6",
+      "round": "Semifinal",
+      "a": "p1796651684153d5112ccc158ae",
+      "b": "p179665195626091f68601c622a8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
       "fim": null
     }
   ],
   "camp": "Teste 12",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T20:47:17.250Z"
+  "atualizadoEm": "2026-12-10T20:47:24.759Z"
 }
