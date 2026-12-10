@@ -118,6 +118,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p1796902832997f6d2de87f76d98",
+      "name": "Tiago",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -505,5 +512,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:40:11.508Z"
+  "atualizadoEm": "2026-12-10T11:40:32.998Z"
 }
