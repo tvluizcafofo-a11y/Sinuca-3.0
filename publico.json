@@ -728,11 +728,11 @@
       "round": "Quartas de final",
       "a": "p1796652042324c1b98866f93f4",
       "b": "p1796652027271cac9feb8355d1",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652027271cac9feb8355d1",
+      "balls": 0,
+      "done": true,
       "inicio": "2026-12-10T19:03:08.848Z",
-      "fim": null
+      "fim": "2026-12-10T19:05:10.835Z"
     },
     {
       "id": "k11",
@@ -742,7 +742,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-10T19:05:10.835Z",
       "fim": null
     },
     {
@@ -759,5 +759,5 @@
   ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T19:03:08.848Z"
+  "atualizadoEm": "2026-12-10T19:05:10.835Z"
 }
