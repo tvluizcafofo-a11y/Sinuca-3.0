@@ -386,14 +386,14 @@
       "round": "Final",
       "a": "p1796652042324c1b98866f93f4",
       "b": "p1796651684153d5112ccc158ae",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796651684153d5112ccc158ae",
+      "balls": 0,
+      "done": true,
       "inicio": "2026-12-10T20:48:08.186Z",
-      "fim": null
+      "fim": "2026-12-10T20:49:23.489Z"
     }
   ],
   "camp": "Teste 12",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T20:48:08.186Z"
+  "atualizadoEm": "2026-12-10T20:49:23.490Z"
 }
