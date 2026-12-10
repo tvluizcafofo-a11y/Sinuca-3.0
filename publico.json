@@ -90,27 +90,6 @@
       "phone": "",
       "email": "",
       "seed": false
-    },
-    {
-      "id": "p179665210183020070f074b264",
-      "name": "Robacena",
-      "phone": "",
-      "email": "",
-      "seed": false
-    },
-    {
-      "id": "p1796652124240ec52285f6a31f8",
-      "name": "Felipe Lekão",
-      "phone": "",
-      "email": "",
-      "seed": false
-    },
-    {
-      "id": "p1796652137729f031aabb93d56",
-      "name": "Fábio Barba",
-      "phone": "",
-      "email": "",
-      "seed": false
     }
   ],
   "groups": [],
@@ -118,5 +97,5 @@
   "knockout": [],
   "camp": "Teste 12",
   "drawn": false,
-  "atualizadoEm": "2026-12-10T20:35:11.179Z"
+  "atualizadoEm": "2026-12-10T20:35:42.702Z"
 }
