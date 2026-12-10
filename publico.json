@@ -364,11 +364,11 @@
       "round": "Semifinal",
       "a": "p1796652027271cac9feb8355d1",
       "b": "p1796652042324c1b98866f93f4",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652042324c1b98866f93f4",
+      "balls": 2,
+      "done": true,
       "inicio": "2026-12-10T20:47:24.759Z",
-      "fim": null
+      "fim": "2026-12-10T20:47:55.385Z"
     },
     {
       "id": "k6",
@@ -378,11 +378,11 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-10T20:47:55.385Z",
       "fim": null
     }
   ],
   "camp": "Teste 12",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T20:47:24.759Z"
+  "atualizadoEm": "2026-12-10T20:47:55.385Z"
 }
