@@ -489,14 +489,14 @@
       "round": "Final",
       "a": "p1796652082019ab417c90db097",
       "b": "p1796652027271cac9feb8355d1",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652082019ab417c90db097",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-10T19:52:25.380Z",
-      "fim": null
+      "fim": "2026-12-10T19:57:29.934Z"
     }
   ],
   "camp": "III Campeonato Bar do Lekão",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T19:52:25.380Z"
+  "atualizadoEm": "2026-12-10T19:57:29.946Z"
 }
