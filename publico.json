@@ -153,6 +153,13 @@
       "phone": "",
       "email": "",
       "seed": false
+    },
+    {
+      "id": "p1796902998686787a4f680234d",
+      "name": "Edgarf",
+      "phone": "",
+      "email": "",
+      "seed": false
     }
   ],
   "groups": [
@@ -540,5 +547,5 @@
   ],
   "camp": "Camp. Lekão ",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:43:04.927Z"
+  "atualizadoEm": "2026-12-10T11:43:18.686Z"
 }
