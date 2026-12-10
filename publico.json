@@ -695,14 +695,47 @@
       "round": "Oitavas de final",
       "a": "p1796651781223150c559ae9d43",
       "b": "p1796651744291609fa9bc01f268",
+      "winner": "p1796651744291609fa9bc01f268",
+      "balls": 0,
+      "done": true,
+      "inicio": "2026-12-10T12:01:55.985Z",
+      "fim": "2026-12-10T12:02:23.218Z"
+    },
+    {
+      "id": "k8",
+      "round": "Quartas de final",
+      "a": "p179665210183020070f074b264",
+      "b": "p1796652082019ab417c90db097",
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": "2026-12-10T12:01:55.985Z",
+      "inicio": "2026-12-10T12:02:23.218Z",
+      "fim": null
+    },
+    {
+      "id": "k9",
+      "round": "Quartas de final",
+      "a": "p1796651734214aeaf59da00d7e",
+      "b": "p1796902984926dff957ba63065",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k10",
+      "round": "Quartas de final",
+      "a": "p17966516985200db6417f7610e8",
+      "b": "p179665195626091f68601c622a8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
       "fim": null
     }
   ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T12:01:55.985Z"
+  "atualizadoEm": "2026-12-10T12:02:23.218Z"
 }
