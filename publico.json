@@ -616,15 +616,15 @@
       "group": "F",
       "a": "p1796652124240ec52285f6a31f8",
       "b": "p17969030108757a54738488026",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652124240ec52285f6a31f8",
+      "balls": 3,
+      "done": true,
       "inicio": "2026-12-10T11:53:30.978Z",
-      "fim": null
+      "fim": "2026-12-10T11:53:40.201Z"
     }
   ],
   "knockout": [],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T11:53:30.978Z"
+  "atualizadoEm": "2026-12-10T11:53:40.201Z"
 }
