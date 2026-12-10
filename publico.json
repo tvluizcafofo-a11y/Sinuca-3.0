@@ -212,11 +212,11 @@
       "group": "A",
       "a": "p1796652027271cac9feb8355d1",
       "b": "p1796652137729f031aabb93d56",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796652027271cac9feb8355d1",
+      "balls": 4,
+      "done": true,
+      "inicio": "2026-12-10T19:40:01.782Z",
+      "fim": "2026-12-10T19:40:01.782Z"
     },
     {
       "id": "m7",
@@ -281,7 +281,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-10T19:40:01.782Z",
       "fim": null
     },
     {
@@ -420,5 +420,5 @@
   "knockout": [],
   "camp": "III Campeonato Bar do Lekão",
   "drawn": true,
-  "atualizadoEm": "2026-12-10T19:39:48.673Z"
+  "atualizadoEm": "2026-12-10T19:40:01.782Z"
 }
