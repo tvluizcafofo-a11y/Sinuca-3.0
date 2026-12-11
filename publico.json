@@ -410,16 +410,61 @@
       "group": "D",
       "a": "p179665195626091f68601c622a8",
       "b": "p1796652124240ec52285f6a31f8",
+      "winner": "p179665195626091f68601c622a8",
+      "balls": 3,
+      "done": true,
+      "inicio": "2026-12-11T18:58:52.336Z",
+      "fim": "2026-12-11T18:59:02.323Z"
+    }
+  ],
+  "knockout": [
+    {
+      "id": "k1",
+      "round": "Quartas de final",
+      "a": "p1796652027271cac9feb8355d1",
+      "b": "p179665195626091f68601c622a8",
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": "2026-12-11T18:58:52.336Z",
+      "inicio": "2026-12-11T18:59:02.328Z",
+      "fim": null
+    },
+    {
+      "id": "k2",
+      "round": "Quartas de final",
+      "a": "p1796652042324c1b98866f93f4",
+      "b": "p1796651744291609fa9bc01f268",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k3",
+      "round": "Quartas de final",
+      "a": "p1796652034621186063f74c1a1",
+      "b": "p1796651781223150c559ae9d43",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k4",
+      "round": "Quartas de final",
+      "a": "p179665210183020070f074b264",
+      "b": "p1796652082019ab417c90db097",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
       "fim": null
     }
   ],
-  "knockout": [],
   "camp": "",
   "drawn": true,
   "ordemPartidas": "rodada",
-  "atualizadoEm": "2026-12-11T18:58:52.336Z"
+  "atualizadoEm": "2026-12-11T18:59:02.328Z"
 }
