@@ -160,7 +160,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-11T01:43:55.035Z",
       "fim": null
     },
     {
@@ -420,5 +420,5 @@
   "knockout": [],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-11T01:42:44.513Z"
+  "atualizadoEm": "2026-12-11T01:43:55.035Z"
 }
