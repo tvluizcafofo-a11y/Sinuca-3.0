@@ -489,14 +489,14 @@
       "round": "Final",
       "a": "p1796652082019ab417c90db097",
       "b": "p1796651765167c44f5c816d995",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652082019ab417c90db097",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-11T13:52:08.693Z",
-      "fim": null
+      "fim": "2026-12-11T13:52:38.447Z"
     }
   ],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-11T13:52:08.693Z"
+  "atualizadoEm": "2026-12-11T13:52:38.447Z"
 }
