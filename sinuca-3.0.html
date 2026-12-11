@@ -91,8 +91,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vmatch-result.live-txt{color:#8a6a17;font-weight:700}
 .vmatch-result.pending-txt{font-style:italic;opacity:.7}
 .vmatch-group{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle;letter-spacing:.5px;text-transform:uppercase}
-
-/* ============ JOGO EM ANDAMENTO — BEM MAIOR E DESTACADO ============ */
 .vmatch-row.live-hero{
   background:linear-gradient(135deg,#d4e8da 0%,#c5dfd0 100%);
   border-left:10px solid var(--green);
@@ -136,15 +134,12 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .tv-mode .vmatch-row.live-hero .vmatch-result.live-txt{font-size:22px}
 .tv-mode .vmatch-row.live-hero::before{font-size:18px;padding:8px 24px;margin-bottom:24px}
 .tv-mode .vmatch-row.live-hero .vmatch-group{font-size:16px;padding:5px 14px;margin-right:16px}
-
-/* Botão flutuante para ir ao jogo em andamento */
 .jump-to-live{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:40;background:var(--green);color:#fff;border:0;border-radius:28px;padding:13px 22px;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;display:none;align-items:center;gap:8px;animation:jumpPulse 2s ease-in-out infinite;white-space:nowrap;box-shadow:0 6px 24px rgba(23,75,59,.45)}
 .jump-to-live.visible{display:inline-flex}
 .jump-to-live:hover{background:#0f3a2c}
 .jump-to-live:active{transform:translateX(-50%) scale(.96)}
 .jump-icon{font-size:16px}
 @keyframes jumpPulse{0%,100%{box-shadow:0 6px 24px rgba(23,75,59,.45),0 0 0 0 rgba(23,75,59,.55)}50%{box-shadow:0 6px 24px rgba(23,75,59,.45),0 0 0 14px rgba(23,75,59,0)}}
-
 .tv-mode .phase-heading{font-size:18px;padding:14px 18px}
 .tv-mode .vmatch-row{padding:14px 18px}
 .tv-mode .vmatch-players{font-size:18px}
@@ -164,8 +159,6 @@ input[type=checkbox]{width:auto;margin-right:6px}
   .vmatch-row.live-hero::before{font-size:11px;padding:4px 12px;margin-bottom:12px}
   .vmatch-row.live-hero .vmatch-result.live-txt{font-size:14px}
 }
-
-/* Champion overlay */
 .champion-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .champion-overlay.visible{display:flex;animation:overlayFade .4s ease-out}
 @keyframes overlayFade{0%{opacity:0}100%{opacity:1}}
@@ -343,6 +336,11 @@ input[type=checkbox]{width:auto;margin-right:6px}
         <div><label for="vwBranch">Branch</label><input id="vwBranch" placeholder="main" value="main"></div>
         <div><label for="vwPath">Arquivo</label><input id="vwPath" placeholder="publico.json" value="publico.json"></div>
       </div>
+      <div class="grid">
+        <div><label for="vwRefresh">Intervalo de atualização (segundos)</label><input id="vwRefresh" type="number" min="10" max="3600" step="5" placeholder="15" value="15"></div>
+        <div></div>
+      </div>
+      <p class="hint" style="margin-top:2px">Padrão: 15s. Aumente para reduzir o consumo do limite de requisições da API do GitHub (60/h sem token).</p>
       <div class="actions">
         <button class="btn light small" id="vwSave">Salvar fonte</button>
         <button class="btn light small" id="vwTest">🔍 Testar leitura</button>
@@ -400,6 +398,7 @@ var GH_CONFIG_KEY = 'sinuca_gh_config';
 var VIEWER_CACHE_KEY = 'sinuca_publico_cache';
 var VIEWER_CFG_KEY = 'sinuca_viewer_cfg';
 var VIEWER_TV_KEY = 'sinuca_viewer_tv';
+var VIEWER_REFRESH_KEY = 'sinuca_viewer_refresh';   // << NOVO
 var LOCAL_KEY = 'sinuca_bar_copa';
 var MODE_KEY = 'sinuca_app_mode';
 
@@ -422,7 +421,7 @@ var publishTimer = null;
 var publishInProgress = false;
 var publishQueued = false;
 var autoCenteredViewer = false;
-var lastLiveIdScrolled = null;  // << NOVO: rastreia qual jogo em andamento já foi centralizado
+var lastLiveIdScrolled = null;
 var championDismissed = false;
 
 var audioCtx = null;
@@ -433,6 +432,14 @@ var lastChampionKey = '';
 function log(){ try{ console.log.apply(console, ['[Sinuca]'].concat([].slice.call(arguments))); }catch(_){} }
 function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuffle(a){ var r=a.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+
+// << NOVO: lê o intervalo configurado em segundos, aplica limites e retorna em ms >>
+function getViewerRefreshMs(){
+  var v = parseInt(localStorage.getItem(VIEWER_REFRESH_KEY) || '15', 10);
+  if(!v || v < 10) v = 15;
+  if(v > 3600) v = 3600;
+  return v * 1000;
+}
 
 function ensureAudio(){
   if(!audioCtx){ try{ var Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return false; audioCtx = new Ctx(); }catch(_){ return false; } }
@@ -561,7 +568,7 @@ function enterAdmin(){
   var jb=$('jumpToLive'); if(jb) jb.classList.remove('visible');
   $('championHero').classList.remove('visible');
   autoCenteredViewer = false;
-  lastLiveIdScrolled = null;  // reset ao entrar admin
+  lastLiveIdScrolled = null;
   try{
     var raw=localStorage.getItem(LOCAL_KEY);
     if(raw){
@@ -594,7 +601,7 @@ function enterAdmin(){
 }
 function enterViewer(){
   autoCenteredViewer = false;
-  lastLiveIdScrolled = null;  // reset ao entrar viewer
+  lastLiveIdScrolled = null;
   championDismissed = false;
   championSoundPlayed = false;
   lastChampionKey = '';
@@ -635,10 +642,12 @@ function goHome(){
   $('appWrap').style.display='none'; $('startScreen').style.display='';
   $('adminLogin').classList.remove('active'); $('adminPwd').value=''; $('pwdHint').textContent='';
 }
+// << ALTERADO: usa o intervalo configurado em vez do fixo >>
 function startViewerRefresh(){
   if(viewerTimer) clearInterval(viewerTimer);
+  var ms = getViewerRefreshMs();
   refreshViewerData();
-  viewerTimer=setInterval(function(){ if(document.visibilityState==='visible') refreshViewerData(); }, VIEWER_REFRESH_MS);
+  viewerTimer=setInterval(function(){ if(document.visibilityState==='visible') refreshViewerData(); }, ms);
 }
 function tab(id){
   var panels=document.querySelectorAll('.panel');
@@ -1252,7 +1261,21 @@ function testGitHubConnection(){
 
 function getViewerConfig(){ try{ var r=localStorage.getItem(VIEWER_CFG_KEY); if(r){ var p=JSON.parse(r); if(p&&p.user&&p.repo) return p; } }catch(_){} var g=getGhConfig(); if(g.user&&g.repo) return {user:g.user,repo:g.repo,branch:g.branch,path:g.path}; return {user:'',repo:'',branch:'main',path:'publico.json'}; }
 function saveViewerConfig(c){ localStorage.setItem(VIEWER_CFG_KEY, JSON.stringify(c)); }
-function loadViewerCfgIntoForm(){ var c=getViewerConfig(); if($('vwUser')) $('vwUser').value=c.user||''; if($('vwRepo')) $('vwRepo').value=c.repo||''; if($('vwBranch')) $('vwBranch').value=c.branch||'main'; if($('vwPath')) $('vwPath').value=c.path||'publico.json'; if(!c.user||!c.repo) $('viewerCfgBox').open=true; }
+// << ALTERADO: também carrega o intervalo configurado >>
+function loadViewerCfgIntoForm(){
+  var c=getViewerConfig();
+  if($('vwUser')) $('vwUser').value=c.user||'';
+  if($('vwRepo')) $('vwRepo').value=c.repo||'';
+  if($('vwBranch')) $('vwBranch').value=c.branch||'main';
+  if($('vwPath')) $('vwPath').value=c.path||'publico.json';
+  if($('vwRefresh')){
+    var v = parseInt(localStorage.getItem(VIEWER_REFRESH_KEY) || '15', 10);
+    if(!v || v < 10) v = 15;
+    if(v > 3600) v = 3600;
+    $('vwRefresh').value = v;
+  }
+  if(!c.user||!c.repo) $('viewerCfgBox').open=true;
+}
 function readViewerCfgFromForm(){ return {user:$('vwUser').value.trim(),repo:$('vwRepo').value.trim(),branch:$('vwBranch').value.trim()||'main',path:$('vwPath').value.trim()||'publico.json'}; }
 function viewerUrls(c){ return {raw:'https://raw.githubusercontent.com/'+c.user+'/'+c.repo+'/'+c.branch+'/'+c.path, api:'https://api.github.com/repos/'+c.user+'/'+c.repo+'/contents/'+encodeURIComponent(c.path)+'?ref='+encodeURIComponent(c.branch)}; }
 function testViewerRead(){
@@ -1314,9 +1337,6 @@ function recOf(m){
   return {id:m.id, fase:ig?'grupo':m.round, grupo:ig?m.group:'', a:pname(m.a), b:pname(m.b), vencedor:m.done?pname(m.winner):null, bolas:m.done?Number(m.balls):null, status:m.done?'salvo':(m.inicio?'em_andamento':'pendente'), inicio:m.inicio||null, fim:m.fim||null};
 }
 
-// =========================================================================
-// RENDER VIEWER — o jogo em andamento é auto-centralizado e ganha destaque.
-// =========================================================================
 function renderViewer(){
   var all = orderedAllMatches();
   var liveMatchObj = null;
@@ -1353,26 +1373,17 @@ function renderViewer(){
     else jb.classList.remove('visible');
   }
 
-  // === Auto-centralização do jogo em andamento ===
-  // (1) Primeira renderização do viewer → centraliza no jogo em andamento (ou próximo pendente)
-  // (2) Sempre que o jogo em andamento MUDAR (novo jogo iniciado) → centraliza automaticamente
   var shouldAutoCenter = false;
-
-  // Detecta troca de jogo em andamento
   if(liveId && liveId !== lastLiveIdScrolled){
     lastLiveIdScrolled = liveId;
     shouldAutoCenter = true;
   }
-  // Primeira renderização desta sessão
   if(!autoCenteredViewer && focusId){
     autoCenteredViewer = true;
     shouldAutoCenter = true;
   }
-
   if(shouldAutoCenter && !overlayVisible){
-    // Pequeno delay para garantir que o DOM foi atualizado antes do scroll
     setTimeout(function(){
-      // Re-verifica que o overlay não apareceu nesse meio tempo
       if($('championHero').classList.contains('visible')) return;
       var el = document.getElementById('liveMatchAnchor');
       if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(_){ el.scrollIntoView(); } }
@@ -1486,7 +1497,16 @@ function matchRow(j, isLive, isFocus){
   $('ghSync').addEventListener('click', function(){ loadFromGitHubOnStart(); });
   $('ghForget').addEventListener('click', function(){ if(!confirm('Esquecer token?')) return; var c=readGhConfigFromForm(); c.token=''; saveGhConfig(c); $('ghToken').value=''; updateGhStatus('Token removido.', false); var b=$('ghTestResult'); b.style.display='none'; b.textContent=''; });
 
-  $('vwSave').addEventListener('click', function(){ saveViewerConfig(readViewerCfgFromForm()); refreshViewerData(); });
+  // << ALTERADO: também salva o intervalo e reinicia o timer >>
+  $('vwSave').addEventListener('click', function(){
+    saveViewerConfig(readViewerCfgFromForm());
+    var rv = parseInt($('vwRefresh').value, 10);
+    if(!rv || rv < 10) rv = 15;
+    if(rv > 3600) rv = 3600;
+    try{ localStorage.setItem(VIEWER_REFRESH_KEY, String(rv)); }catch(_){}
+    startViewerRefresh();
+    refreshViewerData();
+  });
   $('vwTest').addEventListener('click', testViewerRead);
   $('viewerRefresh').addEventListener('click', refreshViewerData);
 
