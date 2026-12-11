@@ -79,37 +79,72 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vsection{margin-bottom:14px}
 .vsection-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 .vcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
-.vcard .vhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}
-.vcard .vplayers{font-weight:700;font-size:15px;margin-bottom:6px}
-.vcard .vscore{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
-.vcard .vscore .bolas{font-size:13px;color:var(--muted);font-weight:600}
 .phase-block{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
 .phase-heading{background:var(--green);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px}
 .vmatch-row{padding:10px 14px;border-bottom:1px solid var(--line)}
 .vmatch-row:last-child{border-bottom:0}
 .vmatch-row.done{background:#f8faf8}
-.vmatch-row.live-hero{background:linear-gradient(90deg,#e3efe6 0%,#f0f7f2 100%);border-left:6px solid var(--green);padding:18px 16px 18px 14px;position:relative}
-.vmatch-row.live-hero::before{content:'● EM ANDAMENTO';display:inline-block;background:var(--green);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:12px;margin-bottom:10px}
-.vmatch-row.live-hero .vmatch-players{font-size:20px;font-weight:900;margin:6px 0 8px;color:var(--ink)}
-.vmatch-row.live-hero .vmatch-players .x{color:var(--green);font-size:18px;margin:0 10px}
-.vmatch-row.live-hero .vmatch-result.live-txt{color:var(--green);font-size:14px;font-weight:700}
 .vmatch-players{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:3px}
 .vmatch-players .x{color:var(--muted);font-weight:400;margin:0 6px}
 .vmatch-result{font-size:12px;color:var(--muted)}
 .vmatch-result b{color:var(--ink)}
 .vmatch-result.live-txt{color:#8a6a17;font-weight:700}
 .vmatch-result.pending-txt{font-style:italic;opacity:.7}
-/* Badge de grupo em cada linha (para manter contexto quando a ordem é intercalada) */
 .vmatch-group{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle;letter-spacing:.5px;text-transform:uppercase}
+
+/* ============ JOGO EM ANDAMENTO — BEM MAIOR E DESTACADO ============ */
+.vmatch-row.live-hero{
+  background:linear-gradient(135deg,#d4e8da 0%,#c5dfd0 100%);
+  border-left:10px solid var(--green);
+  padding:32px 24px 32px 22px;
+  position:relative;
+  margin:12px 8px;
+  border-radius:16px;
+  animation:livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse{
+  0%,100%{box-shadow:0 8px 32px rgba(23,75,59,.28),inset 0 0 30px rgba(255,255,255,.4)}
+  50%   {box-shadow:0 12px 44px rgba(23,75,59,.45),inset 0 0 40px rgba(255,255,255,.55)}
+}
+.vmatch-row.live-hero::before{
+  content:'● EM ANDAMENTO';
+  display:inline-block;
+  background:var(--green);color:#fff;
+  font-size:13px;font-weight:900;letter-spacing:1.5px;
+  padding:5px 16px;border-radius:14px;
+  margin-bottom:16px;
+}
+.vmatch-row.live-hero .vmatch-players{
+  font-size:32px;font-weight:900;
+  margin:10px 0 16px;color:var(--ink);line-height:1.15;
+}
+.vmatch-row.live-hero .vmatch-players .x{
+  color:var(--green);font-size:26px;margin:0 14px;
+}
+.vmatch-row.live-hero .vmatch-result.live-txt{
+  color:var(--green);font-size:16px;font-weight:700;
+}
+.vmatch-row.live-hero .vmatch-group{
+  font-size:12px;padding:3px 10px;margin-right:12px;
+}
+.tv-mode .vmatch-row.live-hero{
+  padding:56px 40px 56px 36px;
+  margin:20px 16px;
+}
+.tv-mode .vmatch-row.live-hero .vmatch-players{font-size:56px;margin:16px 0 24px}
+.tv-mode .vmatch-row.live-hero .vmatch-players .x{font-size:46px;margin:0 22px}
+.tv-mode .vmatch-row.live-hero .vmatch-result.live-txt{font-size:22px}
+.tv-mode .vmatch-row.live-hero::before{font-size:18px;padding:8px 24px;margin-bottom:24px}
+.tv-mode .vmatch-row.live-hero .vmatch-group{font-size:16px;padding:5px 14px;margin-right:16px}
+
+/* Botão flutuante para ir ao jogo em andamento */
 .jump-to-live{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:40;background:var(--green);color:#fff;border:0;border-radius:28px;padding:13px 22px;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;display:none;align-items:center;gap:8px;animation:jumpPulse 2s ease-in-out infinite;white-space:nowrap;box-shadow:0 6px 24px rgba(23,75,59,.45)}
 .jump-to-live.visible{display:inline-flex}
 .jump-to-live:hover{background:#0f3a2c}
 .jump-to-live:active{transform:translateX(-50%) scale(.96)}
 .jump-icon{font-size:16px}
 @keyframes jumpPulse{0%,100%{box-shadow:0 6px 24px rgba(23,75,59,.45),0 0 0 0 rgba(23,75,59,.55)}50%{box-shadow:0 6px 24px rgba(23,75,59,.45),0 0 0 14px rgba(23,75,59,0)}}
-.tv-mode .vmatch-row.live-hero{padding:24px 20px 24px 18px}
-.tv-mode .vmatch-row.live-hero .vmatch-players{font-size:26px}
-.tv-mode .vmatch-row.live-hero .vmatch-players .x{font-size:22px}
+
 .tv-mode .phase-heading{font-size:18px;padding:14px 18px}
 .tv-mode .vmatch-row{padding:14px 18px}
 .tv-mode .vmatch-players{font-size:18px}
@@ -117,7 +152,20 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .tv-mode .vmatch-group{font-size:12px;padding:3px 10px}
 .tv-mode .jump-to-live{font-size:18px;padding:16px 26px}
 @media(min-width:1200px){.tv-mode main{max-width:1400px}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(min-width:1400px){
+  .tv-mode .vmatch-row.live-hero .vmatch-players{font-size:72px}
+  .tv-mode .vmatch-row.live-hero .vmatch-players .x{font-size:56px}
+}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .vmatch-row.live-hero{padding:24px 16px 24px 14px;margin:10px 4px;border-left-width:8px}
+  .vmatch-row.live-hero .vmatch-players{font-size:22px}
+  .vmatch-row.live-hero .vmatch-players .x{font-size:18px;margin:0 10px}
+  .vmatch-row.live-hero::before{font-size:11px;padding:4px 12px;margin-bottom:12px}
+  .vmatch-row.live-hero .vmatch-result.live-txt{font-size:14px}
+}
+
+/* Champion overlay */
 .champion-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .champion-overlay.visible{display:flex;animation:overlayFade .4s ease-out}
 @keyframes overlayFade{0%{opacity:0}100%{opacity:1}}
@@ -360,7 +408,6 @@ var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false, o
 var editingId = null;
 var editingMatch = null;
 var editingGroups = false;
-// Default: "um de cada grupo" (rodada)
 var matchOrderMode = localStorage.getItem('sinuca_order_mode') || 'rodada';
 var tvMode = localStorage.getItem(VIEWER_TV_KEY) === '1';
 var PHASE_ORDER = ['Oitavas de final', 'Quartas de final', 'Semifinal', 'Final'];
@@ -375,6 +422,7 @@ var publishTimer = null;
 var publishInProgress = false;
 var publishQueued = false;
 var autoCenteredViewer = false;
+var lastLiveIdScrolled = null;  // << NOVO: rastreia qual jogo em andamento já foi centralizado
 var championDismissed = false;
 
 var audioCtx = null;
@@ -512,6 +560,8 @@ function enterAdmin(){
   try{ localStorage.setItem(MODE_KEY,'admin'); }catch(_){}
   var jb=$('jumpToLive'); if(jb) jb.classList.remove('visible');
   $('championHero').classList.remove('visible');
+  autoCenteredViewer = false;
+  lastLiveIdScrolled = null;  // reset ao entrar admin
   try{
     var raw=localStorage.getItem(LOCAL_KEY);
     if(raw){
@@ -544,6 +594,7 @@ function enterAdmin(){
 }
 function enterViewer(){
   autoCenteredViewer = false;
+  lastLiveIdScrolled = null;  // reset ao entrar viewer
   championDismissed = false;
   championSoundPlayed = false;
   lastChampionKey = '';
@@ -575,6 +626,8 @@ function goHome(){
   try{ localStorage.removeItem(MODE_KEY); }catch(_){}
   var jb=$('jumpToLive'); if(jb) jb.classList.remove('visible');
   $('championHero').classList.remove('visible');
+  autoCenteredViewer = false;
+  lastLiveIdScrolled = null;
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer=null; }
   if(publishTimer){ clearTimeout(publishTimer); publishTimer=null; }
   if(APP_MODE==='admin'){ var cfg=getGhConfig(); if(cfg.user&&cfg.repo&&cfg.token) publishOnClose(); }
@@ -700,10 +753,6 @@ function movePlayerToGroup(pid, newName){
   from.players=from.players.filter(function(x){return x!==pid;}); to.players.push(pid); render();
 }
 
-// =========================================================================
-// ORDENAÇÃO DAS PARTIDAS DE GRUPO (a mesma do admin Resultados)
-// 'rodada' = um de cada grupo (default). 'grupo' = todos do A, depois B...
-// =========================================================================
 function orderedGroupMatches(){
   if(matchOrderMode==='grupo'){
     var bg={}; S.matches.forEach(function(m){ if(!bg[m.group]) bg[m.group]=[]; bg[m.group].push(m); });
@@ -722,7 +771,7 @@ function orderedGroupMatches(){
 function setMatchOrderMode(mode){
   matchOrderMode=mode;
   localStorage.setItem('sinuca_order_mode',mode);
-  persist(); // persiste também em S.ordemPartidas + agenda publicação
+  persist();
 }
 
 function stats(){
@@ -879,7 +928,6 @@ function buildKnockoutPairs(q, n){
     var b = remaining.splice(pickIdx, 1)[0];
     pairs.push([a, b]);
   }
-  console.log('[Sinuca] buildKnockoutPairs: jogadores='+all.length+' pares='+pairs.length+' (esperado '+Math.floor(n/2)+')');
   return pairs;
 }
 function applyKnockout(pairs, n){
@@ -1060,7 +1108,6 @@ function render(){
       for(var oi=0;oi<obs.length;oi++) obs[oi].onclick=function(){ setMatchOrderMode(this.getAttribute('data-order')); };
     } else ob.innerHTML='';
   }
-  // Admin Resultados: usa orderedGroupMatches direto (respeita o modo)
   if(S.matches.length) $('matches').innerHTML = orderedGroupMatches().map(function(m){return matchCard(m,false);}).join('');
   else $('matches').innerHTML='<div class="empty">Sem partidas.</div>';
   if(S.groups.length){
@@ -1246,7 +1293,7 @@ function refreshViewerData(){
       if(!Array.isArray(S.knockout)) S.knockout=[];
       if(typeof S.camp!=='string') S.camp='';
       if(typeof S.drawn!=='boolean') S.drawn=false;
-      applyOrderFromPayload(d); // <- respeita a ordem vinda do admin
+      applyOrderFromPayload(d);
       viewerSourceOffline=false;
       var c=getViewerConfig();
       viewerSourceDesc=(c.user||'local')+'/'+(c.repo||'');
@@ -1268,8 +1315,7 @@ function recOf(m){
 }
 
 // =========================================================================
-// RENDER VIEWER: usa orderedGroupMatches() DIRETO (respeita 'rodada'/'grupo')
-// Badge de grupo em cada linha para o usuário se situar quando intercalado.
+// RENDER VIEWER — o jogo em andamento é auto-centralizado e ganha destaque.
 // =========================================================================
 function renderViewer(){
   var all = orderedAllMatches();
@@ -1283,7 +1329,6 @@ function renderViewer(){
   var html='';
   if(S.matches.length){
     html += '<div class="phase-block"><div class="phase-heading">Fase de Grupos</div>';
-    // ORDEM DIRETA — intercala ou agrupa conforme matchOrderMode
     orderedGroupMatches().forEach(function(m){
       html += matchRow(recOf(m), m.id===liveId, m.id===focusId);
     });
@@ -1308,12 +1353,30 @@ function renderViewer(){
     else jb.classList.remove('visible');
   }
 
-  if(!autoCenteredViewer && focusId && !overlayVisible){
+  // === Auto-centralização do jogo em andamento ===
+  // (1) Primeira renderização do viewer → centraliza no jogo em andamento (ou próximo pendente)
+  // (2) Sempre que o jogo em andamento MUDAR (novo jogo iniciado) → centraliza automaticamente
+  var shouldAutoCenter = false;
+
+  // Detecta troca de jogo em andamento
+  if(liveId && liveId !== lastLiveIdScrolled){
+    lastLiveIdScrolled = liveId;
+    shouldAutoCenter = true;
+  }
+  // Primeira renderização desta sessão
+  if(!autoCenteredViewer && focusId){
     autoCenteredViewer = true;
+    shouldAutoCenter = true;
+  }
+
+  if(shouldAutoCenter && !overlayVisible){
+    // Pequeno delay para garantir que o DOM foi atualizado antes do scroll
     setTimeout(function(){
+      // Re-verifica que o overlay não apareceu nesse meio tempo
+      if($('championHero').classList.contains('visible')) return;
       var el = document.getElementById('liveMatchAnchor');
       if(el){ try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(_){ el.scrollIntoView(); } }
-    }, 400);
+    }, 350);
   }
 
   if(S.groups.length){
@@ -1332,7 +1395,6 @@ function renderViewer(){
   renderChampionHero(finalRanking());
 }
 
-// Cada linha mostra um badge com a letra do grupo para orientar o usuário
 function matchRow(j, isLive, isFocus){
   var c='vmatch-row';
   if(j.status==='salvo') c += ' done';
