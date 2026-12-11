@@ -157,11 +157,11 @@
       "group": "A",
       "a": "p1796651781223150c559ae9d43",
       "b": "p1796652137729f031aabb93d56",
-      "winner": "",
-      "balls": "",
-      "done": false,
-      "inicio": null,
-      "fim": null
+      "winner": "p1796651781223150c559ae9d43",
+      "balls": 1,
+      "done": true,
+      "inicio": "2026-12-11T17:46:58.627Z",
+      "fim": "2026-12-11T17:46:58.627Z"
     },
     {
       "id": "m2",
@@ -226,7 +226,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-11T17:46:58.628Z",
       "fim": null
     },
     {
@@ -420,5 +420,5 @@
   "knockout": [],
   "camp": "",
   "drawn": true,
-  "atualizadoEm": "2026-12-11T17:46:38.782Z"
+  "atualizadoEm": "2026-12-11T17:46:58.628Z"
 }
