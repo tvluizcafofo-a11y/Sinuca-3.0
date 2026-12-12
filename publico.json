@@ -632,7 +632,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-12T17:55:13.771Z",
       "fim": null
     },
     {
@@ -716,5 +716,5 @@
   "camp": "",
   "drawn": true,
   "ordemPartidas": "rodada",
-  "atualizadoEm": "2026-12-12T17:55:08.773Z"
+  "atualizadoEm": "2026-12-12T17:55:13.771Z"
 }
