@@ -783,15 +783,15 @@
       "round": "Final",
       "a": "p1796651744291609fa9bc01f268",
       "b": "p1796652137729f031aabb93d56",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796651744291609fa9bc01f268",
+      "balls": 0,
+      "done": true,
       "inicio": "2026-12-12T19:03:01.114Z",
-      "fim": null
+      "fim": "2026-12-12T19:03:22.139Z"
     }
   ],
   "camp": "IV CAMPEONATO DE SINUCA LEKÃO 2026",
   "drawn": true,
   "ordemPartidas": "rodada",
-  "atualizadoEm": "2026-12-12T19:03:01.114Z"
+  "atualizadoEm": "2026-12-12T19:03:22.140Z"
 }
