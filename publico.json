@@ -489,15 +489,15 @@
       "round": "Final",
       "a": "p1796652042324c1b98866f93f4",
       "b": "p1796651765167c44f5c816d995",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796651765167c44f5c816d995",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-12T02:58:38.322Z",
-      "fim": null
+      "fim": "2026-12-12T02:59:05.087Z"
     }
   ],
   "camp": "",
   "drawn": true,
   "ordemPartidas": "rodada",
-  "atualizadoEm": "2026-12-12T02:58:38.322Z"
+  "atualizadoEm": "2026-12-12T02:59:05.087Z"
 }
