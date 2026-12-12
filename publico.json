@@ -623,9 +623,98 @@
       "fim": "2026-12-12T16:28:44.370Z"
     }
   ],
-  "knockout": [],
+  "knockout": [
+    {
+      "id": "k1",
+      "round": "Oitavas de final",
+      "a": "p1796651744291609fa9bc01f268",
+      "b": "p17966516985200db6417f7610e8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k2",
+      "round": "Oitavas de final",
+      "a": "p17966519627156b5d658e18471",
+      "b": "p17969028115082c76729f2602b8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k3",
+      "round": "Oitavas de final",
+      "a": "p1796652042324c1b98866f93f4",
+      "b": "p17969030108757a54738488026",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k4",
+      "round": "Oitavas de final",
+      "a": "p179690291523227200ba7f3628",
+      "b": "p1796652082019ab417c90db097",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k5",
+      "round": "Oitavas de final",
+      "a": "p1796902998686787a4f680234d",
+      "b": "p1796651765167c44f5c816d995",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k6",
+      "round": "Oitavas de final",
+      "a": "p1796652137729f031aabb93d56",
+      "b": "p179665195626091f68601c622a8",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k7",
+      "round": "Oitavas de final",
+      "a": "p179665210183020070f074b264",
+      "b": "p179690286749779efacd3835488",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k8",
+      "round": "Oitavas de final",
+      "a": "p1796651781223150c559ae9d43",
+      "b": "p1796652034621186063f74c1a1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    }
+  ],
   "camp": "",
   "drawn": true,
   "ordemPartidas": "rodada",
-  "atualizadoEm": "2026-12-12T17:54:59.174Z"
+  "atualizadoEm": "2026-12-12T17:55:08.773Z"
 }
