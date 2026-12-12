@@ -337,10 +337,10 @@ input[type=checkbox]{width:auto;margin-right:6px}
         <div><label for="vwPath">Arquivo</label><input id="vwPath" placeholder="publico.json" value="publico.json"></div>
       </div>
       <div class="grid">
-        <div><label for="vwRefresh">Intervalo de atualização (segundos)</label><input id="vwRefresh" type="number" min="10" max="3600" step="5" placeholder="15" value="15"></div>
+        <div><label for="vwRefresh">Intervalo de atualização (segundos)</label><input id="vwRefresh" type="number" min="10" max="3600" step="5" placeholder="60" value="60"></div>
         <div></div>
       </div>
-      <p class="hint" style="margin-top:2px">Padrão: 15s. Aumente para reduzir o consumo do limite de requisições da API do GitHub (60/h sem token).</p>
+      <p class="hint" style="margin-top:2px">Padrão: 60s. Aumente para reduzir o consumo do limite de requisições da API do GitHub (60/h sem token).</p>
       <div class="actions">
         <button class="btn light small" id="vwSave">Salvar fonte</button>
         <button class="btn light small" id="vwTest">🔍 Testar leitura</button>
@@ -392,13 +392,13 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <script>
 "use strict";
 var ADMIN_PASSWORD = 'sinuca2026';
-var VIEWER_REFRESH_MS = 15000;
+var VIEWER_REFRESH_MS = 60000;
 var PUBLISH_DEBOUNCE_MS = 2000;
 var GH_CONFIG_KEY = 'sinuca_gh_config';
 var VIEWER_CACHE_KEY = 'sinuca_publico_cache';
 var VIEWER_CFG_KEY = 'sinuca_viewer_cfg';
 var VIEWER_TV_KEY = 'sinuca_viewer_tv';
-var VIEWER_REFRESH_KEY = 'sinuca_viewer_refresh';   // << NOVO
+var VIEWER_REFRESH_KEY = 'sinuca_viewer_refresh';
 var LOCAL_KEY = 'sinuca_bar_copa';
 var MODE_KEY = 'sinuca_app_mode';
 
@@ -433,10 +433,9 @@ function log(){ try{ console.log.apply(console, ['[Sinuca]'].concat([].slice.cal
 function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function shuffle(a){ var r=a.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
 
-// << NOVO: lê o intervalo configurado em segundos, aplica limites e retorna em ms >>
 function getViewerRefreshMs(){
-  var v = parseInt(localStorage.getItem(VIEWER_REFRESH_KEY) || '15', 10);
-  if(!v || v < 10) v = 15;
+  var v = parseInt(localStorage.getItem(VIEWER_REFRESH_KEY) || '60', 10);
+  if(!v || v < 10) v = 60;
   if(v > 3600) v = 3600;
   return v * 1000;
 }
@@ -642,7 +641,6 @@ function goHome(){
   $('appWrap').style.display='none'; $('startScreen').style.display='';
   $('adminLogin').classList.remove('active'); $('adminPwd').value=''; $('pwdHint').textContent='';
 }
-// << ALTERADO: usa o intervalo configurado em vez do fixo >>
 function startViewerRefresh(){
   if(viewerTimer) clearInterval(viewerTimer);
   var ms = getViewerRefreshMs();
@@ -1261,7 +1259,6 @@ function testGitHubConnection(){
 
 function getViewerConfig(){ try{ var r=localStorage.getItem(VIEWER_CFG_KEY); if(r){ var p=JSON.parse(r); if(p&&p.user&&p.repo) return p; } }catch(_){} var g=getGhConfig(); if(g.user&&g.repo) return {user:g.user,repo:g.repo,branch:g.branch,path:g.path}; return {user:'',repo:'',branch:'main',path:'publico.json'}; }
 function saveViewerConfig(c){ localStorage.setItem(VIEWER_CFG_KEY, JSON.stringify(c)); }
-// << ALTERADO: também carrega o intervalo configurado >>
 function loadViewerCfgIntoForm(){
   var c=getViewerConfig();
   if($('vwUser')) $('vwUser').value=c.user||'';
@@ -1269,8 +1266,8 @@ function loadViewerCfgIntoForm(){
   if($('vwBranch')) $('vwBranch').value=c.branch||'main';
   if($('vwPath')) $('vwPath').value=c.path||'publico.json';
   if($('vwRefresh')){
-    var v = parseInt(localStorage.getItem(VIEWER_REFRESH_KEY) || '15', 10);
-    if(!v || v < 10) v = 15;
+    var v = parseInt(localStorage.getItem(VIEWER_REFRESH_KEY) || '60', 10);
+    if(!v || v < 10) v = 60;
     if(v > 3600) v = 3600;
     $('vwRefresh').value = v;
   }
@@ -1497,11 +1494,10 @@ function matchRow(j, isLive, isFocus){
   $('ghSync').addEventListener('click', function(){ loadFromGitHubOnStart(); });
   $('ghForget').addEventListener('click', function(){ if(!confirm('Esquecer token?')) return; var c=readGhConfigFromForm(); c.token=''; saveGhConfig(c); $('ghToken').value=''; updateGhStatus('Token removido.', false); var b=$('ghTestResult'); b.style.display='none'; b.textContent=''; });
 
-  // << ALTERADO: também salva o intervalo e reinicia o timer >>
   $('vwSave').addEventListener('click', function(){
     saveViewerConfig(readViewerCfgFromForm());
     var rv = parseInt($('vwRefresh').value, 10);
-    if(!rv || rv < 10) rv = 15;
+    if(!rv || rv < 10) rv = 60;
     if(rv > 3600) rv = 3600;
     try{ localStorage.setItem(VIEWER_REFRESH_KEY, String(rv)); }catch(_){}
     startViewerRefresh();
