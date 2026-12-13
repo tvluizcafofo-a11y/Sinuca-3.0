@@ -651,11 +651,11 @@
       "round": "Oitavas de final",
       "a": "p1796652042324c1b98866f93f4",
       "b": "p1796651765167c44f5c816d995",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652042324c1b98866f93f4",
+      "balls": 5,
+      "done": true,
       "inicio": "2026-12-13T13:14:52.103Z",
-      "fim": null
+      "fim": "2026-12-13T13:15:12.608Z"
     },
     {
       "id": "k4",
@@ -665,7 +665,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-13T13:15:12.609Z",
       "fim": null
     },
     {
@@ -716,5 +716,5 @@
   "camp": "IV CAMPEONATO DE SINUCA LEKÃO 2026",
   "drawn": true,
   "ordemPartidas": "rodada",
-  "atualizadoEm": "2026-12-13T13:14:52.103Z"
+  "atualizadoEm": "2026-12-13T13:15:12.609Z"
 }
