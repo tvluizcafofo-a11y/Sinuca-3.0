@@ -831,11 +831,11 @@
       "round": "Final",
       "a": "p179665195626091f68601c622a8",
       "b": "p17971925071592ddd72e1c91f18",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p17971925071592ddd72e1c91f18",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-13T22:48:32.000Z",
-      "fim": null
+      "fim": "2026-12-13T22:49:18.151Z"
     }
   ],
   "camp": "",
@@ -843,5 +843,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-13T22:48:32.003Z"
+  "atualizadoEm": "2026-12-13T22:49:18.152Z"
 }
