@@ -76,6 +76,10 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .viewer-title{font-size:16px;font-weight:700;color:var(--green)}
 .btn-tv{background:#e8f0ea;color:var(--green);border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
 .btn-tv.active{background:var(--green);color:#fff}
+.btn-music-spotify{background:#1DB954;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:13px}
+.btn-music-spotify:hover{background:#17a046}
+.btn-music-youtube{background:#FF0000;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:13px}
+.btn-music-youtube:hover{background:#d90000}
 .vsection{margin-bottom:14px}
 .vsection-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 .vcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
@@ -91,6 +95,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .vmatch-result.live-txt{color:#8a6a17;font-weight:700}
 .vmatch-result.pending-txt{font-style:italic;opacity:.7}
 .vmatch-group{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:middle;letter-spacing:.5px;text-transform:uppercase}
+.classif-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1e88e5;margin-right:5px;vertical-align:middle;box-shadow:0 0 4px rgba(30,136,229,.5)}
 .vmatch-row.live-hero{background:linear-gradient(135deg,#d4e8da 0%,#c5dfd0 100%);border-left:10px solid var(--green);padding:32px 24px 32px 22px;position:relative;margin:12px 8px;border-radius:16px;animation:livePulse 2s ease-in-out infinite}
 @keyframes livePulse{0%,100%{box-shadow:0 8px 32px rgba(23,75,59,.28),inset 0 0 30px rgba(255,255,255,.4)}50%{box-shadow:0 12px 44px rgba(23,75,59,.45),inset 0 0 40px rgba(255,255,255,.55)}}
 .vmatch-row.live-hero::before{content:'● EM ANDAMENTO';display:inline-block;background:var(--green);color:#fff;font-size:13px;font-weight:900;letter-spacing:1.5px;padding:5px 16px;border-radius:14px;margin-bottom:16px}
@@ -250,6 +255,20 @@ details.card > summary:hover{color:var(--green)}
 <p class="hint" id="exportStatus"></p>
 </div>
 
+<details class="card" id="musicCard">
+<summary>🎵 Música durante o campeonato</summary>
+<p class="hint">Cole aqui os links das playlists do Spotify e/ou YouTube. Eles aparecem como botões no topo da aba <b>Jogos</b> do viewer e abrem em nova aba — o app continua rodando normalmente enquanto a música toca em segundo plano.</p>
+<div class="grid">
+  <div><label for="musicSpotify">Link do Spotify</label><input id="musicSpotify" placeholder="https://open.spotify.com/..."></div>
+  <div><label for="musicYouTube">Link do YouTube</label><input id="musicYouTube" placeholder="https://youtube.com/..."></div>
+</div>
+<div class="actions">
+  <button class="btn" id="musicSave">Salvar links</button>
+  <button class="btn light" id="musicClear">Limpar links</button>
+</div>
+<p class="hint" id="musicStatus"></p>
+</details>
+
 <details class="card" id="githubCard">
 <summary>Publicação no GitHub</summary>
 <div class="grid">
@@ -285,7 +304,7 @@ details.card > summary:hover{color:var(--green)}
   </div>
 </section>
 
-<section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><div id="tables" class="empty">Sem dados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">Sem dados.</div></div></section>
+<section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><p class="hint"><span class="classif-dot"></span> Classificado direto para a próxima fase</p><div id="tables" class="empty">Sem dados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">Sem dados.</div></div></section>
 
 <section class="panel" id="mata">
   <div class="card">
@@ -330,6 +349,8 @@ details.card > summary:hover{color:var(--green)}
       <div class="viewer-topbar">
         <div class="viewer-title" id="viewerTitle">Acompanhamento</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-music-spotify" id="btnSpotify" style="display:none" title="Abrir playlist no Spotify">🎵 Spotify</button>
+          <button class="btn-music-youtube" id="btnYouTube" style="display:none" title="Abrir playlist no YouTube">▶️ YouTube</button>
           <button class="btn-tv" id="btnChampion" style="display:none;background:linear-gradient(135deg,#FFD700,#FFA500);color:#4a2800;font-weight:900">🏆 Campeão</button>
           <button class="btn-tv" id="btnTvToggle">📺 Modo TV</button>
           <button class="btn light small" id="viewerRefresh">↻ Atualizar</button>
@@ -379,7 +400,7 @@ var LOCAL_KEY = 'sinuca_bar_copa';
 var MODE_KEY = 'sinuca_app_mode';
 
 var $ = function(id){ return document.getElementById(id); };
-var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false, ordemPartidas:'rodada'};
+var S = {players:[], groups:[], matches:[], knockout:[], camp:'', drawn:false, ordemPartidas:'rodada', musicaSpotify:'', musicaYouTube:''};
 var editingId = null;
 var editingMatch = null;
 var editingGroups = false;
@@ -411,7 +432,7 @@ function shuffle(a){ var r=a.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.
 
 function normalizeS(data){
   if(!data || typeof data !== 'object' || Array.isArray(data)) data = {};
-  var r = Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false,ordemPartidas:'rodada'}, data);
+  var r = Object.assign({players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false,ordemPartidas:'rodada',musicaSpotify:'',musicaYouTube:''}, data);
   if(!Array.isArray(r.players)) r.players=[];
   if(!Array.isArray(r.groups)) r.groups=[];
   if(!Array.isArray(r.matches)) r.matches=[];
@@ -419,6 +440,8 @@ function normalizeS(data){
   if(typeof r.camp!=='string') r.camp='';
   if(typeof r.drawn!=='boolean') r.drawn=false;
   if(typeof r.ordemPartidas!=='string') r.ordemPartidas = matchOrderMode;
+  if(typeof r.musicaSpotify!=='string') r.musicaSpotify='';
+  if(typeof r.musicaYouTube!=='string') r.musicaYouTube='';
   return r;
 }
 
@@ -550,6 +573,44 @@ function applyOrderFromPayload(data){
   }
 }
 
+// ===== MÚSICA (Spotify/YouTube) =====
+function loadMusicIntoForm(){
+  if($('musicSpotify')) $('musicSpotify').value = S.musicaSpotify || '';
+  if($('musicYouTube')) $('musicYouTube').value = S.musicaYouTube || '';
+  var el=$('musicStatus'); if(el) el.textContent='';
+}
+function saveMusicFromForm(){
+  var sp=$('musicSpotify').value.trim();
+  var yt=$('musicYouTube').value.trim();
+  if(sp && !/^https?:\/\//i.test(sp)){ alert('Link do Spotify precisa começar com http:// ou https://'); return; }
+  if(yt && !/^https?:\/\//i.test(yt)){ alert('Link do YouTube precisa começar com http:// ou https://'); return; }
+  S.musicaSpotify = sp;
+  S.musicaYouTube = yt;
+  persist({publishNow:true});
+  var el=$('musicStatus');
+  if(el){ el.style.color='#1b6b3a'; el.textContent='✔ Links salvos e publicados.'; }
+  updateMusicButtons();
+}
+function clearMusic(){
+  if(!confirm('Remover os links de música?')) return;
+  S.musicaSpotify=''; S.musicaYouTube='';
+  if($('musicSpotify')) $('musicSpotify').value='';
+  if($('musicYouTube')) $('musicYouTube').value='';
+  persist({publishNow:true});
+  var el=$('musicStatus'); if(el){ el.style.color='#963b34'; el.textContent='Links removidos.'; }
+  updateMusicButtons();
+}
+function updateMusicButtons(){
+  var bS=$('btnSpotify'), bY=$('btnYouTube');
+  if(bS) bS.style.display = (APP_MODE==='viewer' && S.musicaSpotify) ? '' : 'none';
+  if(bY) bY.style.display = (APP_MODE==='viewer' && S.musicaYouTube) ? '' : 'none';
+}
+function openMusicLink(kind){
+  var url = kind==='spotify' ? S.musicaSpotify : S.musicaYouTube;
+  if(!url) return;
+  try{ window.open(url, '_blank', 'noopener,noreferrer'); }catch(_){ }
+}
+
 function enterAdmin(){
   APP_MODE='admin';
   try{ localStorage.setItem(MODE_KEY,'admin'); }catch(_){}
@@ -566,7 +627,7 @@ function enterAdmin(){
   if(viewerTimer){ clearInterval(viewerTimer); viewerTimer=null; }
   $('camp').value=S.camp||'';
   $('total').value=String([8,12,16,24,32].indexOf(S.players.length)>=0 ? S.players.length : (Number($('total').value)||8));
-  resetForm(); loadGhConfigIntoForm(); tab('config'); render();
+  resetForm(); loadGhConfigIntoForm(); loadMusicIntoForm(); updateMusicButtons(); tab('config'); render();
   setSync('idle','');
   loadFromGitHubOnStart();
   setTimeout(maybeAutoGenerateKnockout, 50);
@@ -592,7 +653,7 @@ function enterViewer(){
   });
   $('hSub').textContent='Acompanhamento do campeonato';
   $('syncStatus').classList.remove('visible');
-  loadViewerCfgIntoForm(); applyTvMode(); tab('jogos'); startViewerRefresh();
+  loadViewerCfgIntoForm(); applyTvMode(); updateMusicButtons(); tab('jogos'); startViewerRefresh();
 }
 function goHome(){
   try{ localStorage.removeItem(MODE_KEY); }catch(_){}
@@ -780,9 +841,13 @@ function qualify(){
   rs.sort(function(a,b){ return (b.points-a.points)||(b.saldo-a.saldo)||a.name.localeCompare(b.name); });
   return {direct:dp, repechage:rs.slice(0,sp), spots:sp, all:dp.concat(rs.slice(0,sp))};
 }
-function table(rows){
+// table com suporte a bolinha azul nos classificados diretos (top 2)
+function table(rows, showClassified){
   var h='<div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th>Grupo</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
-  rows.forEach(function(p,i){ h += '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.group||'—')+'</td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>'; });
+  rows.forEach(function(p,i){
+    var dot = (showClassified && i < 2) ? '<span class="classif-dot"></span> ' : '';
+    h += '<tr><td>'+dot+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.group||'—')+'</td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>';
+  });
   h += '</tbody></table></div>';
   return h;
 }
@@ -1085,13 +1150,13 @@ function render(){
   else $('matches').innerHTML='<div class="empty">Sem partidas.</div>';
   if(S.groups.length){
     var th='';
-    S.groups.forEach(function(g){ th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g))+'</div>'; });
+    S.groups.forEach(function(g){ th += '<div class="group"><h3>Grupo '+g.name+'</h3>'+table(groupRank(g), true)+'</div>'; });
     $('tables').innerHTML = th;
   } else $('tables').innerHTML='<div class="empty">Sem dados.</div>';
   var q=qualify();
   if(q){
     var rp='<p class="hint">Diretos: '+q.direct.length+' • Repescagem: '+q.spots+'</p>';
-    rp += q.repechage.length ? table(q.repechage) : '<p class="muted">Não precisa de repescagem.</p>';
+    rp += q.repechage.length ? table(q.repechage, false) : '<p class="muted">Não precisa de repescagem.</p>';
     $('repechage').innerHTML = rp;
   } else $('repechage').innerHTML='<div class="empty">Sem dados.</div>';
   if(S.knockout.length){
@@ -1190,7 +1255,7 @@ function loadFromGitHubOnStart(){
         applyOrderFromPayload(d);
         $('camp').value=S.camp||'';
         $('total').value=String([8,12,16,24,32].indexOf(S.players.length)>=0?S.players.length:(Number($('total').value)||8));
-        resetForm();
+        resetForm(); loadMusicIntoForm(); updateMusicButtons();
         try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(S)); }catch(_){}
         render(); setSync('ok','');
         maybeAutoGenerateKnockout(); render();
@@ -1242,7 +1307,7 @@ function testViewerRead(){
   var u=viewerUrls(c), L=['API: '+u.api];
   fetch(u.api+'&t='+Date.now(),{headers:{'Accept':'application/vnd.github.raw'}})
     .then(function(r){ L.push('HTTP '+r.status); if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
-    .then(function(t){ L.push('Bytes: '+t.length); if(!t||!t.trim()) throw new Error('Vazio'); var p=JSON.parse(t); L.push('✔ JSON válido'); L.push('Jogadores: '+(Array.isArray(p.players)?p.players.length:0)); L.push('ordemPartidas: '+(p.ordemPartidas||'ausente')); box.className='test-result ok'; box.textContent=L.join('\n')+'\n\n✅ OK'; })
+    .then(function(t){ L.push('Bytes: '+t.length); if(!t||!t.trim()) throw new Error('Vazio'); var p=JSON.parse(t); L.push('✔ JSON válido'); L.push('Jogadores: '+(Array.isArray(p.players)?p.players.length:0)); L.push('ordemPartidas: '+(p.ordemPartidas||'ausente')); L.push('Spotify: '+(p.musicaSpotify?'configurado':'vazio')); L.push('YouTube: '+(p.musicaYouTube?'configurado':'vazio')); box.className='test-result ok'; box.textContent=L.join('\n')+'\n\n✅ OK'; })
     .catch(function(e){ box.className='test-result err'; box.textContent=L.join('\n')+'\n\n✖ '+e.message; });
 }
 
@@ -1268,6 +1333,7 @@ function refreshViewerData(){
       if(!d||typeof d!=='object'){ viewerSourceOffline=true; viewerSourceDesc='JSON inválido'; renderViewerBadge(); return; }
       S = normalizeS(d);
       applyOrderFromPayload(d);
+      updateMusicButtons();
       viewerSourceOffline=false;
       var c=getViewerConfig();
       viewerSourceDesc=(c.user||'local')+'/'+(c.repo||'');
@@ -1278,7 +1344,7 @@ function refreshViewerData(){
     .catch(function(e){
       viewerSourceOffline=true; viewerSourceDesc=e&&e.message?e.message:'erro';
       var cac=null; try{ cac=JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY)); }catch(_){}
-      if(cac){ S = normalizeS(cac); if(cac.atualizadoEm) viewerLastUpdate=formatTime(new Date(cac.atualizadoEm)); applyOrderFromPayload(cac); renderViewer(); }
+      if(cac){ S = normalizeS(cac); if(cac.atualizadoEm) viewerLastUpdate=formatTime(new Date(cac.atualizadoEm)); applyOrderFromPayload(cac); updateMusicButtons(); renderViewer(); }
       renderViewerBadge();
     });
 }
@@ -1345,7 +1411,10 @@ function renderViewer(){
     var tb='';
     S.groups.forEach(function(g){
       tb += '<div class="group"><h3>Grupo '+g.name+'</h3><div class="scroll"><table><thead><tr><th>Pos.</th><th>Jogador</th><th class="num">Vit.</th><th class="num">Saldo</th></tr></thead><tbody>';
-      groupRank(g).forEach(function(p,i){ tb += '<tr><td>'+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>'; });
+      groupRank(g).forEach(function(p,i){
+        var dot = (i < 2) ? '<span class="classif-dot"></span> ' : '';
+        tb += '<tr><td>'+dot+(i+1)+'</td><td><b>'+esc(p.name)+'</b></td><td class="num">'+p.wins+'</td><td class="num">'+(p.saldo>0?'+':'')+p.saldo+'</td></tr>';
+      });
       tb += '</tbody></table></div></div>';
     });
     $('tables').innerHTML = tb;
@@ -1394,6 +1463,12 @@ function matchRow(j, isLive, isFocus){
   $('btnTvToggle').addEventListener('click', toggleTvMode);
   $('btnChampion').addEventListener('click', reopenChampionOverlay);
 
+  // Música
+  $('musicSave').addEventListener('click', saveMusicFromForm);
+  $('musicClear').addEventListener('click', clearMusic);
+  $('btnSpotify').addEventListener('click', function(){ openMusicLink('spotify'); });
+  $('btnYouTube').addEventListener('click', function(){ openMusicLink('youtube'); });
+
   $('add').addEventListener('click', submitPlayer);
   $('cancel').addEventListener('click', resetForm);
   $('draw').addEventListener('click', drawGroups);
@@ -1401,7 +1476,7 @@ function matchRow(j, isLive, isFocus){
   $('repair').addEventListener('click', repairKnockout);
   $('eraseKnockout').addEventListener('click', eraseKnockout);
   $('newSeason').addEventListener('click', newSeason);
-  $('clear').addEventListener('click', function(){ if(confirm('Apagar TODOS os dados?')){ S={players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false,ordemPartidas:matchOrderMode}; editingMatch=null; editingGroups=false; resetForm(); persist({publishNow:true}); } });
+  $('clear').addEventListener('click', function(){ if(confirm('Apagar TODOS os dados?')){ S={players:[],groups:[],matches:[],knockout:[],camp:'',drawn:false,ordemPartidas:matchOrderMode,musicaSpotify:'',musicaYouTube:''}; editingMatch=null; editingGroups=false; resetForm(); loadMusicIntoForm(); persist({publishNow:true}); } });
   $('players').addEventListener('click', function(e){ var eb=e.target.closest('.edit'), rb=e.target.closest('.remove'); if(eb) startEdit(eb.getAttribute('data-id')); else if(rb) deletePlayer(rb.getAttribute('data-id')); });
 
   function handleMatchClick(e){
@@ -1426,7 +1501,7 @@ function matchRow(j, isLive, isFocus){
         if(!Array.isArray(x.players)||!Array.isArray(x.groups)||!Array.isArray(x.matches)) throw 0;
         S = normalizeS(x);
         applyOrderFromPayload(S);
-        editingMatch=null; editingGroups=false; resetForm();
+        editingMatch=null; editingGroups=false; resetForm(); loadMusicIntoForm();
         $('total').value=String([8,12,16,24,32].indexOf(S.players.length)>=0?S.players.length:8);
         $('camp').value=S.camp||'';
         persist({publishNow:true}); alert('Importado!');
