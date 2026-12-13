@@ -820,10 +820,21 @@
       "round": "Semifinal",
       "a": "p1796651684153d5112ccc158ae",
       "b": "p17971925071592ddd72e1c91f18",
+      "winner": "p17971925071592ddd72e1c91f18",
+      "balls": 1,
+      "done": true,
+      "inicio": "2026-12-13T22:25:36.449Z",
+      "fim": "2026-12-13T22:27:40.091Z"
+    },
+    {
+      "id": "k15",
+      "round": "Final",
+      "a": "p1796652034621186063f74c1a1",
+      "b": "p17971925071592ddd72e1c91f18",
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": "2026-12-13T22:25:36.449Z",
+      "inicio": "2026-12-13T22:27:40.092Z",
       "fim": null
     }
   ],
@@ -832,5 +843,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-13T22:25:36.449Z"
+  "atualizadoEm": "2026-12-13T22:27:40.092Z"
 }
