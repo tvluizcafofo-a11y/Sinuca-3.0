@@ -710,11 +710,11 @@
       "round": "Oitavas de final",
       "a": "p1796652027271cac9feb8355d1",
       "b": "p1796902984926dff957ba63065",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796652027271cac9feb8355d1",
+      "balls": 3,
+      "done": true,
       "inicio": "2026-12-13T22:01:52.051Z",
-      "fim": null
+      "fim": "2026-12-13T22:02:01.103Z"
     },
     {
       "id": "k5",
@@ -724,7 +724,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-13T22:02:01.104Z",
       "fim": null
     },
     {
@@ -766,5 +766,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-13T22:01:52.051Z"
+  "atualizadoEm": "2026-12-13T22:02:01.104Z"
 }
