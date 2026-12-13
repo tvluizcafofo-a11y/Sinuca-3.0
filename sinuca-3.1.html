@@ -240,11 +240,9 @@ details.card > summary:hover{color:var(--green)}
   <div class="photo-upload-row">
     <div class="photo-thumb" id="photoThumb"><span id="photoThumbEmoji">📷</span></div>
     <div class="photo-controls">
-      <label class="btn light small" for="photoCamera">📷 Câmera</label>
-      <label class="btn light small" for="photoFile">📁 Arquivo</label>
+      <label class="btn light small" for="photoInput">📷 Foto do jogador</label>
       <button class="btn red small" id="photoRemove" style="display:none">Remover</button>
-      <input type="file" id="photoCamera" accept="image/*" capture="environment" hidden>
-      <input type="file" id="photoFile" accept="image/*" hidden>
+      <input type="file" id="photoInput" accept="image/*" hidden>
     </div>
   </div>
   <div class="grid">
@@ -1470,7 +1468,6 @@ function loadFromGitHubOnStart(){
       if(rt > lt){
         var localS = S;
         S = normalizeS(d);
-        // Preserva photoLocal se o remote não tiver photoUrl
         S.players.forEach(function(rp){
           if(!rp.photoUrl && !rp.photoLocal){
             var lp = localS.players.find(function(x){ return x.id === rp.id; });
@@ -1698,9 +1695,8 @@ function matchRow(j, isLive, isFocus){
   $('btnSpotify').addEventListener('click', function(){ openMusicLink('spotify'); });
   $('btnYouTube').addEventListener('click', function(){ openMusicLink('youtube'); });
 
-  // Foto
-  $('photoCamera').addEventListener('change', onPhotoSelected);
-  $('photoFile').addEventListener('change', onPhotoSelected);
+  // Foto (um único seletor com câmera/arquivo conforme o SO oferece)
+  $('photoInput').addEventListener('change', onPhotoSelected);
   $('photoRemove').addEventListener('click', removePendingPhoto);
 
   $('add').addEventListener('click', submitPlayer);
