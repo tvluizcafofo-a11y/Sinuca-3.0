@@ -671,11 +671,100 @@
       "fim": "2026-12-13T21:16:41.495Z"
     }
   ],
-  "knockout": [],
+  "knockout": [
+    {
+      "id": "k1",
+      "round": "Oitavas de final",
+      "a": "p17969030108757a54738488026",
+      "b": "p1796652034621186063f74c1a1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k2",
+      "round": "Oitavas de final",
+      "a": "p1796651744291609fa9bc01f268",
+      "b": "p17966519627156b5d658e18471",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k3",
+      "round": "Oitavas de final",
+      "a": "p179665195626091f68601c622a8",
+      "b": "p179690294954214eece252024b",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k4",
+      "round": "Oitavas de final",
+      "a": "p1796652027271cac9feb8355d1",
+      "b": "p1796651684153d5112ccc158ae",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k5",
+      "round": "Oitavas de final",
+      "a": "p1796651781223150c559ae9d43",
+      "b": "p1796652082019ab417c90db097",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k6",
+      "round": "Oitavas de final",
+      "a": "p1796652042324c1b98866f93f4",
+      "b": "p1796902984926dff957ba63065",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k7",
+      "round": "Oitavas de final",
+      "a": "p17966516985200db6417f7610e8",
+      "b": "p1796651765167c44f5c816d995",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k8",
+      "round": "Oitavas de final",
+      "a": "p1796652124240ec52285f6a31f8",
+      "b": "p17971925071592ddd72e1c91f18",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    }
+  ],
   "camp": "IV CAMPEONATO LEKÃO ",
   "drawn": true,
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-14T14:56:04.650Z"
+  "atualizadoEm": "2026-12-14T14:56:43.838Z"
 }
