@@ -24,7 +24,9 @@ header .hdr-line2{font-size:12.5px;color:#d7e7de;margin-top:3px;padding-right:80
 main{max-width:900px;margin:auto;padding:12px 10px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
 .tabs button{border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--green);padding:9px 13px;white-space:nowrap;font-weight:700}
 .tabs button.active{background:var(--green);border-color:var(--green);color:white}
-.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px;overflow:hidden}
+.card > h2{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--green),var(--green2));margin:-14px -14px 14px;padding:12px 16px}
 h2{font-size:18px;margin:0 0 11px}h3{font-size:15px;color:var(--green);margin:12px 0 7px}
 label{display:block;font-size:13px;font-weight:650;margin:8px 0 4px}
 input,select{width:100%;padding:10px 11px;border:1px solid #cbd6ce;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
@@ -137,12 +139,14 @@ input[type=checkbox]{width:auto;margin-right:6px}
   .vmatch-row.live-hero .m-thumb,
   .vmatch-row.live-hero .m-thumb-ph{width:24px !important;height:24px !important;font-size:12px !important}
 }
-details.card > summary{cursor:pointer;list-style:none;user-select:none;font-size:18px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;margin:0}
+/* ===== Cabeçalhos destacados para details.card ===== */
+details.card > summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;user-select:none;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--green),var(--green2));margin:-14px -14px 14px;padding:12px 16px;transition:filter .15s}
+details.card > summary:hover{filter:brightness(1.1)}
 details.card > summary::-webkit-details-marker{display:none}
-details.card > summary::before{content:'▶';font-size:12px;color:var(--green);display:inline-block;transition:transform .15s;flex-shrink:0}
+details.card > summary::before{content:'▶';font-size:11px;color:#fff;display:inline-block;transition:transform .15s;flex-shrink:0}
 details.card[open] > summary::before{transform:rotate(90deg)}
-details.card[open] > summary{margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-details.card > summary:hover{color:var(--green)}
+details.card:not([open]){padding:0}
+details.card:not([open]) > summary{margin:0;padding:12px 16px}
 .champion-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .champion-overlay.visible{display:flex;animation:overlayFade .4s ease-out}
 @keyframes overlayFade{0%{opacity:0}100%{opacity:1}}
@@ -171,8 +175,6 @@ details.card > summary:hover{color:var(--green)}
 @keyframes confettiFall{0%{top:-20px;opacity:1;transform:rotate(0)}100%{top:110%;opacity:0;transform:rotate(720deg)}}
 @media(min-width:900px){.champion-overlay-inner{max-width:820px;padding:60px 40px 70px}.champion-name{font-size:clamp(70px,10vw,140px)}}
 @media(min-width:1400px){.champion-overlay-inner{max-width:1000px}.champion-name{font-size:150px}.champion-trophies .trophy{font-size:170px}}
-
-/* ===== Fotos dos jogadores ===== */
 .m-thumb{display:inline-block;border-radius:50%;object-fit:cover;vertical-align:middle;border:1px solid var(--line);background:#f1f4f1;flex-shrink:0}
 .m-thumb-ph{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#e8f0ea;color:var(--green);font-weight:800;vertical-align:middle;border:1px solid var(--line);flex-shrink:0}
 .photo-upload-row{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px;background:#f0f7f2;border:1px dashed #cbd6ce;border-radius:10px}
@@ -219,8 +221,8 @@ details.card > summary:hover{color:var(--green)}
 <nav class="tabs" id="navTabs">
   <button data-tab="config" data-admin="1">Configurações</button>
   <button data-tab="grupos" data-admin="1">Grupos</button>
-  <button data-tab="resultados" data-admin="1">Resultados</button>
   <button data-tab="classificacao">Classificação</button>
+  <button data-tab="resultados" data-admin="1">Resultados</button>
   <button data-tab="mata" data-admin="1">Mata-mata</button>
   <button data-tab="relatorios">Relatórios</button>
   <button data-tab="jogos" data-viewer="1">Jogos</button>
@@ -320,6 +322,8 @@ details.card > summary:hover{color:var(--green)}
 
 <section class="panel" id="grupos"><div class="card"><h2>Grupos sorteados</h2><div class="actions" id="groupActions"></div><div id="groups" class="empty">Faça o sorteio.</div></div></section>
 
+<section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><p class="hint"><span class="classif-dot"></span> Classificado direto para a próxima fase</p><div id="tables" class="empty">Sem dados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">Sem dados.</div></div></section>
+
 <section class="panel" id="resultados">
   <div class="card">
     <h2>Resultados das partidas</h2>
@@ -328,8 +332,6 @@ details.card > summary:hover{color:var(--green)}
     <div id="matches" class="empty">As partidas serão exibidas após o sorteio.</div>
   </div>
 </section>
-
-<section class="panel" id="classificacao"><div class="card"><h2>Classificação dos grupos</h2><p class="hint"><span class="classif-dot"></span> Classificado direto para a próxima fase</p><div id="tables" class="empty">Sem dados.</div></div><div class="card"><h2>Repescagem</h2><div id="repechage" class="empty">Sem dados.</div></div></section>
 
 <section class="panel" id="mata">
   <div class="card">
@@ -451,7 +453,6 @@ var championSoundPlayed = false;
 var pendingChampionFanfare = false;
 var lastChampionKey = '';
 
-// Estado do upload de foto
 var pendingPhoto = null;
 var pendingPhotoRemoved = false;
 var submittingPlayer = false;
@@ -609,7 +610,6 @@ function applyOrderFromPayload(data){
   }
 }
 
-// ===== MÚSICA =====
 function loadMusicIntoForm(){
   if($('musicSpotify')) $('musicSpotify').value = S.musicaSpotify || '';
   if($('musicYouTube')) $('musicYouTube').value = S.musicaYouTube || '';
@@ -647,7 +647,6 @@ function openMusicLink(kind){
   try{ window.open(url, '_blank', 'noopener,noreferrer'); }catch(_){ }
 }
 
-// ===== FOTOS =====
 function slugifyName(s){
   var sa = s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g,'') : s;
   return sa.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
@@ -770,14 +769,12 @@ function thumbFor(nameOrId, size){
   return '<div class="m-thumb-ph" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size*0.45) + 'px">' + esc(letter) + '</div>';
 }
 
-// Remove photoLocal antes de publicar (só photoUrl vai para o GitHub)
 function buildPayloadForPublish(){
   var copy = JSON.parse(JSON.stringify(S));
   copy.players.forEach(function(p){ delete p.photoLocal; });
   return copy;
 }
 
-// ===== ENTRAR/SAIR =====
 function enterAdmin(){
   APP_MODE='admin';
   try{ localStorage.setItem(MODE_KEY,'admin'); }catch(_){}
@@ -1689,13 +1686,11 @@ function matchRow(j, isLive, isFocus){
   $('btnTvToggle').addEventListener('click', toggleTvMode);
   $('btnChampion').addEventListener('click', reopenChampionOverlay);
 
-  // Música
   $('musicSave').addEventListener('click', saveMusicFromForm);
   $('musicClear').addEventListener('click', clearMusic);
   $('btnSpotify').addEventListener('click', function(){ openMusicLink('spotify'); });
   $('btnYouTube').addEventListener('click', function(){ openMusicLink('youtube'); });
 
-  // Foto (um único seletor com câmera/arquivo conforme o SO oferece)
   $('photoInput').addEventListener('change', onPhotoSelected);
   $('photoRemove').addEventListener('click', removePendingPhoto);
 
