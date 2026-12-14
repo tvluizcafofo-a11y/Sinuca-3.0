@@ -754,10 +754,54 @@
       "round": "Oitavas de final",
       "a": "p1796652124240ec52285f6a31f8",
       "b": "p17971925071592ddd72e1c91f18",
+      "winner": "p17971925071592ddd72e1c91f18",
+      "balls": 3,
+      "done": true,
+      "inicio": "2026-12-14T19:43:56.952Z",
+      "fim": "2026-12-14T19:44:04.212Z"
+    },
+    {
+      "id": "k9",
+      "round": "Quartas de final",
+      "a": "p17969030108757a54738488026",
+      "b": "p17966519627156b5d658e18471",
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": "2026-12-14T19:43:56.952Z",
+      "inicio": "2026-12-14T19:44:04.213Z",
+      "fim": null
+    },
+    {
+      "id": "k10",
+      "round": "Quartas de final",
+      "a": "p179690294954214eece252024b",
+      "b": "p1796652027271cac9feb8355d1",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k11",
+      "round": "Quartas de final",
+      "a": "p1796651781223150c559ae9d43",
+      "b": "p1796652042324c1b98866f93f4",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
+      "fim": null
+    },
+    {
+      "id": "k12",
+      "round": "Quartas de final",
+      "a": "p17966516985200db6417f7610e8",
+      "b": "p17971925071592ddd72e1c91f18",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
       "fim": null
     }
   ],
@@ -766,5 +810,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-14T19:43:56.952Z"
+  "atualizadoEm": "2026-12-14T19:44:04.213Z"
 }
