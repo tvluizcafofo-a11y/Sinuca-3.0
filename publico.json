@@ -831,11 +831,11 @@
       "round": "Final",
       "a": "p17969030108757a54738488026",
       "b": "p17971925071592ddd72e1c91f18",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p17969030108757a54738488026",
+      "balls": 1,
+      "done": true,
       "inicio": "2026-12-14T19:54:09.412Z",
-      "fim": null
+      "fim": "2026-12-14T19:56:38.513Z"
     }
   ],
   "camp": "IV CAMPEONATO LEKÃO ",
@@ -843,5 +843,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-14T19:54:09.412Z"
+  "atualizadoEm": "2026-12-14T19:56:38.513Z"
 }
