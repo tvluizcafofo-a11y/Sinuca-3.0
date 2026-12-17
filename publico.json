@@ -301,11 +301,11 @@
       "group": "A",
       "a": "p1796652137729f031aabb93d56",
       "b": "p1796651765167c44f5c816d995",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p1796651765167c44f5c816d995",
+      "balls": 3,
+      "done": true,
       "inicio": "2026-12-17T14:48:17.956Z",
-      "fim": null
+      "fim": "2026-12-17T14:48:23.298Z"
     },
     {
       "id": "m4",
@@ -370,7 +370,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-17T14:48:23.298Z",
       "fim": null
     },
     {
@@ -677,5 +677,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-17T14:48:17.956Z"
+  "atualizadoEm": "2026-12-17T14:48:23.298Z"
 }
