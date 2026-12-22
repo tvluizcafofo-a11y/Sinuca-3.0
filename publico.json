@@ -776,11 +776,11 @@
       "round": "Quartas de final",
       "a": "p17966519627156b5d658e18471",
       "b": "p1796651684153d5112ccc158ae",
-      "winner": "",
-      "balls": "",
-      "done": false,
+      "winner": "p17966519627156b5d658e18471",
+      "balls": 2,
+      "done": true,
       "inicio": "2026-12-22T13:40:45.583Z",
-      "fim": null
+      "fim": "2026-12-22T13:40:52.760Z"
     },
     {
       "id": "k11",
@@ -790,7 +790,7 @@
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": null,
+      "inicio": "2026-12-22T13:40:52.761Z",
       "fim": null
     },
     {
@@ -810,5 +810,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-22T13:40:45.583Z"
+  "atualizadoEm": "2026-12-22T13:40:52.761Z"
 }
