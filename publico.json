@@ -798,10 +798,32 @@
       "round": "Quartas de final",
       "a": "p1796651744291609fa9bc01f268",
       "b": "p17966516985200db6417f7610e8",
+      "winner": "p1796651744291609fa9bc01f268",
+      "balls": 1,
+      "done": true,
+      "inicio": "2026-12-22T13:41:01.613Z",
+      "fim": "2026-12-23T14:23:55.822Z"
+    },
+    {
+      "id": "k13",
+      "round": "Semifinal",
+      "a": "p1796651765167c44f5c816d995",
+      "b": "p17966519627156b5d658e18471",
       "winner": "",
       "balls": "",
       "done": false,
-      "inicio": "2026-12-22T13:41:01.613Z",
+      "inicio": "2026-12-23T14:23:55.826Z",
+      "fim": null
+    },
+    {
+      "id": "k14",
+      "round": "Semifinal",
+      "a": "p17971925071592ddd72e1c91f18",
+      "b": "p1796651744291609fa9bc01f268",
+      "winner": "",
+      "balls": "",
+      "done": false,
+      "inicio": null,
       "fim": null
     }
   ],
@@ -810,5 +832,5 @@
   "ordemPartidas": "rodada",
   "musicaSpotify": "https://open.spotify.com",
   "musicaYouTube": "https://youtube.com",
-  "atualizadoEm": "2026-12-22T13:42:29.881Z"
+  "atualizadoEm": "2026-12-23T14:23:55.826Z"
 }
